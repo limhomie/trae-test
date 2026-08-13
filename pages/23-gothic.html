@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暗夜圣堂 · Noctis Aeterna</title>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=UnifrakturMaguntia&family=Cinzel:wght@400;600;900&family=Cormorant+Garamond:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #000;
+    color: #c9a0a0;
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(120,0,40,0.15), transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(80,0,80,0.15), transparent 50%),
+      repeating-linear-gradient(90deg, transparent 0 3px, rgba(255,0,40,0.015) 3px 4px);
+    z-index: 1;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0 0 0 0 0 0.1 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.8;
+    z-index: 2;
+  }
+  .page { position: relative; z-index: 3; max-width: 1100px; margin: 0 auto; padding: 30px 24px; }
+
+  .arch-top {
+    text-align: center;
+    padding: 0 0 20px;
+    position: relative;
+  }
+  .arch-svg {
+    width: min(700px, 90%);
+    height: 90px;
+    margin: 0 auto 10px;
+    display: block;
+  }
+  .latin {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 6px;
+    color: #6a0020;
+    text-transform: uppercase;
+  }
+  h1.title {
+    font-family: 'UnifrakturCook', 'UnifrakturMaguntia', serif;
+    font-weight: 700;
+    font-size: clamp(2.5rem, 8vw, 5.5rem);
+    text-align: center;
+    margin: 10px 0 5px;
+    color: #8b0000;
+    text-shadow:
+      0 0 10px rgba(139,0,0,0.5),
+      2px 2px 0 #000,
+      -1px -1px 0 #3a0010;
+    letter-spacing: 4px;
+    line-height: 1;
+  }
+  .subtitle {
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-style: italic;
+    color: #4a0030;
+    letter-spacing: 5px;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+
+  .gothic-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+    border-top: 1px solid #4a0030;
+    border-bottom: 1px solid #4a0030;
+    margin: 30px 0;
+    position: relative;
+  }
+  .gothic-nav::before, .gothic-nav::after {
+    content: '✠';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6a0020;
+    background: #000;
+    padding: 0 10px;
+    font-size: 1.1rem;
+  }
+  .gothic-nav::before { left: 20px; }
+  .gothic-nav::after { right: 20px; }
+  .gothic-nav a {
+    font-family: 'UnifrakturCook', serif;
+    text-decoration: none;
+    color: #c9a0a0;
+    padding: 14px 22px;
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+    transition: all 0.4s;
+    position: relative;
+  }
+  .gothic-nav a::before, .gothic-nav a::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, #8b0000, transparent);
+    transition: width 0.4s;
+  }
+  .gothic-nav a::before { top: 6px; } .gothic-nav a::after { bottom: 6px; }
+  .gothic-nav a:hover {
+    color: #ff2040;
+    text-shadow: 0 0 20px rgba(255,32,64,0.6);
+  }
+  .gothic-nav a:hover::before, .gothic-nav a:hover::after { width: 80%; }
+
+  .cathedral {
+    position: relative;
+    padding: 40px 30px;
+    margin: 40px 0;
+    border-left: 1px solid #3a0010;
+    border-right: 1px solid #3a0010;
+  }
+  .cathedral::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -1px; right: -1px;
+    height: 6px;
+    background: repeating-linear-gradient(90deg,
+      #4a0030 0 30px, transparent 30px 34px,
+      #4a0030 34px 64px, transparent 64px 68px);
+  }
+  .cathedral::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: -1px; right: -1px;
+    height: 6px;
+    background: repeating-linear-gradient(90deg,
+      #4a0030 0 30px, transparent 30px 34px,
+      #4a0030 34px 64px, transparent 64px 68px);
+  }
+  .arch-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .stained-glass {
+    aspect-ratio: 3/4;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      linear-gradient(135deg, rgba(139,0,0,0.3), rgba(80,0,120,0.3)),
+      #0a0004;
+    border: 3px solid #4a0030;
+    overflow: hidden;
+  }
+  .stained-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(45deg, transparent 0 40px, rgba(139,0,0,0.15) 40px 42px),
+      repeating-linear-gradient(-45deg, transparent 0 40px, rgba(80,0,120,0.15) 40px 42px);
+    pointer-events: none;
+  }
+  .stained-glass svg { width: 85%; height: 85%; filter: drop-shadow(0 0 8px rgba(139,0,0,0.5)); }
+  .sermon h2 {
+    font-family: 'UnifrakturCook', serif;
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    color: #a02040;
+    margin-bottom: 18px;
+    line-height: 1.2;
+  }
+  .sermon p {
+    font-size: 1.15rem;
+    line-height: 2;
+    color: #b89898;
+    text-align: justify;
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+  .sermon p::first-letter {
+    font-family: 'UnifrakturCook', serif;
+    font-size: 3.8rem;
+    float: left;
+    line-height: 0.9;
+    padding: 6px 10px 0 0;
+    color: #8b0000;
+    text-shadow: 0 0 15px rgba(139,0,0,0.5);
+  }
+
+  .rose-window {
+    max-width: 460px;
+    margin: 50px auto;
+    aspect-ratio: 1;
+    position: relative;
+  }
+  .rose-window svg { width: 100%; height: 100%; }
+  .rose-caption {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    color: #c9a0a0;
+    pointer-events: none;
+  }
+  .rose-caption .num {
+    font-family: 'UnifrakturCook', serif;
+    font-size: 4rem;
+    color: #8b0000;
+    text-shadow: 0 0 20px rgba(139,0,0,0.6);
+    line-height: 1;
+  }
+  .rose-caption .lbl {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 8px;
+    color: #4a0030;
+  }
+
+  .relics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin: 40px 0;
+  }
+  .relic {
+    position: relative;
+    padding: 25px 22px;
+    background: linear-gradient(180deg, rgba(30,0,10,0.9) 0%, rgba(10,0,5,0.95) 100%);
+    border: 1px solid #3a0010;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+  .relic::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #6a0020, transparent);
+  }
+  .relic:hover {
+    border-color: #8b0000;
+    box-shadow: 0 0 25px rgba(139,0,0,0.2);
+    transform: translateY(-3px);
+  }
+  .relic-icon {
+    width: 100%;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    position: relative;
+  }
+  .relic-icon::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(139,0,0,0.15), transparent 60%);
+    pointer-events: none;
+  }
+  .relic-icon svg { width: 60%; height: 60%; filter: drop-shadow(0 0 6px rgba(139,0,0,0.5)); }
+  .relic h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.15rem;
+    color: #a02040;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .relic .latin-name {
+    text-align: center;
+    font-style: italic;
+    color: #4a0030;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .relic p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #a88888;
+    text-align: justify;
+  }
+  .relic .relic-date {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    color: #6a0020;
+  }
+
+  .ritual {
+    text-align: center;
+    padding: 50px 30px;
+    margin: 50px 0;
+    position: relative;
+  }
+  .ritual::before, .ritual::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px; max-width: 70%;
+    height: 50px;
+    border: 1px solid #4a0030;
+    border-bottom: none;
+    border-radius: 300px 300px 0 0;
+  }
+  .ritual::before { top: 0; }
+  .ritual::after {
+    top: 20px;
+    width: 240px;
+    height: 40px;
+    border-color: #3a0010;
+  }
+  .ritual blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    line-height: 2;
+    max-width: 700px;
+    margin: 0 auto;
+    color: #b89898;
+  }
+  .ritual blockquote strong {
+    color: #ff2040;
+    font-weight: 600;
+    text-shadow: 0 0 15px rgba(255,32,64,0.3);
+  }
+  .ritual cite {
+    display: block;
+    margin-top: 25px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 5px;
+    color: #6a0020;
+    font-style: normal;
+    font-size: 0.9rem;
+  }
+  .ritual cite::before, .ritual cite::after { content: ' ✠ '; }
+
+  .choir {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+    border: 1px solid #3a0010;
+    margin: 40px 0;
+  }
+  .choir-cell {
+    padding: 25px 15px;
+    text-align: center;
+    border: 1px solid #3a0010;
+    transition: all 0.3s;
+  }
+  .choir-cell:hover { background: rgba(139,0,0,0.08); }
+  .choir-cell svg { width: 40px; height: 40px; margin: 0 auto 10px; }
+  .choir-cell .k {
+    font-family: 'UnifrakturCook', serif;
+    font-size: 1.8rem;
+    color: #8b0000;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .choir-cell .v {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    color: #a88888;
+    text-transform: uppercase;
+  }
+
+  .footer-cathedral {
+    margin-top: 60px;
+    padding: 40px 20px 30px;
+    border-top: 1px solid #3a0010;
+    text-align: center;
+    position: relative;
+  }
+  .footer-cathedral::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 0; right: 0;
+    height: 1px;
+    background: repeating-linear-gradient(90deg,
+      transparent 0 40px, #4a0030 40px 41px);
+  }
+  .footer-title {
+    font-family: 'UnifrakturCook', serif;
+    font-size: 1.8rem;
+    color: #6a0020;
+    margin-bottom: 8px;
+  }
+  .footer-latin {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    color: #3a0010;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+  }
+  .footer-cathedral small {
+    color: #4a2030;
+    letter-spacing: 2px;
+    font-size: 0.75rem;
+  }
+
+  @keyframes flicker {
+    0%, 97%, 100% { opacity: 1; }
+    98% { opacity: 0.5; }
+    99% { opacity: 0.9; }
+  }
+  h1.title { animation: flicker 6s infinite; }
+
+  @media (max-width: 768px) {
+    .arch-cols { grid-template-columns: 1fr; }
+    .gothic-nav::before, .gothic-nav::after { display: none; }
+    .cathedral { padding: 30px 15px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="arch-top">
+      <svg class="arch-svg" viewBox="0 0 700 90" fill="none">
+        <path d="M0,90 L0,60 L100,60 Q100,10 350,10 Q600,10 600,60 L700,60 L700,90 Z"
+              stroke="#4a0030" stroke-width="2" fill="none"/>
+        <path d="M60,90 L60,65 L130,65 Q130,25 200,25" stroke="#4a0030" stroke-width="1" fill="none"/>
+        <path d="M640,90 L640,65 L570,65 Q570,25 500,25" stroke="#4a0030" stroke-width="1" fill="none"/>
+        <g stroke="#3a0010" stroke-width="1" fill="none">
+          <path d="M200,25 Q350,0 500,25"/>
+          <line x1="260" y1="18" x2="260" y2="60"/>
+          <line x1="350" y1="10" x2="350" y2="60"/>
+          <line x1="440" y1="18" x2="440" y2="60"/>
+        </g>
+        <text x="350" y="55" text-anchor="middle" font-family="Cinzel" font-size="12" fill="#6a0020" letter-spacing="4">† NOCTIS AETERNA †</text>
+      </svg>
+      <div class="latin">Anno Domini · MCMXCIX</div>
+    </div>
+    <h1 class="title">Noctis Aeterna</h1>
+    <div class="subtitle">永 夜 圣 堂 · 古 典 礼 拜 纪 念 堂</div>
+  </header>
+
+  <nav class="gothic-nav">
+    <a href="#liturgy">神圣礼仪</a>
+    <a href="#relics">圣物供奉</a>
+    <a href="#choir">圣堂唱诗</a>
+    <a href="#vigil">守夜祈祷</a>
+    <a href="#pilgrim">朝圣地</a>
+    <a href="#confess">告解室</a>
+  </nav>
+
+  <section class="cathedral">
+    <div class="arch-cols">
+      <div class="stained-glass">
+        <svg viewBox="0 0 300 400">
+          <defs>
+            <linearGradient id="sg1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2a0010"/><stop offset="0.5" stop-color="#5a0030"/><stop offset="1" stop-color="#1a0008"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="400" fill="url(#sg1)"/>
+          <g stroke="#000" stroke-width="2">
+            <line x1="150" y1="0" x2="150" y2="400"/>
+            <line x1="0" y1="130" x2="300" y2="130"/>
+            <line x1="0" y1="270" x2="300" y2="270"/>
+          </g>
+          <g opacity="0.9">
+            <path d="M150 50 L158 75 L185 78 L164 95 L170 122 L150 108 L130 122 L136 95 L115 78 L142 75 Z"
+                  fill="#8b0000" opacity="0.7"/>
+            <path d="M150 160 L155 175 L170 176 L158 187 L162 202 L150 194 L138 202 L142 187 L130 176 L145 175 Z"
+                  fill="#400060" opacity="0.7"/>
+            <path d="M150 300 L160 325 L188 328 L166 346 L174 374 L150 358 L126 374 L134 346 L112 328 L140 325 Z"
+                  fill="#600020" opacity="0.7"/>
+          </g>
+          <g fill="none" stroke="#6a0020" stroke-width="1.5" opacity="0.7">
+            <path d="M60 50 Q150 30 240 50"/>
+            <path d="M40 200 Q150 170 260 200"/>
+            <path d="M60 350 Q150 330 240 350"/>
+          </g>
+        </svg>
+      </div>
+      <div class="sermon">
+        <h2>论 永 夜 之 缄 默</h2>
+        <p>黑暗并非光的缺席，而是那古老沉默的临在。吾等在子夜的穹顶下俯首，聆听石与烛的对答——这便是圣堂存在的意义：在时间之外开辟一处永恒的褶皱，使漂泊的灵魂得以在阴影中栖身。</p>
+        <p>每当玫瑰窗透入最后一缕暮光，管风琴便从地底深处苏醒，那些音符不是旋律，而是千万亡者无声的祈祷被翻译成空气的震颤。请你屏息，在这一瞬，你将听见永夜的心跳。</p>
+        <p style="font-style:italic;color:#6a0020;text-align:right;margin-top:18px;">—— 牧首 <span style="font-family:'UnifrakturCook',serif;font-size:1.2rem;">M. von Nacht</span><br>
+        <span style="font-size:0.85rem;letter-spacing:2px;">圣咏集 · 卷七 · 午夜篇</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rose-window">
+    <svg viewBox="0 0 500 500">
+      <defs>
+        <radialGradient id="rg" cx="0.5" cy="0.5">
+          <stop offset="0" stop-color="#4a0030"/>
+          <stop offset="0.5" stop-color="#2a0018"/>
+          <stop offset="1" stop-color="#0a0004"/>
+        </radialGradient>
+      </defs>
+      <circle cx="250" cy="250" r="240" fill="url(#rg)" stroke="#4a0030" stroke-width="3"/>
+      <g stroke="#3a0010" stroke-width="2" fill="none">
+        <circle cx="250" cy="250" r="200"/>
+        <circle cx="250" cy="250" r="150"/>
+        <circle cx="250" cy="250" r="100"/>
+        <circle cx="250" cy="250" r="55"/>
+      </g>
+      <g fill="#8b0000" opacity="0.6">
+        <g id="petal"><path d="M250,100 L265,150 L250,160 L235,150 Z"/></g>
+        <g transform="rotate(30 250 250)"><use href="#petal"/></g>
+        <g transform="rotate(60 250 250)"><use href="#petal"/></g>
+        <g transform="rotate(90 250 250)"><use href="#petal"/></g>
+        <g transform="rotate(120 250 250)"><use href="#petal"/></g>
+        <g transform="rotate(150 250 250)"><use href="#petal"/></g>
+        <g transform="rotate(180 250 250)"><use href="#petal"/></g>
+        <g transform="rotate(210 250 250)"><use href="#petal"/></g>
+        <g transform="rotate(240 250 250)"><use href="#petal"/></g>
+        <g transform="rotate(270 250 250)"><use href="#petal"/></g>
+        <g transform="rotate(300 250 250)"><use href="#petal"/></g>
+        <g transform="rotate(330 250 250)"><use href="#petal"/></g>
+      </g>
+      <g stroke="#6a0020" stroke-width="1" opacity="0.5">
+        <g id="ray"><line x1="250" y1="250" x2="250" y2="50"/></g>
+        <g transform="rotate(15 250 250)"><use href="#ray"/></g>
+        <g transform="rotate(30 250 250)"><use href="#ray"/></g>
+        <g transform="rotate(45 250 250)"><use href="#ray"/></g>
+        <g transform="rotate(60 250 250)"><use href="#ray"/></g>
+        <g transform="rotate(75 250 250)"><use href="#ray"/></g>
+        <g transform="rotate(90 250 250)"><use href="#ray"/></g>
+        <g transform="rotate(105 250 250)"><use href="#ray"/></g>
+        <g transform="rotate(120 250 250)"><use href="#ray"/></g>
+        <g transform="rotate(135 250 250)"><use href="#ray"/></g>
+        <g transform="rotate(150 250 250)"><use href="#ray"/></g>
+        <g transform="rotate(165 250 250)"><use href="#ray"/></g>
+      </g>
+    </svg>
+    <div class="rose-caption">
+      <div class="num">XIII</div>
+      <div class="lbl">stations · of · shadows</div>
+    </div>
+  </div>
+
+  <h2 style="font-family:'UnifrakturCook',serif;text-align:center;font-size:2rem;color:#a02040;margin:30px 0 10px;letter-spacing:3px;">✠ 圣 物 供 奉 ✠</h2>
+  <p style="text-align:center;color:#4a0030;font-style:italic;letter-spacing:2px;">Sanctorum Reliquiae · Sub Cruce Custoditae</p>
+
+  <div class="relics" id="relics">
+    <div class="relic">
+      <div class="relic-icon">
+        <svg viewBox="0 0 100 120" fill="none">
+          <path d="M50,5 L55,40 L90,45 L62,65 L72,100 L50,82 L28,100 L38,65 L10,45 L45,40 Z"
+                fill="none" stroke="#8b0000" stroke-width="2"/>
+          <path d="M50,5 L55,40 L90,45 L62,65 L72,100 L50,82 L28,100 L38,65 L10,45 L45,40 Z"
+                fill="#6a0020" opacity="0.2"/>
+        </svg>
+      </div>
+      <h3>荆棘冠碎片</h3>
+      <div class="latin-name">Spinea Corona · Fragmentum</div>
+      <p>源自东方教区之圣髑，经三百年世代传承，现以银质圣骨匣供奉于圣堂北侧祭坛。于濯足节当日公开展示供信众瞻仰。</p>
+      <span class="relic-date">· 公元 1247 ·</span>
+    </div>
+    <div class="relic">
+      <div class="relic-icon">
+        <svg viewBox="0 0 100 120" fill="none">
+          <rect x="40" y="10" width="20" height="100" stroke="#6a0020" stroke-width="2" fill="#2a0010"/>
+          <rect x="20" y="35" width="60" height="15" stroke="#6a0020" stroke-width="2" fill="#2a0010"/>
+          <circle cx="50" cy="25" r="4" fill="none" stroke="#8b0000"/>
+          <path d="M30 50 Q50 70 70 50 M30 50 L30 95 Q50 105 70 95 L70 50" stroke="#8b0000" fill="none" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h3>真十字架木片</h3>
+      <div class="latin-name">Lignum Vitae · Splice</div>
+      <p>取自各各他山之圣木，胡桃木匣内嵌金箔衬底，附君士坦丁堡牧首亲笔鉴定文书。据称每逢受难日午夜会渗出芬芳之油。</p>
+      <span class="relic-date">· 公元 326 ·</span>
+    </div>
+    <div class="relic">
+      <div class="relic-icon">
+        <svg viewBox="0 0 100 120" fill="none">
+          <path d="M20,20 Q50,5 80,20 Q95,50 80,95 Q50,115 20,95 Q5,50 20,20 Z"
+                stroke="#4a0030" stroke-width="2" fill="#2a0015"/>
+          <path d="M50,25 L50,95 M30,45 Q50,55 70,45 M30,60 Q50,72 70,60 M30,75 Q50,87 70,75"
+                stroke="#8b0000" stroke-width="1.5" fill="none" opacity="0.8"/>
+          <circle cx="35" cy="30" r="3" fill="#8b0000"/>
+          <circle cx="65" cy="30" r="3" fill="#8b0000"/>
+          <circle cx="35" cy="90" r="3" fill="#8b0000"/>
+          <circle cx="65" cy="90" r="3" fill="#8b0000"/>
+        </svg>
+      </div>
+      <h3>殉道者圣骨</h3>
+      <div class="latin-name">Ossa Martyris · Sanctae Luciae</div>
+      <p>圣路济亚之肱骨一节，供奉于水晶圣骨盒。相传以指尖轻触盒面，盲者可复见光，迷惘者可闻天国之低语。</p>
+      <span class="relic-date">· 公元 1042 ·</span>
+    </div>
+    <div class="relic">
+      <div class="relic-icon">
+        <svg viewBox="0 0 100 120" fill="none">
+          <path d="M50,10 L70,35 L62,35 L78,60 L58,60 L62,90 L50,110 L38,90 L42,60 L22,60 L38,35 L30,35 Z"
+                stroke="#8b0000" stroke-width="2" fill="none"/>
+          <path d="M50,10 L70,35 L62,35 L78,60 L58,60 L62,90 L50,110 L38,90 L42,60 L22,60 L38,35 L30,35 Z"
+                fill="#400060" opacity="0.15"/>
+          <g stroke="#6a0020" stroke-width="1" opacity="0.7">
+            <line x1="15" y1="15" x2="25" y2="25"/>
+            <line x1="85" y1="15" x2="75" y2="25"/>
+            <line x1="15" y1="105" x2="25" y2="95"/>
+            <line x1="85" y1="105" x2="75" y2="95"/>
+          </g>
+        </svg>
+      </div>
+      <h3>圣母七苦经</h3>
+      <div class="latin-name">Septem Dolorum · Manuscriptum</div>
+      <p>十四世纪手抄本，犊皮纸上以金粉与朱砂书写，每一页边缘均饰微型彩画。修道院于宗教改革时期秘藏于墙壁夹层中得以免劫。</p>
+      <span class="relic-date">· 公元 1348 ·</span>
+    </div>
+  </div>
+
+  <div class="ritual">
+    <blockquote>
+      "Per <strong>tenebras</strong> ad lucem.
+      Per <strong>silentium</strong> ad vocem.
+      Per <strong>mortem</strong> ad vitam aeternam."
+    </blockquote>
+    <cite>穿过黑暗 · 抵达光明 · 经由沉默 · 听见呼唤 · 经过死亡 · 进入永生</cite>
+  </div>
+
+  <h2 style="font-family:'UnifrakturCook',serif;text-align:center;font-size:1.6rem;color:#a02040;margin:40px 0 10px;letter-spacing:3px;">✠ 天 堂 唱 诗 班 ✠</h2>
+  <p style="text-align:center;color:#4a0030;font-style:italic;letter-spacing:2px;margin-bottom:10px;">Officium Divinum · Horae Canonicae</p>
+
+  <div class="choir" id="choir">
+    <div class="choir-cell">
+      <svg viewBox="0 0 40 40"><path d="M20,4 L22,16 L34,17 L25,24 L28,36 L20,30 L12,36 L15,24 L6,17 L18,16 Z" fill="none" stroke="#6a0020" stroke-width="1.5"/></svg>
+      <span class="k">I</span>
+      <span class="v">MATUTINUM<br>· 晨 祷 ·<br>06:00</span>
+    </div>
+    <div class="choir-cell">
+      <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#6a0020" stroke-width="1.5"/><line x1="20" y1="6" x2="20" y2="20 L30,25" stroke="#8b0000" stroke-width="1.5"/></svg>
+      <span class="k">III</span>
+      <span class="v">LAUDS<br>· 赞 美 ·<br>08:00</span>
+    </div>
+    <div class="choir-cell">
+      <svg viewBox="0 0 40 40"><path d="M20,6 L28,20 L20,34 L12,20 Z" fill="none" stroke="#6a0020" stroke-width="1.5"/><circle cx="20" cy="20" r="3" fill="#8b0000"/></svg>
+      <span class="k">VI</span>
+      <span class="v">SEXTA<br>· 午 祷 ·<br>12:00</span>
+    </div>
+    <div class="choir-cell">
+      <svg viewBox="0 0 40 40"><path d="M8,12 L32,12 M8,20 L32,20 M8,28 L32,28" stroke="#6a0020" stroke-width="1.5"/><circle cx="6" cy="12" r="2" fill="#8b0000"/></svg>
+      <span class="k">IX</span>
+      <span class="v">NONA<br>· 申 初 ·<br>15:00</span>
+    </div>
+    <div class="choir-cell">
+      <svg viewBox="0 0 40 40"><path d="M20,6 Q34,20 20,34 Q6,20 20,6 Z" fill="none" stroke="#6a0020" stroke-width="1.5"/><line x1="15" y1="18" x2="25" y2="22" stroke="#8b0000"/></svg>
+      <span class="k">XII</span>
+      <span class="v">VESPERAE<br>· 晚 祷 ·<br>18:00</span>
+    </div>
+    <div class="choir-cell">
+      <svg viewBox="0 0 40 40"><path d="M10,30 Q20,6 30,30" stroke="#6a0020" stroke-width="1.5" fill="none"/><circle cx="20" cy="24" r="2" fill="#8b0000"/><circle cx="14" cy="28" r="1.5" fill="#6a0020"/><circle cx="26" cy="28" r="1.5" fill="#6a0020"/></svg>
+      <span class="k">XXIV</span>
+      <span class="v">COMPLETORIUM<br>· 寝 前 ·<br>24:00</span>
+    </div>
+  </div>
+
+  <footer class="footer-cathedral">
+    <div class="footer-title">Noctis Aeterna Ecclesia</div>
+    <div class="footer-latin">✦ In Umbra Tua, Domine ✦ 于 主 之 荫 下 ✦</div>
+    <small>圣堂地址：永夜城 第十二区 · 苦伤路 666 号 · 司阍：Sister Morwenna</small><br>
+    <small>© MCMXCIX–MMXXVI · 所有圣事礼仪均由宗座亲自批准 · 告解请预约</small>
+  </footer>
+</div>
+</body>
+</html>

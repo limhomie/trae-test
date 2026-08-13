@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OUTRUN ARCADE | 霓虹街机厅 1986</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Orbitron', sans-serif;
+    background: #0a0014;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #fff;
+    position: relative;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.15),
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.5) 100%);
+    pointer-events: none;
+    z-index: 9998;
+  }
+  .sunset {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 60vh;
+    background: linear-gradient(180deg,
+      #1a0033 0%,
+      #3d0066 15%,
+      #990066 30%,
+      #ff0066 45%,
+      #ff3399 55%,
+      #ff66cc 65%,
+      #ffcc00 75%,
+      #ffaa00 85%,
+      #ff6600 100%
+    );
+    z-index: 0;
+  }
+  .retro-sun {
+    position: fixed;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 220px;
+    background: linear-gradient(180deg, #ffff00 0%, #ff6600 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 80px #ff3399, 0 0 160px #ff6600;
+    z-index: 1;
+    clip-path: polygon(
+      0% 0%, 100% 0%, 100% 100%, 0% 100%,
+      0% 50%, 10% 50%, 10% 53%, 0% 53%,
+      0% 56%, 15% 56%, 15% 59%, 0% 59%,
+      0% 62%, 20% 62%, 20% 65%, 0% 65%,
+      0% 68%, 25% 68%, 25% 71%, 0% 71%,
+      0% 74%, 30% 74%, 30% 77%, 0% 77%,
+      0% 80%, 35% 80%, 35% 83%, 0% 83%,
+      0% 86%, 40% 86%, 40% 89%, 0% 89%,
+      0% 92%, 45% 92%, 45% 95%, 0% 95%,
+      0% 98%, 50% 98%, 50% 100%
+    );
+  }
+  .mountains {
+    position: fixed;
+    top: 35%;
+    left: 0; right: 0;
+    height: 25vh;
+    z-index: 2;
+  }
+  .mountain {
+    position: absolute;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+  }
+  .mountain-back {
+    border-width: 0 80px 160px 80px;
+    border-color: transparent transparent #1a0033 transparent;
+  }
+  .mountain-front {
+    border-width: 0 120px 200px 120px;
+    border-color: transparent transparent #33004d transparent;
+  }
+  .grid-road {
+    position: fixed;
+    top: 50%;
+    left: 0; right: 0; bottom: 0;
+    z-index: 3;
+    overflow: hidden;
+  }
+  .grid {
+    position: absolute;
+    width: 200%;
+    height: 100%;
+    left: -50%;
+    background-image:
+      linear-gradient(90deg, #ff00ff 3px, transparent 3px),
+      linear-gradient(0deg, #00ffff 3px, transparent 3px);
+    background-size: 80px 80px;
+    transform: perspective(500px) rotateX(65deg);
+    transform-origin: top;
+    animation: roadScroll 1s linear infinite;
+  }
+  @keyframes roadScroll {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 80px; }
+  }
+  .content {
+    position: relative;
+    z-index: 100;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  header {
+    text-align: center;
+    padding: 2rem 1rem 1rem;
+  }
+  .neon-title {
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(1.2rem, 4vw, 3rem);
+    color: #fff;
+    text-shadow:
+      0 0 5px #fff,
+      0 0 10px #fff,
+      0 0 20px #ff00ff,
+      0 0 40px #ff00ff,
+      0 0 80px #ff00ff;
+    padding: 1rem;
+    animation: neonFlicker 2s infinite alternate;
+    letter-spacing: 3px;
+  }
+  @keyframes neonFlicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+    20%, 24%, 55% { opacity: 0.6; }
+  }
+  .subtitle {
+    font-size: 1.1rem;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+    margin-top: 1rem;
+    letter-spacing: 5px;
+  }
+  .pixel-bar {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+  }
+  .pixel {
+    width: 20px; height: 20px;
+    animation: pixelBlink 0.6s infinite;
+  }
+  .pixel:nth-child(1) { background: #ff00ff; animation-delay: 0s; }
+  .pixel:nth-child(2) { background: #00ffff; animation-delay: 0.1s; }
+  .pixel:nth-child(3) { background: #ffff00; animation-delay: 0.2s; }
+  .pixel:nth-child(4) { background: #ff00ff; animation-delay: 0.3s; }
+  .pixel:nth-child(5) { background: #00ffff; animation-delay: 0.4s; }
+  .pixel:nth-child(6) { background: #ffff00; animation-delay: 0.5s; }
+  .pixel:nth-child(7) { background: #ff00ff; animation-delay: 0.6s; }
+  .pixel:nth-child(8) { background: #00ffff; animation-delay: 0.7s; }
+  @keyframes pixelBlink {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.7; }
+  }
+  .arcade-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  .arcade-card {
+    background: linear-gradient(135deg, #1a0033 0%, #330066 100%);
+    border: 4px solid #ff00ff;
+    padding: 1.5rem;
+    box-shadow:
+      0 0 20px rgba(255, 0, 255, 0.5),
+      inset 0 0 20px rgba(0, 255, 255, 0.1);
+    position: relative;
+    transition: all 0.3s;
+  }
+  .arcade-card::before {
+    content: 'INSERT COIN';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ffff00;
+    color: #000;
+    padding: 2px 12px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.65rem;
+    border: 2px solid #000;
+    animation: insertCoin 1s infinite;
+  }
+  @keyframes insertCoin {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .arcade-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 0 40px rgba(255, 0, 255, 0.8);
+    border-color: #00ffff;
+  }
+  .game-icon {
+    font-size: 4rem;
+    text-align: center;
+    filter: drop-shadow(0 0 15px #00ffff);
+    padding: 1rem 0;
+  }
+  .arcade-card h3 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1rem;
+    color: #ffff00;
+    text-shadow: 3px 3px 0 #ff0066;
+    text-align: center;
+    margin: 1rem 0;
+    line-height: 1.6;
+  }
+  .arcade-card p {
+    color: #00ffff;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 1rem 0;
+  }
+  .hi-score {
+    font-family: 'Press Start 2P', cursive;
+    background: #000;
+    border: 2px solid #00ffff;
+    padding: 0.8rem;
+    margin-top: 1rem;
+    text-align: center;
+  }
+  .hi-score .label { color: #ff0066; font-size: 0.7rem; }
+  .hi-score .score { color: #ffff00; font-size: 1.3rem; margin-top: 0.5rem; }
+  .controls-panel {
+    background: #0d001a;
+    border: 4px solid #ffff00;
+    padding: 2rem;
+    margin: 2rem 0;
+    box-shadow: 0 0 30px rgba(255, 255, 0, 0.4);
+  }
+  .controls-panel h2 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1.2rem;
+    color: #ff00ff;
+    text-align: center;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 10px #ff00ff;
+  }
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+  }
+  .control-item {
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .control-item:hover { transform: scale(1.1); }
+  .joystick {
+    width: 80px; height: 80px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ff00ff, #990066);
+    border: 4px solid #fff;
+    box-shadow:
+      0 6px 0 #660044,
+      0 0 20px rgba(255, 0, 255, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+  }
+  .control-item p {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.7rem;
+    color: #00ffff;
+    margin-top: 1rem;
+  }
+  .btn-action {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 2rem auto;
+    padding: 1.2rem;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1rem;
+    color: #000;
+    background: linear-gradient(180deg, #ffff00 0%, #ff6600 100%);
+    border: 4px solid #fff;
+    cursor: pointer;
+    box-shadow:
+      0 6px 0 #cc4400,
+      0 0 30px rgba(255, 255, 0, 0.6);
+    transition: all 0.1s;
+  }
+  .btn-action:hover {
+    transform: translateY(2px);
+    box-shadow: 0 4px 0 #cc4400, 0 0 30px rgba(255, 255, 0, 0.8);
+  }
+  .btn-action:active {
+    transform: translateY(6px);
+    box-shadow: 0 0 0 #cc4400, 0 0 30px rgba(255, 255, 0, 1);
+  }
+  footer {
+    text-align: center;
+    padding: 3rem 1rem;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.7rem;
+    color: #ff00ff;
+    text-shadow: 0 0 10px #ff00ff;
+    line-height: 2;
+  }
+  @media (max-width: 600px) {
+    .retro-sun { width: 150px; height: 150px; }
+    .neon-title { font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="sunset"></div>
+<div class="retro-sun"></div>
+<div class="mountains" id="mountains"></div>
+<div class="grid-road"><div class="grid"></div></div>
+
+<div class="content">
+  <header>
+    <h1 class="neon-title">OUTRUN ARCADE</h1>
+    <p class="subtitle">霓 虹 街 机 厅 · 成 立 于 1 9 8 6</p>
+  </header>
+
+  <div class="pixel-bar">
+    <div class="pixel"></div><div class="pixel"></div><div class="pixel"></div>
+    <div class="pixel"></div><div class="pixel"></div><div class="pixel"></div>
+    <div class="pixel"></div><div class="pixel"></div>
+  </div>
+
+  <div class="arcade-cards">
+    <div class="arcade-card">
+      <div class="game-icon">🚗</div>
+      <h3>SPEED RACER<br>DX 1987</h3>
+      <p>驾驶你的红色跑车，在太平洋海岸高速公路上飞驰。躲避障碍物，收集金币，挑战最快圈速！</p>
+      <div class="hi-score">
+        <div class="label">★ HIGH SCORE ★</div>
+        <div class="score">999,999</div>
+      </div>
+    </div>
+
+    <div class="arcade-card">
+      <div class="game-icon">👾</div>
+      <h3>SPACE<br>INVADERS '88</h3>
+      <p>外星舰队正在入侵地球！操控你的激光炮台，击落一波又一波的8-bit像素侵略者。</p>
+      <div class="hi-score">
+        <div class="label">★ HIGH SCORE ★</div>
+        <div class="score">867,530</div>
+      </div>
+    </div>
+
+    <div class="arcade-card">
+      <div class="game-icon">🥊</div>
+      <h3>PUNCH OUT<br>CHAMPIONSHIP</h3>
+      <p>站上世界拳王争霸赛的擂台！用你的组合拳KO对手，从街头拳馆一路打到拉斯维加斯。</p>
+      <div class="hi-score">
+        <div class="label">★ HIGH SCORE ★</div>
+        <div class="score">WINS: 42</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls-panel">
+    <h2>≋ 控 制 台 操 作 指 南 ≋</h2>
+    <div class="controls-grid">
+      <div class="control-item" onclick="action('移动上')">
+        <div class="joystick">⬆</div>
+        <p>UP 跳跃</p>
+      </div>
+      <div class="control-item" onclick="action('移动下')">
+        <div class="joystick" style="background: radial-gradient(circle, #00ffff, #006699); box-shadow: 0 6px 0 #003366, 0 0 20px rgba(0,255,255,0.6);">⬇</div>
+        <p>DOWN 下蹲</p>
+      </div>
+      <div class="control-item" onclick="action('发射')">
+        <div class="joystick" style="background: radial-gradient(circle, #ff0000, #990000); box-shadow: 0 6px 0 #660000, 0 0 20px rgba(255,0,0,0.6);">🎯</div>
+        <p>FIRE 射击</p>
+      </div>
+      <div class="control-item" onclick="action('加速')">
+        <div class="joystick" style="background: radial-gradient(circle, #ffff00, #999900); box-shadow: 0 6px 0 #666600, 0 0 20px rgba(255,255,0,0.6);">⚡</div>
+        <p>BOOST 加速</p>
+      </div>
+    </div>
+    <button class="btn-action" onclick="startGame()">PRESS START - 投入游戏币开始！</button>
+  </div>
+
+  <footer>
+    <p>© 1986 OUTRUN ARCADE SYSTEMS INC.</p>
+    <p style="margin-top:1rem;">ALL RIGHTS RESERVED · MADE IN JAPAN</p>
+    <p style="margin-top:1rem; color:#00ffff;">TEL: 03-5555-1986</p>
+  </footer>
+</div>
+
+<script>
+  const mountainsDiv = document.getElementById('mountains');
+  const colors = ['#1a0033', '#2d004d', '#330066'];
+  for (let i = 0; i < 15; i++) {
+    const m = document.createElement('div');
+    m.className = 'mountain mountain-' + (i % 2 === 0 ? 'back' : 'front');
+    const size = 60 + Math.random() * 100;
+    m.style.borderWidth = `0 ${size}px ${size * 1.5 + Math.random()*80}px ${size}px`;
+    m.style.borderColor = `transparent transparent ${colors[i % 3]} transparent`;
+    m.style.left = (i * 7 - 10) + '%';
+    mountainsDiv.appendChild(m);
+  }
+  function action(name) {
+    console.log('🎮 操作: ' + name);
+  }
+  let credits = 0;
+  function startGame() {
+    credits++;
+    const msgs = [
+      '📀 游戏币已投入！ Credits: ' + credits,
+      '🎮 准备好了吗？3... 2... 1... GO！',
+      '🏁 让我们看看你的本事吧，车手！'
+    ];
+    alert(msgs[Math.min(credits - 1, 2)]);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>50 种前端设计风格图鉴 · 50 Frontend Design Styles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg-soft: #12121a;
+    --surface: #1a1a25;
+    --surface-hover: #22222e;
+    --border: #2a2a38;
+    --text: #e8e8f0;
+    --text-muted: #8888a0;
+    --accent: #f59e0b;
+    --accent-2: #ec4899;
+    --accent-3: #06b6d4;
+    --radius: 14px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(at 20% 0%, rgba(236, 72, 153, 0.08) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, rgba(6, 182, 212, 0.08) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, rgba(245, 158, 11, 0.06) 0px, transparent 50%);
+  }
+  .container { max-width: 1400px; margin: 0 auto; padding: 48px 32px; }
+  header {
+    text-align: center;
+    margin-bottom: 64px;
+    padding: 32px 0 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff 0%, var(--accent-2) 50%, var(--accent-3) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .subtitle {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+  .counter {
+    margin-top: 32px;
+    display: inline-flex;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+  }
+  .counter .num { color: var(--accent); font-weight: 700; font-size: 16px; }
+
+  /* Category sections */
+  .category { margin-bottom: 56px; }
+  .category-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .category-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+  .category-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+  .category-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-left: auto;
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  /* Card */
+  .card {
+    position: relative;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 60%, var(--glow-a, transparent) 120%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: transparent;
+    background: var(--surface-hover);
+    box-shadow:
+      0 20px 40px -20px rgba(0,0,0,0.5),
+      0 0 0 1px var(--glow-b, var(--accent)) inset;
+  }
+  .card:hover::before { opacity: 0.15; }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--bg-soft);
+    padding: 4px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.05em;
+  }
+  .card-swatches {
+    display: flex;
+    gap: 3px;
+  }
+  .swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .card-preview {
+    height: 80px;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .card-sub {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    flex-grow: 1;
+  }
+  .card-foot {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+  .card-foot .arrow {
+    margin-left: auto;
+    transition: transform 0.2s ease;
+    color: var(--accent);
+  }
+  .card:hover .card-foot .arrow { transform: translateX(4px); }
+
+  /* Preview styles - each category has unique preview */
+  .p-minimal { background: linear-gradient(180deg, #fff 0%, #f5f5f5 100%); }
+  .p-minimal::after {
+    content: '';
+    position: absolute;
+    inset: 20px 30px auto;
+    height: 2px;
+    background: #111;
+    box-shadow: 0 14px 0 -2px #888, 0 22px 0 -4px #888, 0 38px 0 -8px #ddd;
+  }
+  .p-editorial { background: #faf8f3; }
+  .p-editorial::after {
+    content: '';
+    position: absolute;
+    left: 16px; top: 12px; width: 3px; height: 56px;
+    background: linear-gradient(180deg, #b8860b, #8b6914);
+    box-shadow: 16px 0 0 #000;
+  }
+  .p-editorial::before {
+    content: 'THE';
+    position: absolute;
+    right: 16px; top: 14px;
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    color: #111;
+    font-weight: 700;
+  }
+  .p-brutalist { background: #fff; }
+  .p-brutalist::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 4px solid #000;
+    background: linear-gradient(90deg, #ffff00 0%, #ffff00 40%, #000 40%, #000 100%);
+  }
+  .p-neobrutal { background: #ffd93d; }
+  .p-neobrutal::after {
+    content: '';
+    position: absolute;
+    left: 12px; top: 12px;
+    right: 20px; bottom: 20px;
+    background: #ff6b9d;
+    border: 3px solid #000;
+    transform: rotate(-2deg);
+    box-shadow: 6px 6px 0 #000;
+  }
+  .p-cyberpunk { background: linear-gradient(135deg, #1a0033 0%, #000 100%); }
+  .p-cyberpunk::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,255,255,0.08) 2px, rgba(0,255,255,0.08) 4px);
+  }
+  .p-cyberpunk::before {
+    content: 'NEON';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    color: #ff00ff;
+    text-shadow: 0 0 10px #ff00ff, 2px 0 #00ffff, -2px 0 #ff0000;
+  }
+
+  .p-vaporwave { background: linear-gradient(180deg, #ff71ce 0%, #01cdfe 60%, #fffb96 100%); }
+  .p-vaporwave::after {
+    content: '';
+    position: absolute;
+    left: 50%; bottom: 10px;
+    width: 40px; height: 40px;
+    transform: translateX(-50%);
+    background: #fffb96;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px #ff71ce inset;
+  }
+  .p-retro80 { background: linear-gradient(180deg, #0a0020 0%, #2d1b69 50%, #11998e 100%); }
+  .p-retro80::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0; height: 30px;
+    background:
+      linear-gradient(90deg, transparent 49%, #ff00ff 49%, #ff00ff 51%, transparent 51%),
+      linear-gradient(90deg, transparent 49%, #00ffff 49%, #00ffff 51%, transparent 51%);
+    background-size: 12px 30px, 16px 30px;
+    transform: perspective(200px) rotateX(60deg);
+    transform-origin: bottom;
+  }
+  .p-90s {
+    background: #008080;
+    background-image:
+      repeating-linear-gradient(45deg, #009999 0, #009999 4px, #008080 4px, #008080 8px);
+  }
+  .p-90s::after {
+    content: 'WELCOME';
+    position: absolute;
+    inset: 12px;
+    background: #c0c0c0;
+    border: 2px outset #fff;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: #000080;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .p-y2k { background: linear-gradient(135deg, #fce4ec 0%, #e1f5fe 100%); }
+  .p-y2k::after {
+    content: '';
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 50px; height: 50px;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,255,255,0.1));
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 50%;
+    box-shadow: -20px -14px 0 -12px rgba(255,182,193,0.6), 18px -10px 0 -14px rgba(173,216,230,0.7);
+  }
+  .p-neumorphic { background: #e0e5ec; }
+  .p-neumorphic::after {
+    content: '';
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 44px; height: 44px;
+    transform: translate(-50%, -50%);
+    background: #e0e5ec;
+    border-radius: 12px;
+    box-shadow: 6px 6px 12px #b8bec7, -6px -6px 12px #ffffff;
+  }
+
+  .p-glass { background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); }
+  .p-glass::after {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 10px;
+  }
+  .p-liquid { background: linear-gradient(180deg, #001e3c 0%, #0a497b 100%); }
+  .p-liquid::after {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(100,200,255,0.4), transparent 50%),
+      radial-gradient(ellipse at 70% 80%, rgba(200,100,255,0.3), transparent 50%);
+    border-radius: 50%;
+    filter: blur(2px);
+  }
+  .p-cardboard { background: #c9a67c; }
+  .p-cardboard::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.12) 2px, rgba(0,0,0,0.12) 3px),
+      repeating-linear-gradient(0deg, transparent, transparent 6px, rgba(160,120,70,0.2) 6px, rgba(160,120,70,0.2) 7px);
+  }
+  .p-cardboard::before {
+    content: '';
+    position: absolute;
+    left: -4px; top: 20px; right: 40px; height: 18px;
+    background: #ffeb3b;
+    opacity: 0.85;
+    transform: rotate(-3deg);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+  .p-artdeco { background: #0a0a0a; }
+  .p-artdeco::after {
+    content: '';
+    position: absolute;
+    left: 50%; top: 8px;
+    width: 60px; height: 64px;
+    transform: translateX(-50%);
+    background:
+      linear-gradient(180deg, transparent 0%, #d4af37 40%, #d4af37 44%, transparent 44%),
+      repeating-conic-gradient(from 0deg at 50% 100%, #d4af37 0deg 6deg, transparent 6deg 18deg);
+    background-size: 100% 100%, 100% 60%;
+    background-repeat: no-repeat;
+    background-position: center 40%, center bottom;
+    -webkit-mask: radial-gradient(circle at 50% 100%, #000 60%, transparent 61%);
+            mask: radial-gradient(circle at 50% 100%, #000 60%, transparent 61%);
+  }
+  .p-bauhaus { background: #f0f0f0; }
+  .p-bauhaus::after {
+    content: '';
+    position: absolute;
+    left: 14px; top: 14px;
+    width: 24px; height: 24px;
+    background: #e53935;
+    border-radius: 50%;
+    box-shadow: 30px 0 0 #1e88e5, 15px 26px 0 #fdd835;
+  }
+
+  .p-memphis { background: #fff; }
+  .p-memphis::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, #ff1493 3px, transparent 4px),
+      radial-gradient(circle at 70% 60%, #00bfff 4px, transparent 5px),
+      radial-gradient(circle at 50% 80%, #ffd700 2px, transparent 3px);
+    background-size: 30px 30px, 25px 25px, 20px 20px;
+  }
+  .p-memphis::before {
+    content: '';
+    position: absolute;
+    left: 12px; top: 30px; width: 50px; height: 20px;
+    background: #32cd32;
+    transform: rotate(-10deg);
+    border: 2px solid #000;
+    border-radius: 50% / 100% 100% 0 0;
+  }
+  .p-organic { background: #faf6f0; }
+  .p-organic::after {
+    content: '';
+    position: absolute;
+    left: 30%; top: 20%;
+    width: 60%; height: 70%;
+    background: radial-gradient(circle at 30% 30%, #81c784 0%, #66bb6a 40%, transparent 70%),
+                radial-gradient(circle at 70% 60%, #ffb74d 0%, #ff9800 40%, transparent 70%);
+    filter: blur(4px);
+    border-radius: 50% 30% 40% 60% / 40% 50% 60% 50%;
+    animation: blob 8s ease-in-out infinite alternate;
+  }
+  @keyframes blob {
+    to { border-radius: 40% 60% 50% 50% / 60% 40% 50% 50%; }
+  }
+  .p-naturalism { background: #e8dfd0; }
+  .p-naturalism::after {
+    content: '';
+    position: absolute;
+    right: 12px; top: 12px;
+    width: 50px; height: 50px;
+    background:
+      radial-gradient(ellipse at 50% 100%, #6b8e23 0%, #6b8e23 40%, transparent 42%);
+    transform: rotate(-20deg);
+  }
+  .p-naturalism::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0; height: 14px;
+    background: repeating-linear-gradient(90deg, #8b7355 0, #a0826d 4px, #8b7355 8px);
+  }
+  .p-wabisabi { background: #f5f0e6; }
+  .p-wabisabi::after {
+    content: '間';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    color: #333;
+    font-weight: 300;
+    opacity: 0.7;
+  }
+  .p-wabisabi::before {
+    content: '';
+    position: absolute;
+    left: 20px; bottom: 16px;
+    width: 14px; height: 14px;
+    background: #c62828;
+    border-radius: 2px;
+    opacity: 0.85;
+  }
+  .p-nordic { background: #fafafa; }
+  .p-nordic::after {
+    content: '';
+    position: absolute;
+    left: 16px; right: 16px; bottom: 16px;
+    height: 40px;
+    background: linear-gradient(180deg, #e8dcc8 0%, #d4c4a8 100%);
+    border-radius: 4px;
+    box-shadow: 0 -12px 0 #fff, 0 -14px 0 #b3d9d9;
+  }
+
+  .p-victorian { background: #f5e6c8; }
+  .p-victorian::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 3px double #800020;
+  }
+  .p-victorian::before {
+    content: '❦';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: #800020;
+  }
+  .p-steampunk { background: linear-gradient(180deg, #3e2723 0%, #1b0f08 100%); }
+  .p-steampunk::after {
+    content: '';
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 40px; height: 40px;
+    transform: translate(-50%, -50%);
+    border: 4px solid #b8860b;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px #654321 inset;
+  }
+  .p-steampunk::before {
+    content: '';
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 4px; height: 16px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    transform-origin: center bottom;
+    background: #cd853f;
+  }
+  .p-gothic { background: #000; }
+  .p-gothic::after {
+    content: '';
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 50px; height: 56px;
+    transform: translate(-50%, -50%);
+    background:
+      linear-gradient(90deg, transparent 45%, #8b0000 45%, #8b0000 55%, transparent 55%),
+      linear-gradient(0deg, transparent 30%, #8b0000 30%, #8b0000 40%, transparent 40%);
+  }
+  .p-gothic::before {
+    content: '♱';
+    position: absolute;
+    top: 6px; left: 10px;
+    font-size: 16px;
+    color: #8b0000;
+    text-shadow: 0 0 6px #8b0000;
+  }
+  .p-cybergoth { background: #0a0a0a; }
+  .p-cybergoth::after {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border: 2px solid #39ff14;
+    box-shadow: 0 0 10px #39ff14 inset, 0 0 4px #39ff14;
+    border-radius: 4px;
+    background:
+      repeating-linear-gradient(45deg, transparent 0, transparent 4px, rgba(57,255,20,0.08) 4px, rgba(57,255,20,0.08) 8px);
+  }
+  .p-glitch { background: #111; }
+  .p-glitch::after {
+    content: 'GLITCH';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: #fff;
+    text-shadow: 3px 0 #ff0000, -3px 0 #00ffff;
+  }
+  .p-glitch::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 20px; height: 6px;
+    background: rgba(255,255,255,0.1);
+    transform: translateX(-10px);
+  }
+
+  .p-pixel { background: #2c2c54; }
+  .p-pixel::after {
+    content: '';
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 48px; height: 48px;
+    transform: translate(-50%, -50%);
+    background:
+      linear-gradient(90deg,
+        transparent 0 12.5%, #ffcc00 12.5% 25%, transparent 25% 37.5%, #ffcc00 37.5% 50%, transparent 50% 62.5%, #ffcc00 62.5% 75%, transparent 75% 87.5%, #ffcc00 87.5% 100%);
+    background-size: 8px 8px;
+    image-rendering: pixelated;
+    box-shadow:
+      0 8px 0 0 #ff6b35,
+      0 16px 0 0 #ff6b35,
+      0 24px 0 -8px #e63946;
+  }
+  .p-retrogame { background: #000033; }
+  .p-retrogame::after {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    background: #e0e0e0;
+    border: 3px solid #0000cc;
+    border-radius: 4px 4px 0 0;
+  }
+  .p-retrogame::before {
+    content: '▶ START';
+    position: absolute;
+    left: 18px; top: 24px;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: #0000cc;
+  }
+  .p-collage { background: #f5f0e6; }
+  .p-collage::after {
+    content: '';
+    position: absolute;
+    left: 10px; top: 14px;
+    width: 50px; height: 36px;
+    background: linear-gradient(180deg, #ffb6c1, #4169e1);
+    transform: rotate(-8deg);
+    border: 2px solid #fff;
+    box-shadow: 24px 8px 0 -4px #fff, 22px 6px 0 -2px #2e8b57;
+  }
+  .p-collage::before {
+    content: '';
+    position: absolute;
+    right: 16px; bottom: 14px;
+    width: 28px; height: 6px;
+    background: #ffeb3b;
+    transform: rotate(6deg);
+    opacity: 0.8;
+  }
+  .p-surrealism { background: linear-gradient(180deg, #1a237e 0%, #ff8a65 60%, #bfa069 100%); }
+  .p-surrealism::after {
+    content: '';
+    position: absolute;
+    left: 20px; top: 30px;
+    width: 26px; height: 26px;
+    border: 3px solid #000;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .p-surrealism::before {
+    content: '';
+    position: absolute;
+    right: 20px; bottom: 12px;
+    width: 36px; height: 10px;
+    background: #000;
+    border-radius: 50%;
+    transform: rotate(-20deg);
+  }
+  .p-dada { background: #fff; }
+  .p-dada::after {
+    content: 'DADA';
+    position: absolute;
+    left: 12px; top: 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 18px;
+    font-weight: 900;
+    color: #000;
+    background: #ffeb3b;
+    padding: 2px 4px;
+    transform: rotate(-10deg);
+  }
+  .p-dada::before {
+    content: '?';
+    position: absolute;
+    right: 20px; bottom: 14px;
+    font-size: 30px;
+    color: #e53935;
+    transform: rotate(15deg);
+  }
+
+  .p-pop { background: #fff; }
+  .p-pop::after {
+    content: 'BOOM!';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Impact', sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    color: #fff;
+    background: #ff1493;
+    -webkit-text-stroke: 2px #000;
+    letter-spacing: 2px;
+    transform: rotate(-6deg);
+  }
+  .p-pop::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(0,0,0,0.2) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+  .p-opart { background: #fff; }
+  .p-opart::after {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    background:
+      repeating-radial-gradient(circle at center, #000 0, #000 2px, #fff 2px, #fff 6px);
+    border-radius: 50%;
+  }
+  .p-constructivism { background: #fff; }
+  .p-constructivism::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background:
+      linear-gradient(135deg, #d32f2f 0%, #d32f2f 40%, transparent 40%),
+      linear-gradient(45deg, transparent 60%, #000 60%, #000 100%);
+  }
+  .p-constructivism::before {
+    content: '';
+    position: absolute;
+    right: 14px; top: 14px;
+    width: 24px; height: 24px;
+    background: #d32f2f;
+    border-radius: 50%;
+    border: 3px solid #fff;
+  }
+  .p-suprematism { background: #f5f5f5; }
+  .p-suprematism::after {
+    content: '';
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 28px; height: 28px;
+    background: #000;
+    box-shadow: -24px -14px 0 -6px #d32f2f, 20px 18px 0 -6px #000, 26px -10px 0 -8px #1565c0;
+  }
+  .p-deconstruct { background: #fafafa; }
+  .p-deconstruct::after {
+    content: '';
+    position: absolute;
+    left: 10px; top: 14px;
+    width: 40px; height: 20px;
+    background: #2196f3;
+    transform: rotate(-18deg) skewX(-10deg);
+    clip-path: polygon(0 0, 90% 0, 100% 100%, 10% 100%);
+    box-shadow: 28px 20px 0 -4px #e53935, -8px 36px 0 -2px #4caf50;
+  }
+
+  .p-postmodern { background: #fdf2f8; }
+  .p-postmodern::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 10px; height: 12px;
+    background:
+      repeating-linear-gradient(90deg, #ff69b4 0 20px, #00ced1 20px 40px, #ffd700 40px 60px);
+  }
+  .p-postmodern::before {
+    content: '✦';
+    position: absolute;
+    bottom: 14px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 30px;
+    color: #8b5cf6;
+  }
+  .p-acid { background: #0a0a0a; }
+  .p-acid::after {
+    content: 'ACID';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Impact', sans-serif;
+    font-size: 26px;
+    font-weight: 900;
+    background: linear-gradient(180deg, #aaff00 0%, #00ffff 50%, #ff00ff 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    letter-spacing: 4px;
+  }
+  .p-swiss { background: #fff; }
+  .p-swiss::after {
+    content: '';
+    position: absolute;
+    left: 14px; right: 14px; top: 0; bottom: 0;
+    background:
+      repeating-linear-gradient(90deg, transparent 0, transparent calc(100%/12 - 1px), #e0e0e0 calc(100%/12 - 1px), #e0e0e0 calc(100%/12));
+  }
+  .p-swiss::before {
+    content: 'Helvetica';
+    position: absolute;
+    left: 14px; top: 20px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #d32f2f;
+    letter-spacing: -0.5px;
+  }
+  .p-deconstructed { background: #121212; }
+  .p-deconstructed::after {
+    content: 'NET';
+    position: absolute;
+    left: -10px; top: 10px;
+    font-family: 'Impact', sans-serif;
+    font-size: 40px;
+    color: #fff;
+    opacity: 0.1;
+    transform: rotate(-90deg);
+  }
+  .p-deconstructed::before {
+    content: 'ART';
+    position: absolute;
+    right: 8px; bottom: 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: #39ff14;
+  }
+  .p-brutalistui { background: #c0c0c0; }
+  .p-brutalistui::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    background: #c0c0c0;
+    border: 2px outset #fff;
+  }
+  .p-brutalistui::before {
+    content: 'File Edit View';
+    position: absolute;
+    left: 12px; top: 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 9px;
+    color: #000;
+    text-decoration: underline;
+  }
+
+  .p-lowpoly { background: linear-gradient(180deg, #87ceeb 0%, #87ceeb 60%, #90ee90 60%, #228b22 100%); }
+  .p-lowpoly::after {
+    content: '';
+    position: absolute;
+    left: 50%; bottom: 18px;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 22px solid transparent;
+    border-right: 22px solid transparent;
+    border-bottom: 36px solid #4a6741;
+    box-shadow: 24px 6px 0 -12px #fff, 24px 6px 0 -10px #5a7a51;
+  }
+  .p-isometric { background: #f0f4ff; }
+  .p-isometric::after {
+    content: '';
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 44px; height: 44px;
+    transform: translate(-50%, -50%) rotateX(60deg) rotateZ(45deg);
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff6b6b 50%, #c0392b 50%, #c0392b 75%, #e74c3c 75%);
+    transform-style: preserve-3d;
+    box-shadow: 0 10px 0 #8b0000;
+  }
+  .p-papercut { background: #fff; }
+  .p-papercut::after {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    background:
+      radial-gradient(circle at 30% 40%, #ff6b9d 0%, #ff6b9d 30%, transparent 32%),
+      radial-gradient(circle at 70% 60%, #4ecdc4 0%, #4ecdc4 28%, transparent 30%);
+    filter: drop-shadow(2px 3px 0 rgba(0,0,0,0.15));
+  }
+  .p-papercut::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 16px; right: 30px; height: 8px;
+    background: #ffd93d;
+    transform: rotate(-4deg);
+    opacity: 0.85;
+  }
+  .p-origami { background: #fff8f0; }
+  .p-origami::after {
+    content: '';
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 40px; height: 40px;
+    transform: translate(-50%, -50%);
+    background:
+      linear-gradient(135deg, #e74c3c 0%, #e74c3c 50%, #c0392b 50%, #c0392b 100%);
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  }
+  .p-origami::before {
+    content: '';
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 28px; height: 2px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: rgba(255,255,255,0.4);
+    box-shadow: 0 -18px 0 -1px rgba(0,0,0,0.15);
+  }
+  .p-doodle { background: #fffef0; }
+  .p-doodle::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(180deg, transparent 0, transparent 15px, #b8d4e8 15px, #b8d4e8 16px);
+    opacity: 0.6;
+  }
+  .p-doodle::before {
+    content: ':)';
+    position: absolute;
+    right: 16px; top: 16px;
+    font-family: 'Comic Sans MS', 'Marker Felt', cursive;
+    font-size: 20px;
+    color: #222;
+    transform: rotate(8deg);
+  }
+
+  .p-watercolor { background: #fdfbf5; }
+  .p-watercolor::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(100,181,246,0.5), transparent 50%),
+      radial-gradient(ellipse at 80% 60%, rgba(244,143,177,0.5), transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(165,214,167,0.4), transparent 40%);
+    filter: blur(2px);
+    mix-blend-mode: multiply;
+  }
+  .p-pastel { background: linear-gradient(135deg, #ffe4ec 0%, #e0f7fa 100%); }
+  .p-pastel::after {
+    content: '';
+    position: absolute;
+    left: 20%; top: 25%;
+    width: 30px; height: 30px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 50%;
+    box-shadow: 24px -8px 0 -6px rgba(255,255,255,0.7), 40px 4px 0 -4px rgba(255,255,255,0.75), 12px 28px 0 -8px rgba(230,230,255,0.8), -10px 14px 0 -10px rgba(255,255,255,0.7);
+    filter: blur(1px);
+  }
+  .p-blackgold { background: radial-gradient(circle at 30% 20%, #1a1a1a, #000); }
+  .p-blackgold::after {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border: 1px solid transparent;
+    background: linear-gradient(#000, #000) padding-box,
+                linear-gradient(135deg, #d4af37, #8b6914, #f0e68c, #d4af37) border-box;
+    border-radius: 4px;
+  }
+  .p-blackgold::before {
+    content: 'A';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Times New Roman', serif;
+    font-size: 32px;
+    font-style: italic;
+    background: linear-gradient(180deg, #f0e68c 0%, #d4af37 50%, #8b6914 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .p-neonmetro { background: linear-gradient(180deg, #0a0015 0%, #1a0033 60%, #000 100%); }
+  .p-neonmetro::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0; height: 20px;
+    background: repeating-linear-gradient(90deg, transparent 0, transparent 20px, rgba(255,0,255,0.15) 20px, rgba(255,0,255,0.15) 22px, transparent 22px, transparent 40px, rgba(0,255,255,0.15) 40px, rgba(0,255,255,0.15) 42px);
+    box-shadow: 0 -20px 0 -12px rgba(0,0,0,0.8);
+  }
+  .p-neonmetro::before {
+    content: '';
+    position: absolute;
+    left: 30%; top: 30%;
+    width: 6px; height: 26px;
+    background: #ff00ff;
+    box-shadow: 12px 0 0 #ff00ff, 20px -8px 0 -2px #00ffff, 32px 0 0 #00ffff, 40px 14px 0 -4px #ff00ff;
+    filter: drop-shadow(0 0 4px currentColor);
+  }
+  .p-space { background: radial-gradient(ellipse at center, #0a0a2e 0%, #000 100%); }
+  .p-space::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+      radial-gradient(1px 1px at 60% 70%, #fff, transparent),
+      radial-gradient(2px 2px at 80% 20%, #fff, transparent),
+      radial-gradient(1px 1px at 40% 80%, #9cf, transparent),
+      radial-gradient(1px 1px at 90% 50%, #fff, transparent),
+      radial-gradient(1px 1px at 10% 60%, #fff, transparent);
+    background-size: 100% 100%;
+  }
+  .p-space::before {
+    content: '';
+    position: absolute;
+    right: 16px; top: 20px;
+    width: 22px; height: 22px;
+    background: radial-gradient(circle at 30% 30%, #ffcc80, #d84315);
+    border-radius: 50%;
+    box-shadow: 8px 10px 0 -12px #00e5ff, 8px 10px 0 -10px #00bcd4;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.8;
+  }
+  footer .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; }
+  footer a { color: var(--accent-3); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 720px) {
+    .container { padding: 24px 20px; }
+    .category-header { flex-wrap: wrap; gap: 8px; }
+    .category-desc { margin-left: 0; width: 100%; }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="eyebrow">Design Anthology · 2024</div>
+    <h1>50 Frontend<br>Design Styles</h1>
+    <p class="subtitle">从极简主义到赛博朋克，从维多利亚到太空未来——横跨艺术史与当代亚文化的 50 种设计语言，全部以纯 HTML/CSS/JS 单文件实现。</p>
+    <div class="counter">
+      <span class="num">50</span><span>Styles</span>
+      <span class="num">·</span>
+      <span class="num">10</span><span>Categories</span>
+      <span class="num">·</span>
+      <span class="num">0</span><span>External Assets</span>
+    </div>
+  </header>
+
+  <!-- CAT 1 -->
+  <section class="category">
+    <div class="category-header">
+      <span class="category-num">01 / 10</span>
+      <h2 class="category-title">现代极简系列</h2>
+      <span class="category-desc">Modern Minimalism · 克制到极致的美</span>
+    </div>
+    <div class="grid">
+      <a href="pages/01-minimalist.html" class="card" style="--glow-a:#888;--glow-b:#666">
+        <div class="card-head"><span class="card-number">#01</span><div class="card-swatches"><span class="swatch" style="background:#fff;border-color:#000"></span><span class="swatch" style="background:#000"></span><span class="swatch" style="background:#888"></span></div></div>
+        <div class="card-preview p-minimal"></div>
+        <div class="card-title">Minimalist · 极简主义</div>
+        <div class="card-sub">AURA 耳机品牌站 · 大量留白、黑白灰、克制到几乎禁欲的设计语言。</div>
+        <div class="card-foot">Apple · Dieter Rams<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/02-editorial-magazine.html" class="card" style="--glow-a:#b8860b;--glow-b:#8b6914">
+        <div class="card-head"><span class="card-number">#02</span><div class="card-swatches"><span class="swatch" style="background:#faf8f3"></span><span class="swatch" style="background:#b8860b"></span><span class="swatch" style="background:#111"></span></div></div>
+        <div class="card-preview p-editorial"></div>
+        <div class="card-title">Editorial Magazine · 杂志编辑</div>
+        <div class="card-sub">《THE MERIDIAN 子午线》长报道 · 衬线大标题、不对称网格、首字下沉。</div>
+        <div class="card-foot">NYT Magazine · Monocle<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/03-brutalist.html" class="card" style="--glow-a:#ffff00;--glow-b:#000">
+        <div class="card-head"><span class="card-number">#03</span><div class="card-swatches"><span class="swatch" style="background:#ffff00"></span><span class="swatch" style="background:#e53935"></span><span class="swatch" style="background:#00bcd4"></span></div></div>
+        <div class="card-preview p-brutalist"></div>
+        <div class="card-title">Brutalist · 野兽派</div>
+        <div class="card-sub">CONCRETE 设计工作室 · 6px 粗黑边框、高对比纯色、裸露的 HTML 结构感。</div>
+        <div class="card-foot">Geocities · Raw HTML<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/04-neo-brutalism.html" class="card" style="--glow-a:#ff6b9d;--glow-b:#ffd93d">
+        <div class="card-head"><span class="card-number">#04</span><div class="card-swatches"><span class="swatch" style="background:#ffd93d"></span><span class="swatch" style="background:#ff6b9d"></span><span class="swatch" style="background:#4ecdc4"></span></div></div>
+        <div class="card-preview p-neobrutal"></div>
+        <div class="card-title">Neo-Brutalism · 新野兽派</div>
+        <div class="card-sub">TOAST! 三明治小店 · 鲜艳撞色、偏移阴影、微旋转块状、手写感字体。</div>
+        <div class="card-foot">Figma Community · 2022 Trend<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/05-cyberpunk.html" class="card" style="--glow-a:#ff00ff;--glow-b:#00ffff">
+        <div class="card-head"><span class="card-number">#05</span><div class="card-swatches"><span class="swatch" style="background:#7c3aed"></span><span class="swatch" style="background:#00ffff"></span><span class="swatch" style="background:#ff00ff"></span></div></div>
+        <div class="card-preview p-cyberpunk"></div>
+        <div class="card-title">Cyberpunk · 赛博朋克</div>
+        <div class="card-sub">NEON//SYNDROME 神经植入公司 · 霓虹发光字、Glitch 故障、CRT 扫描线。</div>
+        <div class="card-foot">Blade Runner · 2077<span class="arrow">→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CAT 2 -->
+  <section class="category">
+    <div class="category-header">
+      <span class="category-num">02 / 10</span>
+      <h2 class="category-title">复古怀旧系列</h2>
+      <span class="category-desc">Retro Wave · 时光倒流的美学</span>
+    </div>
+    <div class="grid">
+      <a href="pages/06-vaporwave.html" class="card" style="--glow-a:#ff71ce;--glow-b:#01cdfe">
+        <div class="card-head"><span class="card-number">#06</span><div class="card-swatches"><span class="swatch" style="background:#ff71ce"></span><span class="swatch" style="background:#01cdfe"></span><span class="swatch" style="background:#fffb96"></span></div></div>
+        <div class="card-preview p-vaporwave"></div>
+        <div class="card-title">Vaporwave · 蒸汽波</div>
+        <div class="card-sub">AESTHETIC 唱片店 · 粉紫渐变天空、格子透视地板、Win95 窗口感。</div>
+        <div class="card-foot">Macintosh Plus · Floral Shoppe<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/07-retro-80s.html" class="card" style="--glow-a:#ff00ff;--glow-b:#00ffff">
+        <div class="card-head"><span class="card-number">#07</span><div class="card-swatches"><span class="swatch" style="background:#ff00ff"></span><span class="swatch" style="background:#00ffff"></span><span class="swatch" style="background:#ffd700"></span></div></div>
+        <div class="card-preview p-retro80"></div>
+        <div class="card-title">Retro 80s · 复古 80 年代</div>
+        <div class="card-sub">ARCADE 街机厅 · 荧光配色、合成波网格山脉、INSERT COIN 按钮。</div>
+        <div class="card-foot">Synthwave · OutRun<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/08-90s-website.html" class="card" style="--glow-a:#008080;--glow-b:#000080">
+        <div class="card-head"><span class="card-number">#08</span><div class="card-swatches"><span class="swatch" style="background:#008080"></span><span class="swatch" style="background:#c0c0c0"></span><span class="swatch" style="background:#000080"></span></div></div>
+        <div class="card-preview p-90s"></div>
+        <div class="card-title">90s Website · 90 年代网页</div>
+        <div class="card-sub">小明的个人主页 · 蓝链紫访、访客计数器、建设中招牌、滚动 marquee。</div>
+        <div class="card-foot">Netscape · GeoCities<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/09-y2k-aesthetic.html" class="card" style="--glow-a:#ffb6c1;--glow-b:#6495ed">
+        <div class="card-head"><span class="card-number">#09</span><div class="card-swatches"><span class="swatch" style="background:#fce4ec"></span><span class="swatch" style="background:#e1f5fe"></span><span class="swatch" style="background:#d4af37"></span></div></div>
+        <div class="card-preview p-y2k"></div>
+        <div class="card-title">Y2K Aesthetic · 千禧风</div>
+        <div class="card-sub">GLAMOUR 彩妆品牌 · 全息金属感、半透明气泡、WinXP 蓝色标题栏。</div>
+        <div class="card-foot">Bratz · Early 2000s<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/10-neumorphism.html" class="card" style="--glow-a:#a8b3c7;--glow-b:#b0bec5">
+        <div class="card-head"><span class="card-number">#10</span><div class="card-swatches"><span class="swatch" style="background:#e0e5ec"></span><span class="swatch" style="background:#b8bec7"></span><span class="swatch" style="background:#ffffff"></span></div></div>
+        <div class="card-preview p-neumorphic"></div>
+        <div class="card-title">Neumorphism · 新拟物化</div>
+        <div class="card-sub">智能家居控制台 · 同色系背景、凸起/凹陷浮雕、柔和软阴影。</div>
+        <div class="card-foot">Soft UI · Alexander Plyuto<span class="arrow">→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CAT 3 -->
+  <section class="category">
+    <div class="category-header">
+      <span class="category-num">03 / 10</span>
+      <h2 class="category-title">材质与玻璃系列</h2>
+      <span class="category-desc">Material & Glass · 质感之美</span>
+    </div>
+    <div class="grid">
+      <a href="pages/11-glassmorphism.html" class="card" style="--glow-a:#667eea;--glow-b:#f093fb">
+        <div class="card-head"><span class="card-number">#11</span><div class="card-swatches"><span class="swatch" style="background:#667eea"></span><span class="swatch" style="background:#764ba2"></span><span class="swatch" style="background:#f093fb"></span></div></div>
+        <div class="card-preview p-glass"></div>
+        <div class="card-title">Glassmorphism · 玻璃拟态</div>
+        <div class="card-sub">极光工作室 · 毛玻璃 backdrop-filter、彩色渐变背景穿透、细边框。</div>
+        <div class="card-foot">Apple Big Sur · 2020<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/12-liquid-glass.html" class="card" style="--glow-a:#4fc3f7;--glow-b:#1976d2">
+        <div class="card-head"><span class="card-number">#12</span><div class="card-swatches"><span class="swatch" style="background:#001e3c"></span><span class="swatch" style="background:#0a497b"></span><span class="swatch" style="background:#64b5f6"></span></div></div>
+        <div class="card-preview p-liquid"></div>
+        <div class="card-title">Liquid Glass · 液态玻璃</div>
+        <div class="card-sub">深海研究所 Abyss Lab · 折射光、水波纹焦散、高光水滴反射。</div>
+        <div class="card-foot">iOS 22 · Liquid Glass<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/13-cardboard-brutalism.html" class="card" style="--glow-a:#c9a67c;--glow-b:#a67c52">
+        <div class="card-head"><span class="card-number">#13</span><div class="card-swatches"><span class="swatch" style="background:#c9a67c"></span><span class="swatch" style="background:#ffeb3b"></span><span class="swatch" style="background:#e57373"></span></div></div>
+        <div class="card-preview p-cardboard"></div>
+        <div class="card-title">Cardboard Brutalism · 纸板粗野</div>
+        <div class="card-sub">老王杂货铺 · 瓦楞纸纹理、撕边、胶带贴纸、马克笔红章、便利贴。</div>
+        <div class="card-foot">Upcycle · DIY Zine<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/14-art-deco.html" class="card" style="--glow-a:#d4af37;--glow-b:#8b6914">
+        <div class="card-head"><span class="card-number">#14</span><div class="card-swatches"><span class="swatch" style="background:#0a0a0a"></span><span class="swatch" style="background:#d4af37"></span><span class="swatch" style="background:#1b5e20"></span></div></div>
+        <div class="card-preview p-artdeco"></div>
+        <div class="card-title">Art Deco · 装饰艺术</div>
+        <div class="card-sub">阿斯特公馆 1928 · 黑/金/墨绿配色、扇形太阳光芒图案、对称几何。</div>
+        <div class="card-foot">Gatsby · Chrysler Building<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/15-bauhaus.html" class="card" style="--glow-a:#e53935;--glow-b:#1565c0">
+        <div class="card-head"><span class="card-number">#15</span><div class="card-swatches"><span class="swatch" style="background:#e53935"></span><span class="swatch" style="background:#fdd835"></span><span class="swatch" style="background:#1565c0"></span></div></div>
+        <div class="card-preview p-bauhaus"></div>
+        <div class="card-title">Bauhaus · 包豪斯</div>
+        <div class="card-sub">德绍工坊 · 红黄蓝三原色+黑白、圆/方/三角、理性网格、不对称构图。</div>
+        <div class="card-foot">Gropius · Dessau 1925<span class="arrow">→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CAT 4 -->
+  <section class="category">
+    <div class="category-header">
+      <span class="category-num">04 / 10</span>
+      <h2 class="category-title">自然有机系列</h2>
+      <span class="category-desc">Organic & Natural · 呼吸的形态</span>
+    </div>
+    <div class="grid">
+      <a href="pages/16-memphis-design.html" class="card" style="--glow-a:#ff1493;--glow-b:#ffd700">
+        <div class="card-head"><span class="card-number">#16</span><div class="card-swatches"><span class="swatch" style="background:#ff1493"></span><span class="swatch" style="background:#00ced1"></span><span class="swatch" style="background:#ffd700"></span></div></div>
+        <div class="card-preview p-memphis"></div>
+        <div class="card-title">Memphis Design · 孟菲斯</div>
+        <div class="card-sub">POP! 创意事务所 · 80s 意式撞色、涂鸦几何、圆点波浪花纹。</div>
+        <div class="card-foot">Ettore Sottsass · 1981<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/17-organic-design.html" class="card" style="--glow-a:#81c784;--glow-b:#ffb74d">
+        <div class="card-head"><span class="card-number">#17</span><div class="card-swatches"><span class="swatch" style="background:#faf6f0"></span><span class="swatch" style="background:#81c784"></span><span class="swatch" style="background:#ffb74d"></span></div></div>
+        <div class="card-preview p-organic"></div>
+        <div class="card-title">Organic Design · 有机设计</div>
+        <div class="card-sub">Flow Lab 护肤研究所 · 柔和曲线 blob、不规则圆角、流动流体。</div>
+        <div class="card-foot">Ross Lovegrove · Biomorphism<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/18-naturalism.html" class="card" style="--glow-a:#8b7355;--glow-b:#6b8e23">
+        <div class="card-head"><span class="card-number">#18</span><div class="card-swatches"><span class="swatch" style="background:#e8dfd0"></span><span class="swatch" style="background:#8b7355"></span><span class="swatch" style="background:#6b8e23"></span></div></div>
+        <div class="card-preview p-naturalism"></div>
+        <div class="card-title">Naturalism · 自然主义</div>
+        <div class="card-sub">TERRA 土也环保品牌 · 大地色系、叶子图案、木质纹理、纸张噪点。</div>
+        <div class="card-foot">Muji · Patagonia<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/19-wabi-sabi.html" class="card" style="--glow-a:#8b7355;--glow-b:#c62828">
+        <div class="card-head"><span class="card-number">#19</span><div class="card-swatches"><span class="swatch" style="background:#f5f0e6"></span><span class="swatch" style="background:#333"></span><span class="swatch" style="background:#c62828"></span></div></div>
+        <div class="card-preview p-wabisabi"></div>
+        <div class="card-title">Wabi-Sabi · 日式侘寂</div>
+        <div class="card-sub">京都 間 MA 器物店 · 和纸做旧、残缺美、歪斜手绘、大量留白、红印章。</div>
+        <div class="card-foot">千利休 · 茶道 · 不完美<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/20-nordic-minimal.html" class="card" style="--glow-a:#b3d9d9;--glow-b:#d4c4a8">
+        <div class="card-head"><span class="card-number">#20</span><div class="card-swatches"><span class="swatch" style="background:#ffffff"></span><span class="swatch" style="background:#d4c4a8"></span><span class="swatch" style="background:#b3d9d9"></span></div></div>
+        <div class="card-preview p-nordic"></div>
+        <div class="card-title">Nordic Minimal · 北欧极简</div>
+        <div class="card-sub">LUMI 芬兰生活品牌 · 白色+浅木+雾蓝、Hygge 温暖、功能性留白。</div>
+        <div class="card-foot">Artek · Georg Jensen<span class="arrow">→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CAT 5 -->
+  <section class="category">
+    <div class="category-header">
+      <span class="category-num">05 / 10</span>
+      <h2 class="category-title">古典与暗黑系列</h2>
+      <span class="category-desc">Classic & Dark · 庄重与神秘</span>
+    </div>
+    <div class="grid">
+      <a href="pages/21-victorian.html" class="card" style="--glow-a:#800020;--glow-b:#b8860b">
+        <div class="card-head"><span class="card-number">#21</span><div class="card-swatches"><span class="swatch" style="background:#f5e6c8"></span><span class="swatch" style="background:#800020"></span><span class="swatch" style="background:#b8860b"></span></div></div>
+        <div class="card-preview p-victorian"></div>
+        <div class="card-title">Victorian · 维多利亚</div>
+        <div class="card-sub">古董书店 · 皇家红金、双线Ornate边框、卷草花纹、花体字、❦分隔符。</div>
+        <div class="card-foot">1800s London · Gilded Age<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/22-steampunk.html" class="card" style="--glow-a:#b8860b;--glow-b:#654321">
+        <div class="card-head"><span class="card-number">#22</span><div class="card-swatches"><span class="swatch" style="background:#3e2723"></span><span class="swatch" style="background:#b8860b"></span><span class="swatch" style="background:#8b4513"></span></div></div>
+        <div class="card-preview p-steampunk"></div>
+        <div class="card-title">Steampunk · 蒸汽朋克</div>
+        <div class="card-sub">飞艇工坊 · 黄铜紫铜做旧金属、旋转齿轮、铆钉、仪表盘、打字机字体。</div>
+        <div class="card-foot">Jules Verne · Difference Engine<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/23-gothic.html" class="card" style="--glow-a:#8b0000;--glow-b:#4b0082">
+        <div class="card-head"><span class="card-number">#23</span><div class="card-swatches"><span class="swatch" style="background:#000"></span><span class="swatch" style="background:#8b0000"></span><span class="swatch" style="background:#4b0082"></span></div></div>
+        <div class="card-preview p-gothic"></div>
+        <div class="card-title">Gothic · 哥特式</div>
+        <div class="card-sub">圣堂礼拜堂 · Blackletter哥特字体、尖拱装饰、玫瑰窗、彩色玻璃、十字架。</div>
+        <div class="card-foot">Notre-Dame · Blackletter<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/24-cybergoth.html" class="card" style="--glow-a:#39ff14;--glow-b:#bf00ff">
+        <div class="card-head"><span class="card-number">#24</span><div class="card-swatches"><span class="swatch" style="background:#0a0a0a"></span><span class="swatch" style="background:#39ff14"></span><span class="swatch" style="background:#bf00ff"></span></div></div>
+        <div class="card-preview p-cybergoth"></div>
+        <div class="card-title">Cybergoth · 赛博哥特</div>
+        <div class="card-sub">毒核工业地下装备站 · 黑底+荧光绿/毒紫/电光蓝、防毒面具、HUD圆环。</div>
+        <div class="card-foot">Industrial · Rave Culture<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/25-glitch-art.html" class="card" style="--glow-a:#ff0000;--glow-b:#00ffff">
+        <div class="card-head"><span class="card-number">#25</span><div class="card-swatches"><span class="swatch" style="background:#111"></span><span class="swatch" style="background:#ff0000"></span><span class="swatch" style="background:#00ffff"></span></div></div>
+        <div class="card-preview p-glitch"></div>
+        <div class="card-title">Glitch Art · 故障艺术</div>
+        <div class="card-sub">故障艺术研究所 · RGB三通道分离、画面撕裂、像素错位、VHS失真。</div>
+        <div class="card-foot">Rosa Menkman · Datamosh<span class="arrow">→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CAT 6 -->
+  <section class="category">
+    <div class="category-header">
+      <span class="category-num">06 / 10</span>
+      <h2 class="category-title">亚文化拼贴系列</h2>
+      <span class="category-desc">Subculture & Collage · 反叛的表达</span>
+    </div>
+    <div class="grid">
+      <a href="pages/26-pixel-art.html" class="card" style="--glow-a:#ffcc00;--glow-b:#ff6b35">
+        <div class="card-head"><span class="card-number">#26</span><div class="card-swatches"><span class="swatch" style="background:#2c2c54"></span><span class="swatch" style="background:#ffcc00"></span><span class="swatch" style="background:#ff6b35"></span></div></div>
+        <div class="card-preview p-pixel"></div>
+        <div class="card-title">Pixel Art · 像素艺术</div>
+        <div class="card-sub">红白机游戏商店 · 8-bit 调色板、像素马赛克边框、血条魔力条物品栏。</div>
+        <div class="card-foot">NES · Aseprite<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/27-retro-game.html" class="card" style="--glow-a:#e53935;--glow-b:#1976d2">
+        <div class="card-head"><span class="card-number">#27</span><div class="card-swatches"><span class="swatch" style="background:#000033"></span><span class="swatch" style="background:#e53935"></span><span class="swatch" style="background:#1976d2"></span></div></div>
+        <div class="card-preview p-retrogame"></div>
+        <div class="card-title">Retro Game UI · 复古游戏</div>
+        <div class="card-sub">RPG 勇者冒险窗口 · 角色状态HP/MP/XP、物品栏格子、街机摇杆ABXY。</div>
+        <div class="card-foot">Dragon Quest · FF<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/28-collage-art.html" class="card" style="--glow-a:#ff6b9d;--glow-b:#2e8b57">
+        <div class="card-head"><span class="card-number">#28</span><div class="card-swatches"><span class="swatch" style="background:#f5f0e6"></span><span class="swatch" style="background:#ff6b9d"></span><span class="swatch" style="background:#2e8b57"></span></div></div>
+        <div class="card-preview p-collage"></div>
+        <div class="card-title">Collage Art · 拼贴艺术</div>
+        <div class="card-sub">杂志剪报堆叠、撕裂边缘、宝丽来照片、胶带贴纸、咖啡渍印章、手写便签。</div>
+        <div class="card-foot">Kurt Schwitters · Dada Collage<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/29-surrealism.html" class="card" style="--glow-a:#1a237e;--glow-b:#ff8a65">
+        <div class="card-head"><span class="card-number">#29</span><div class="card-swatches"><span class="swatch" style="background:#1a237e"></span><span class="swatch" style="background:#ff8a65"></span><span class="swatch" style="background:#000"></span></div></div>
+        <div class="card-preview p-surrealism"></div>
+        <div class="card-title">Surrealism · 超现实主义</div>
+        <div class="card-sub">达利融化时钟、马格利特烟斗苹果、漂浮雨伞眼睛、不可能的旋转空间。</div>
+        <div class="card-foot">Dalí · Magritte<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/30-dadaism.html" class="card" style="--glow-a:#ffeb3b;--glow-b:#e53935">
+        <div class="card-head"><span class="card-number">#30</span><div class="card-swatches"><span class="swatch" style="background:#fff"></span><span class="swatch" style="background:#ffeb3b"></span><span class="swatch" style="background:#e53935"></span></div></div>
+        <div class="card-preview p-dada"></div>
+        <div class="card-title">Dadaism · 达达主义</div>
+        <div class="card-sub">混乱排版、报纸剪报字、杜尚小便池签名、可拖拽文字、混沌按钮。</div>
+        <div class="card-foot">Duchamp · 1917 Fountain<span class="arrow">→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CAT 7 -->
+  <section class="category">
+    <div class="category-header">
+      <span class="category-num">07 / 10</span>
+      <h2 class="category-title">现代艺术运动系列</h2>
+      <span class="category-desc">Art Movements · 20 世纪的浪潮</span>
+    </div>
+    <div class="grid">
+      <a href="pages/31-pop-art.html" class="card" style="--glow-a:#ff1493;--glow-b:#1e88e5">
+        <div class="card-head"><span class="card-number">#31</span><div class="card-swatches"><span class="swatch" style="background:#ff1493"></span><span class="swatch" style="background:#ffeb3b"></span><span class="swatch" style="background:#1e88e5"></span></div></div>
+        <div class="card-preview p-pop"></div>
+        <div class="card-title">Pop Art · 波普艺术</div>
+        <div class="card-sub">安迪沃霍尔汽水品牌 · Ben-Day半调网点、漫画对话气泡、重复图像栅格。</div>
+        <div class="card-foot">Warhol · Lichtenstein<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/32-op-art.html" class="card" style="--glow-a:#000;--glow-b:#666">
+        <div class="card-head"><span class="card-number">#32</span><div class="card-swatches"><span class="swatch" style="background:#fff"></span><span class="swatch" style="background:#000"></span><span class="swatch" style="background:#888"></span></div></div>
+        <div class="card-preview p-opart"></div>
+        <div class="card-title">Op Art · 欧普艺术</div>
+        <div class="card-sub">视幻设计研究所 · 纯黑白几何光学图案、同心圆波纹、凝视会产生幻觉。</div>
+        <div class="card-foot">Bridget Riley · Vasarely<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/33-constructivism.html" class="card" style="--glow-a:#d32f2f;--glow-b:#000">
+        <div class="card-head"><span class="card-number">#33</span><div class="card-swatches"><span class="swatch" style="background:#d32f2f"></span><span class="swatch" style="background:#fff"></span><span class="swatch" style="background:#000"></span></div></div>
+        <div class="card-preview p-constructivism"></div>
+        <div class="card-title">Constructivism · 构成主义</div>
+        <div class="card-sub">Rodchenko 无产阶级宣传海报 · 红黑白、倾斜粗体字、对角切割几何。</div>
+        <div class="card-foot">Rodchenko · Lissitzky<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/34-suprematism.html" class="card" style="--glow-a:#000;--glow-b:#d32f2f">
+        <div class="card-head"><span class="card-number">#34</span><div class="card-swatches"><span class="swatch" style="background:#f5f5f5"></span><span class="swatch" style="background:#000"></span><span class="swatch" style="background:#d32f2f"></span></div></div>
+        <div class="card-preview p-suprematism"></div>
+        <div class="card-title">Suprematism · 至上主义</div>
+        <div class="card-sub">马列维奇几何纯粹主义档案 · 白底黑方块/红菱形、极少元素巨大留白。</div>
+        <div class="card-foot">Malevich · Black Square 1915<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/35-deconstructivism.html" class="card" style="--glow-a:#2196f3;--glow-b:#e53935">
+        <div class="card-head"><span class="card-number">#35</span><div class="card-swatches"><span class="swatch" style="background:#2196f3"></span><span class="swatch" style="background:#e53935"></span><span class="swatch" style="background:#4caf50"></span></div></div>
+        <div class="card-preview p-deconstruct"></div>
+        <div class="card-title">Deconstructivism · 解构主义</div>
+        <div class="card-sub">Gehry 式建筑联合工作室 · 碎片错位、故意打破网格、倾斜重叠、不完整斜切。</div>
+        <div class="card-foot">Frank Gehry · Libeskind<span class="arrow">→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CAT 8 -->
+  <section class="category">
+    <div class="category-header">
+      <span class="category-num">08 / 10</span>
+      <h2 class="category-title">后现代与酸性系列</h2>
+      <span class="category-desc">Postmodern & Acid · 反叛现代主义</span>
+    </div>
+    <div class="grid">
+      <a href="pages/36-postmodernism.html" class="card" style="--glow-a:#ff69b4;--glow-b:#8b5cf6">
+        <div class="card-head"><span class="card-number">#36</span><div class="card-swatches"><span class="swatch" style="background:#ff69b4"></span><span class="swatch" style="background:#00ced1"></span><span class="swatch" style="background:#ffd700"></span></div></div>
+        <div class="card-preview p-postmodern"></div>
+        <div class="card-title">Postmodernism · 后现代主义</div>
+        <div class="card-sub">Venturi 主题设计档案馆 · 孟菲斯配色+古典戏谑引用、"少即是无聊"。</div>
+        <div class="card-foot">Robert Venturi · Less is Bore<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/37-acid-graphics.html" class="card" style="--glow-a:#aaff00;--glow-b:#ff00ff">
+        <div class="card-head"><span class="card-number">#37</span><div class="card-swatches"><span class="swatch" style="background:#0a0a0a"></span><span class="swatch" style="background:#aaff00"></span><span class="swatch" style="background:#ff00ff"></span></div></div>
+        <div class="card-preview p-acid"></div>
+        <div class="card-title">Acid Graphics · 酸性图形</div>
+        <div class="card-sub">液态镀铬+荧光酸色+迷幻漩涡、酸橙绿/电光紫、Rubik Glitch失真字体。</div>
+        <div class="card-foot">Acid Graphics · Chrome Type<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/38-swiss-style.html" class="card" style="--glow-a:#1565c0;--glow-b:#d32f2f">
+        <div class="card-head"><span class="card-number">#38</span><div class="card-swatches"><span class="swatch" style="background:#fff"></span><span class="swatch" style="background:#000"></span><span class="swatch" style="background:#d32f2f"></span></div></div>
+        <div class="card-preview p-swiss"></div>
+        <div class="card-title">Swiss Style · 瑞士国际风格</div>
+        <div class="card-sub">苏黎世字体排印档案馆 · 12栏严格网格、Helvetica、左对齐、客观排版。</div>
+        <div class="card-foot">Müller-Brockmann · 1950s<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/39-deconstructed-web.html" class="card" style="--glow-a:#fff;--glow-b:#39ff14">
+        <div class="card-head"><span class="card-number">#39</span><div class="card-swatches"><span class="swatch" style="background:#121212"></span><span class="swatch" style="background:#fff"></span><span class="swatch" style="background:#39ff14"></span></div></div>
+        <div class="card-preview p-deconstructed"></div>
+        <div class="card-title">Deconstructed Web · 解构主义网页</div>
+        <div class="card-sub">元素乱飞、滚动错位、导航藏在奇怪位置、德里达/屈米主题。</div>
+        <div class="card-foot">Derrida · Tschumi<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/40-brutalist-ui.html" class="card" style="--glow-a:#808080;--glow-b:#000080">
+        <div class="card-head"><span class="card-number">#40</span><div class="card-swatches"><span class="swatch" style="background:#c0c0c0"></span><span class="swatch" style="background:#808080"></span><span class="swatch" style="background:#000080"></span></div></div>
+        <div class="card-preview p-brutalistui"></div>
+        <div class="card-title">Brutalist UI · 布鲁塔里斯特</div>
+        <div class="card-sub">华北机械工业集团 HR 系统 v3.4 · Win95 凸起凹陷、裸露数据结构。</div>
+        <div class="card-foot">90s Intranet · SAP<span class="arrow">→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CAT 9 -->
+  <section class="category">
+    <div class="category-header">
+      <span class="category-num">09 / 10</span>
+      <h2 class="category-title">几何与手工系列</h2>
+      <span class="category-desc">Geometry & Handcraft · 手作的温度</span>
+    </div>
+    <div class="grid">
+      <a href="pages/41-low-poly.html" class="card" style="--glow-a:#4a6741;--glow-b:#1976d2">
+        <div class="card-head"><span class="card-number">#41</span><div class="card-swatches"><span class="swatch" style="background:#87ceeb"></span><span class="swatch" style="background:#4a6741"></span><span class="swatch" style="background:#fff"></span></div></div>
+        <div class="card-preview p-lowpoly"></div>
+        <div class="card-title">Low Poly · 低多边形</div>
+        <div class="card-sub">纪念碑谷式三角形拼接山脉浮空岛屿、渐变多边形、低面数 3D 游戏感。</div>
+        <div class="card-foot">Monument Valley · Poly Haven<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/42-isometric.html" class="card" style="--glow-a:#ff6b6b;--glow-b:#c0392b">
+        <div class="card-head"><span class="card-number">#42</span><div class="card-swatches"><span class="swatch" style="background:#f0f4ff"></span><span class="swatch" style="background:#ff6b6b"></span><span class="swatch" style="background:#27ae60"></span></div></div>
+        <div class="card-preview p-isometric"></div>
+        <div class="card-title">Isometric · 等距 2.5D</div>
+        <div class="card-sub">模拟人生视角城市规划 · 45度俯视伪3D立方体建筑、六边形统计图标。</div>
+        <div class="card-foot">The Sims · SimCity<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/43-paper-cutout.html" class="card" style="--glow-a:#ff6b9d;--glow-b:#4ecdc4">
+        <div class="card-head"><span class="card-number">#43</span><div class="card-swatches"><span class="swatch" style="background:#fff"></span><span class="swatch" style="background:#ff6b9d"></span><span class="swatch" style="background:#4ecdc4"></span></div></div>
+        <div class="card-preview p-papercut"></div>
+        <div class="card-title">Paper Cutout · 剪纸风格</div>
+        <div class="card-sub">纸艺工坊 · 多层彩色卡纸倾斜叠加、每层立体阴影、镂空花树圆形剪纸。</div>
+        <div class="card-foot">Chinese Paper-Cut · 剪紙<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/44-origami.html" class="card" style="--glow-a:#e74c3c;--glow-b:#c0392b">
+        <div class="card-head"><span class="card-number">#44</span><div class="card-swatches"><span class="swatch" style="background:#fff8f0"></span><span class="swatch" style="background:#e74c3c"></span><span class="swatch" style="background:#c62828"></span></div></div>
+        <div class="card-preview p-origami"></div>
+        <div class="card-title">Origami · 折纸风格</div>
+        <div class="card-sub">和风折纸研究所 · 折痕线条、双色棱形切面千纸鹤狐狸头盔、朱红印章。</div>
+        <div class="card-foot">Origami · 折り紙 · 吉澤章<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/45-hand-drawn-doodle.html" class="card" style="--glow-a:#ffd54f;--glow-b:#e57373">
+        <div class="card-head"><span class="card-number">#45</span><div class="card-swatches"><span class="swatch" style="background:#fffef0"></span><span class="swatch" style="background:#b8d4e8"></span><span class="swatch" style="background:#e57373"></span></div></div>
+        <div class="card-preview p-doodle"></div>
+        <div class="card-title">Hand-drawn Doodle · 手绘涂鸦</div>
+        <div class="card-sub">治愈记事本 · 横线条纹+红色装订线、歪斜边框、手写体简笔画小人便利贴。</div>
+        <div class="card-foot">Sketchbook · Diary<span class="arrow">→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CAT 10 -->
+  <section class="category">
+    <div class="category-header">
+      <span class="category-num">10 / 10</span>
+      <h2 class="category-title">色彩与未来系列</h2>
+      <span class="category-desc">Color & Futurism · 幻想与远方</span>
+    </div>
+    <div class="grid">
+      <a href="pages/46-watercolor-style.html" class="card" style="--glow-a:#64b5f6;--glow-b:#f48fb1">
+        <div class="card-head"><span class="card-number">#46</span><div class="card-swatches"><span class="swatch" style="background:#fdfbf5"></span><span class="swatch" style="background:#64b5f6"></span><span class="swatch" style="background:#f48fb1"></span></div></div>
+        <div class="card-preview p-watercolor"></div>
+        <div class="card-title">Watercolor · 水彩风格</div>
+        <div class="card-sub">水彩艺境画廊 · 柔和晕染色块水渍扩散、半透明叠加、画笔边框毛笔字。</div>
+        <div class="card-foot">Eastern Gallery · 水墨丹青<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/47-pastel-dream.html" class="card" style="--glow-a:#f8bbd0;--glow-b:#b2ebf2">
+        <div class="card-head"><span class="card-number">#47</span><div class="card-swatches"><span class="swatch" style="background:#ffe4ec"></span><span class="swatch" style="background:#e0f7fa"></span><span class="swatch" style="background:#f3e5f5"></span></div></div>
+        <div class="card-preview p-pastel"></div>
+        <div class="card-title">Pastel Dream · 粉彩梦幻</div>
+        <div class="card-sub">Dreamy甜梦少女生活馆 · 淡粉薄荷奶油薰衣草、云朵气泡、温柔圆角。</div>
+        <div class="card-foot">Liz Lisa · Kawaii Pastel<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/48-black-gold-luxury.html" class="card" style="--glow-a:#d4af37;--glow-b:#f0e68c">
+        <div class="card-head"><span class="card-number">#48</span><div class="card-swatches"><span class="swatch" style="background:#000"></span><span class="swatch" style="background:#d4af37"></span><span class="swatch" style="background:#f5f5f5"></span></div></div>
+        <div class="card-preview p-blackgold"></div>
+        <div class="card-title">Black-Gold Luxury · 黑金奢华</div>
+        <div class="card-sub">AURELION 高级珠宝腕表 · 纯黑+烫金渐变文字细线金边、暗纹理大理石。</div>
+        <div class="card-foot">Cartier · Rolex<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/49-neon-metropolis.html" class="card" style="--glow-a:#ff00ff;--glow-b:#00ffff">
+        <div class="card-head"><span class="card-number">#49</span><div class="card-swatches"><span class="swatch" style="background:#0a0015"></span><span class="swatch" style="background:#ff00ff"></span><span class="swatch" style="background:#00ffff"></span></div></div>
+        <div class="card-preview p-neonmetro"></div>
+        <div class="card-title">Neon Metropolis · 霓虹都市</div>
+        <div class="card-sub">新九龙 2099 · 雨夜香港/东京赛博夜景、Canvas雨幕霓虹招牌、地面反光。</div>
+        <div class="card-foot">Ghost in Shell · Wong Kar-Wai<span class="arrow">→</span></div>
+      </a>
+      <a href="pages/50-space-futurism.html" class="card" style="--glow-a:#00bcd4;--glow-b:#ff9800">
+        <div class="card-head"><span class="card-number">#50</span><div class="card-swatches"><span class="swatch" style="background:#000014"></span><span class="swatch" style="background:#00bcd4"></span><span class="swatch" style="background:#ff9800"></span></div></div>
+        <div class="card-preview p-space"></div>
+        <div class="card-title">Space Futurism · 太空未来主义</div>
+        <div class="card-sub">STELLARIS 星恒联合航天局 · 深邃星空粒子星云行星光环HUD雷达扫描线。</div>
+        <div class="card-foot">Interstellar · NASA 2499<span class="arrow">→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p class="mono">— END OF COLLECTION · 50/50 —</p>
+    <p style="margin-top:16px">全部页面均为纯 HTML/CSS/JS 单文件实现，无外部图片资源依赖。</p>
+    <p>每个文件内嵌 <code>&lt;style&gt;</code> 样式与必要的 <code>&lt;script&gt;</code> 交互脚本，Google Fonts 字体线上加载。</p>
+    <p style="margin-top:20px" class="mono">Open <a href="pages/01-minimalist.html">pages/01-minimalist.html</a> → ... → <a href="pages/50-space-futurism.html">pages/50-space-futurism.html</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

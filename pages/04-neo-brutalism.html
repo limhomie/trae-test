@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOAST! — 好吃又好玩的三明治店</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Kalam:wght@400;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --yellow: #FFE135;
+    --pink: #FF69B4;
+    --blue: #4ECDC4;
+    --orange: #FF6B35;
+    --purple: #9B5DE5;
+    --green: #00F5D4;
+    --black: #000000;
+    --cream: #FFF8E7;
+  }
+  body {
+    font-family: 'ZCOOL KuaiLe', 'Kalam', cursive, sans-serif;
+    background: var(--cream);
+    color: var(--black);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  header {
+    background: var(--yellow);
+    border-bottom: 4px solid var(--black);
+    padding: 18px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .logo {
+    font-family: 'Bungee', 'ZCOOL KuaiLe', cursive;
+    font-size: 36px;
+    color: var(--black);
+    letter-spacing: 2px;
+    transform: rotate(-2deg);
+    display: inline-block;
+    text-shadow: 3px 3px 0 var(--pink);
+  }
+  .nav-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    font-family: inherit;
+    font-size: 16px;
+    padding: 10px 20px;
+    background: #fff;
+    border: 3px solid var(--black);
+    box-shadow: 4px 4px 0 var(--black);
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--black);
+    display: inline-block;
+    transition: all 0.1s;
+  }
+  .nav-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--black);
+  }
+  .nav-btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0px 0px 0 var(--black);
+  }
+  .hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .hero-text h1 {
+    font-family: 'Bungee', 'ZCOOL KuaiLe', cursive;
+    font-size: clamp(44px, 8vw, 84px);
+    line-height: 1.05;
+    color: var(--black);
+    margin-bottom: 24px;
+  }
+  .hero-text h1 .squiggle {
+    display: inline-block;
+    background: var(--pink);
+    padding: 4px 14px;
+    border: 4px solid var(--black);
+    box-shadow: 6px 6px 0 var(--blue);
+    transform: rotate(-2deg);
+    margin: 8px 0;
+  }
+  .hero-text h1 .highlight {
+    display: inline-block;
+    background: var(--green);
+    padding: 2px 10px;
+    border: 3px solid var(--black);
+    box-shadow: 4px 4px 0 var(--orange);
+    transform: rotate(1deg);
+  }
+  .hero-text p {
+    font-size: 22px;
+    margin-bottom: 32px;
+    max-width: 500px;
+  }
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    font-family: inherit;
+    font-size: 20px;
+    padding: 16px 32px;
+    background: var(--orange);
+    color: #fff;
+    border: 4px solid var(--black);
+    box-shadow: 6px 6px 0 var(--black);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.1s;
+  }
+  .btn-primary:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 var(--black);
+  }
+  .btn-primary:active {
+    transform: translate(6px, 6px);
+    box-shadow: 0 0 0 var(--black);
+  }
+  .btn-secondary {
+    font-family: inherit;
+    font-size: 20px;
+    padding: 16px 32px;
+    background: #fff;
+    border: 4px solid var(--black);
+    box-shadow: 6px 6px 0 var(--black);
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--black);
+    display: inline-block;
+    transition: all 0.1s;
+  }
+  .btn-secondary:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 var(--black);
+  }
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 1;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .sandwich-card {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--blue);
+    border: 5px solid var(--black);
+    box-shadow: 10px 10px 0 var(--black);
+    transform: rotate(4deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sandwich-card::before {
+    content: '🥪';
+    font-size: 180px;
+    filter: drop-shadow(4px 4px 0 rgba(0,0,0,0.2));
+  }
+  .sticker-1 {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    background: var(--purple);
+    color: #fff;
+    padding: 14px 22px;
+    border: 4px solid var(--black);
+    box-shadow: 5px 5px 0 var(--black);
+    font-size: 18px;
+    transform: rotate(-8deg);
+    z-index: 2;
+  }
+  .sticker-2 {
+    position: absolute;
+    bottom: 10px;
+    left: -30px;
+    background: var(--pink);
+    padding: 12px 20px;
+    border: 4px solid var(--black);
+    box-shadow: 5px 5px 0 var(--black);
+    font-size: 16px;
+    transform: rotate(6deg);
+    z-index: 2;
+  }
+  .marquee {
+    background: var(--purple);
+    border-top: 4px solid var(--black);
+    border-bottom: 4px solid var(--black);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    color: #fff;
+    font-family: 'Bungee', 'ZCOOL KuaiLe', cursive;
+    font-size: 22px;
+  }
+  .marquee-content {
+    display: inline-block;
+    animation: slide 15s linear infinite;
+  }
+  @keyframes slide {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .menu-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+  .section-title {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .section-title h2 {
+    font-family: 'Bungee', 'ZCOOL KuaiLe', cursive;
+    font-size: clamp(36px, 6vw, 60px);
+    display: inline-block;
+    background: var(--yellow);
+    padding: 10px 30px;
+    border: 4px solid var(--black);
+    box-shadow: 8px 8px 0 var(--black);
+    transform: rotate(-1deg);
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+  }
+  .menu-card {
+    background: #fff;
+    border: 4px solid var(--black);
+    box-shadow: 7px 7px 0 var(--black);
+    padding: 24px;
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+  .menu-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 11px 11px 0 var(--black);
+  }
+  .menu-card:nth-child(1) { background: var(--yellow); }
+  .menu-card:nth-child(2) { background: var(--pink); }
+  .menu-card:nth-child(3) { background: var(--blue); }
+  .menu-card:nth-child(4) { background: var(--green); }
+  .menu-card:nth-child(5) { background: var(--orange); color: #fff; }
+  .menu-card:nth-child(5) .price-tag { background: #fff; color: var(--black); }
+  .menu-card:nth-child(6) { background: var(--purple); color: #fff; }
+  .menu-card:nth-child(6) .price-tag { background: #fff; color: var(--black); }
+  .menu-emoji {
+    font-size: 64px;
+    display: block;
+    margin-bottom: 16px;
+    text-align: center;
+    filter: drop-shadow(3px 3px 0 rgba(0,0,0,0.15));
+  }
+  .menu-card h3 {
+    font-size: 26px;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .menu-card p {
+    font-size: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+    opacity: 0.9;
+  }
+  .price-tag {
+    display: block;
+    text-align: center;
+    font-family: 'Bungee', cursive;
+    font-size: 28px;
+    background: var(--black);
+    color: var(--yellow);
+    padding: 8px;
+    border: 3px solid var(--black);
+  }
+  .about-section {
+    background: var(--blue);
+    border-top: 4px solid var(--black);
+    border-bottom: 4px solid var(--black);
+    padding: 80px 24px;
+  }
+  .about-wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+  }
+  .about-card {
+    background: #fff;
+    border: 4px solid var(--black);
+    box-shadow: 8px 8px 0 var(--black);
+    padding: 40px;
+  }
+  .about-card h2 {
+    font-family: 'Bungee', 'ZCOOL KuaiLe', cursive;
+    font-size: 38px;
+    margin-bottom: 20px;
+  }
+  .about-card p {
+    font-size: 17px;
+    margin-bottom: 16px;
+  }
+  .about-illustration {
+    aspect-ratio: 1;
+    background: var(--pink);
+    border: 5px solid var(--black);
+    box-shadow: 10px 10px 0 var(--black);
+    transform: rotate(-3deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 160px;
+    position: relative;
+  }
+  .location-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+  .locations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+  }
+  .location-card {
+    background: #fff;
+    border: 4px solid var(--black);
+    box-shadow: 7px 7px 0 var(--black);
+    padding: 30px;
+  }
+  .location-card:nth-child(1) { transform: rotate(-1deg); }
+  .location-card:nth-child(2) { transform: rotate(1.5deg); }
+  .location-card:nth-child(3) { transform: rotate(-0.8deg); }
+  .location-card h3 {
+    font-family: 'Bungee', 'ZCOOL KuaiLe', cursive;
+    font-size: 28px;
+    margin-bottom: 14px;
+  }
+  .location-card p {
+    margin-bottom: 8px;
+    font-size: 16px;
+  }
+  .location-card .hours {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 3px dashed var(--black);
+  }
+  .open-tag {
+    display: inline-block;
+    background: var(--green);
+    padding: 4px 12px;
+    border: 2px solid var(--black);
+    font-size: 14px;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+  footer {
+    background: var(--black);
+    color: #fff;
+    padding: 50px 24px 30px;
+  }
+  .footer-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  .footer-wrap h4 {
+    font-family: 'Bungee', cursive;
+    font-size: 22px;
+    margin-bottom: 18px;
+    color: var(--yellow);
+  }
+  .footer-wrap p,
+  .footer-wrap li {
+    font-size: 15px;
+    margin-bottom: 8px;
+    list-style: none;
+  }
+  .footer-wrap a {
+    color: var(--pink);
+    text-decoration: none;
+  }
+  .copyright {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 30px;
+    border-top: 3px dashed #444;
+    text-align: center;
+    font-size: 14px;
+    color: #aaa;
+  }
+  @media (max-width: 768px) {
+    .hero, .about-wrap {
+      grid-template-columns: 1fr;
+    }
+    .logo { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo">TOAST!</div>
+    <div class="nav-buttons">
+      <a href="#menu" class="nav-btn">今日菜单</a>
+      <a href="#about" class="nav-btn">我们的故事</a>
+      <a href="#locations" class="nav-btn">门店地址</a>
+      <a href="#order" class="nav-btn" style="background:var(--pink);">点外卖 🛵</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>
+      一块面包<br>
+      <span class="squiggle">夹的不是菜</span><br>
+      是<span class="highlight">好心情</span>
+    </h1>
+    <p>每天早上 7 点新鲜出炉，手工涂抹黄油，酱料是老板娘老家带回来的秘方。好吃到跺脚，不好吃免单。</p>
+    <div class="cta-buttons">
+      <a href="#menu" class="btn-primary">看菜单 →</a>
+      <a href="#order" class="btn-secondary">立即下单</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="sandwich-card"></div>
+    <div class="sticker-1">🔥 爆款！</div>
+    <div class="sticker-2">日销500份</div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-content">
+    &nbsp;&nbsp;⭐ 今日特推：牛油果虾仁三明治 ⭐ 新分店开张：上海静安寺店 4月15日 ⭐ 周三会员日 全场 8 折 ⭐ 外带再送饮料一杯 ⭐ 今日特推：牛油果虾仁三明治 ⭐ 新分店开张：上海静安寺店 4月15日 ⭐ 周三会员日 全场 8 折 ⭐ 外带再送饮料一杯 ⭐&nbsp;&nbsp;
+  </div>
+</div>
+
+<section class="menu-section" id="menu">
+  <div class="section-title">
+    <h2>今日 MENU</h2>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <span class="menu-emoji">🥓</span>
+      <h3>经典培根蛋</h3>
+      <p>厚切烟熏培根 + 太阳蛋 + 切达芝士 + 生菜番茄</p>
+      <span class="price-tag">¥ 28</span>
+    </div>
+    <div class="menu-card">
+      <span class="menu-emoji">🥑</span>
+      <h3>牛油果虾仁</h3>
+      <p>整颗牛油果 + 南美大虾仁 + 特调塔塔酱</p>
+      <span class="price-tag">¥ 42</span>
+    </div>
+    <div class="menu-card">
+      <span class="menu-emoji">🍗</span>
+      <h3>秘制炸鸡</h3>
+      <p>自制酸奶炸鸡 + 黄芥末酱 + 酸黄瓜</p>
+      <span class="price-tag">¥ 36</span>
+    </div>
+    <div class="menu-card">
+      <span class="menu-emoji">🌿</span>
+      <h3>纯素花园</h3>
+      <p>烤蔬菜 + 鹰嘴豆泥 + 新鲜罗勒 + 山羊芝士</p>
+      <span class="price-tag">¥ 32</span>
+    </div>
+    <div class="menu-card">
+      <span class="menu-emoji">🧀</span>
+      <h3>四重芝士烤</h3>
+      <p>马苏里拉 + 切达 + 帕玛森 + 布里 + 烤箱焗烤</p>
+      <span class="price-tag">¥ 38</span>
+    </div>
+    <div class="menu-card">
+      <span class="menu-emoji">🍫</span>
+      <h3>榛子巧克力香蕉</h3>
+      <p>甜点三明治！Nutella + 香蕉片 + 烤脆吐司</p>
+      <span class="price-tag">¥ 26</span>
+    </div>
+  </div>
+</section>
+
+<section class="about-section" id="about">
+  <div class="about-wrap">
+    <div class="about-card">
+      <h2>为什么开这家店？</h2>
+      <p>2019 年，我们在伦敦 Borough Market 吃了一个老爷爷做的三明治。他做了 40 年，手上全是面粉和黄油的味道。</p>
+      <p>回国以后，一直忘不了那个味道。于是就辞掉了互联网大厂 996 的工作，开了这家只有 20 平米的小店。</p>
+      <p>面包是自己烤的，酱是自己调的，培根是找了半年才找到的供应商。我们相信，用心做的东西，吃的时候是能感觉到的。</p>
+      <p style="margin-top:20px;font-size:20px;">—— 老板 老王 & 老板娘 小夏</p>
+    </div>
+    <div class="about-illustration">
+      👨‍🍳👩‍🍳
+      <div style="position:absolute;top:-20px;left:-20px;background:var(--yellow);border:3px solid var(--black);padding:8px 14px;transform:rotate(-10deg);box-shadow:4px 4px 0 var(--black);">开了6年啦！</div>
+    </div>
+  </div>
+</section>
+
+<section class="location-section" id="locations">
+  <div class="section-title">
+    <h2>来店里找我们！</h2>
+  </div>
+  <div class="locations-grid">
+    <div class="location-card">
+      <h3>🏠 永康路本店</h3>
+      <p><strong>地址：</strong>上海市徐汇区永康路 42 号</p>
+      <p><strong>地铁：</strong>10号线陕西南路站 步行5分钟</p>
+      <div class="hours">
+        <p><span class="open-tag">● 营业中</span></p>
+        <p>周一 - 周五：07:00 - 20:00</p>
+        <p>周六 - 周日：08:00 - 22:00</p>
+      </div>
+    </div>
+    <div class="location-card">
+      <h3>🌳 大学路店</h3>
+      <p><strong>地址：</strong>上海市杨浦区大学路 128 号</p>
+      <p><strong>地铁：</strong>10号线江湾体育场站</p>
+      <div class="hours">
+        <p><span class="open-tag">● 营业中</span></p>
+        <p>周一 - 周日：07:30 - 21:30</p>
+      </div>
+    </div>
+    <div class="location-card">
+      <h3>✨ 静安寺新店</h3>
+      <p><strong>地址：</strong>上海市静安区南京西路 1788 号 B1</p>
+      <p><strong>地铁：</strong>2/7号线静安寺站</p>
+      <div class="hours">
+        <p><span class="open-tag" style="background:var(--orange);color:#fff;">● 试营业</span></p>
+        <p>4月15日正式开业！</p>
+        <p>开业首周：买一送一！</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="order">
+  <div class="footer-wrap">
+    <div>
+      <h4>TOAST!</h4>
+      <p>好吃又好玩的三明治店。</p>
+      <p>从 2019 年的一辆小推车开始，到现在的 3 家门店。</p>
+    </div>
+    <div>
+      <h4>联系我们</h4>
+      <ul>
+        <li>☎️ 电话：400-888-0420</li>
+        <li>✉️ 邮箱：hi@toast-sandwich.cn</li>
+        <li>🏪 团购合作：sales@toast-sandwich.cn</li>
+      </ul>
+    </div>
+    <div>
+      <h4>关注我们</h4>
+      <ul>
+        <li>📱 微信公众号：TOAST三明治</li>
+        <li>📷 小红书：@TOAST! 三明治</li>
+        <li>🎵 抖音：老王做三明治</li>
+      </ul>
+    </div>
+    <div>
+      <h4>外卖下单</h4>
+      <ul>
+        <li>🛵 美团外卖：搜索 TOAST!</li>
+        <li>🛵 饿了么：搜索 TOAST!</li>
+        <li>💚 微信小程序：TOAST小助手</li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright">
+    © 2019-2026 TOAST! Sandwich Co. 用心做每一块三明治 ❤️
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.menu-card').forEach((card, i) => {
+    card.addEventListener('click', () => {
+      card.style.transform = 'translate(4px, 4px) scale(0.98)';
+      card.style.boxShadow = '2px 2px 0 #000';
+      setTimeout(() => {
+        card.style.transform = '';
+        card.style.boxShadow = '';
+      }, 150);
+      alert('已加入购物车！😋 好吃的正在等你~');
+    });
+  });
+</script>
+
+</body>
+</html>

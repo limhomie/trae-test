@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>德绍工坊 BAUHAUS WERKSTATT | 包豪斯</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --red: #E2221B;
+    --yellow: #F4C900;
+    --blue: #0057B8;
+    --black: #0A0A0A;
+    --white: #F5F3EE;
+    --gray: #DAD7CD;
+    --gray-dark: #7A7772;
+    --grid: rgba(10,10,10,0.08);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+    background: var(--white);
+    color: var(--black);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    line-height: 1.5;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+      linear-gradient(0deg, var(--grid) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+    mask-image: radial-gradient(circle at 50% 50%, black 30%, transparent 100%);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, black 30%, transparent 100%);
+  }
+  .circle { border-radius: 50%; }
+  .square { border-radius: 0; }
+  .triangle {
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    -webkit-clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  }
+  .bg-red { background: var(--red); }
+  .bg-yellow { background: var(--yellow); }
+  .bg-blue { background: var(--blue); }
+  .bg-black { background: var(--black); color: var(--white); }
+  .bg-white { background: var(--white); }
+  .bg-gray { background: var(--gray); }
+  .fg-red { color: var(--red); }
+  .fg-yellow { color: var(--yellow); }
+  .fg-blue { color: var(--blue); }
+  .fg-white { color: var(--white); }
+  .mono { font-family: 'Space Mono', monospace; }
+  .sans { font-family: 'Inter', 'Noto Sans SC', sans-serif; }
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .topbar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: stretch;
+    border-bottom: 3px solid var(--black);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+  }
+  .brand-block {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    border-right: 3px solid var(--black);
+    background: var(--white);
+  }
+  .brand-mark {
+    width: 52px; height: 52px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .bm-red { background: var(--red); grid-column: 1; grid-row: 1; border-radius: 50% 0 0 0; }
+  .bm-yellow { background: var(--yellow); grid-column: 2; grid-row: 1; }
+  .bm-blue { background: var(--blue); grid-column: 1; grid-row: 2; }
+  .bm-black { background: var(--black); grid-column: 2; grid-row: 2; clip-path: polygon(0 100%, 100% 100%, 100% 0); }
+  .brand-text { display: flex; flex-direction: column; line-height: 1; }
+  .brand-name {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: 1.35rem;
+    letter-spacing: -0.5px;
+  }
+  .brand-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--gray-dark);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+  nav.nav-grid {
+    display: flex;
+    align-items: stretch;
+    background: var(--white);
+  }
+  nav.nav-grid a {
+    padding: 0 1.4rem;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--black);
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 0.88rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-right: 1px solid rgba(10,10,10,0.1);
+    position: relative;
+    transition: all 0.15s;
+  }
+  nav.nav-grid a:hover {
+    background: var(--black);
+    color: var(--white);
+  }
+  nav.nav-grid a.active {
+    background: var(--yellow);
+    color: var(--black);
+    font-weight: 700;
+  }
+  nav.nav-grid a.active::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -3px;
+    height: 3px;
+    background: var(--red);
+  }
+  .top-action {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border-left: 3px solid var(--black);
+  }
+  .top-action .meta {
+    padding: 0 1.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--gray-dark);
+    letter-spacing: 1px;
+    line-height: 1.3;
+    text-align: right;
+  }
+  .top-action .btn-cta {
+    padding: 0 2rem;
+    height: 100%;
+    background: var(--blue);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .top-action .btn-cta:hover { background: var(--black); }
+  @media (max-width: 960px) {
+    .topbar { grid-template-columns: 1fr; }
+    nav.nav-grid { flex-wrap: wrap; border-top: 2px solid var(--black); border-bottom: 2px solid var(--black); }
+    nav.nav-grid a { padding: 0.9rem 1.1rem; border-right: 1px solid rgba(10,10,10,0.08); border-bottom: 1px solid rgba(10,10,10,0.08); }
+    .brand-block { border-right: none; }
+    .top-action { border-left: none; justify-content: space-between; }
+    .top-action .btn-cta { padding: 1rem 1.8rem; }
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-rows: auto auto;
+    gap: 0;
+    margin-top: 3rem;
+    margin-bottom: 4rem;
+    border: 3px solid var(--black);
+    background: var(--white);
+    position: relative;
+  }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+  }
+  .hero-text {
+    padding: 4rem 3.5rem 3.5rem 3.5rem;
+    position: relative;
+    border-right: 3px solid var(--black);
+    overflow: hidden;
+  }
+  @media (max-width: 900px) {
+    .hero-text { border-right: none; border-bottom: 3px solid var(--black); padding: 3rem 2rem; }
+  }
+  .hero-text::after {
+    content: '';
+    position: absolute;
+    width: 240px; height: 240px;
+    right: -80px; top: -80px;
+    background: var(--yellow);
+    border-radius: 50%;
+    opacity: 1;
+  }
+  .hero-text::before {
+    content: '';
+    position: absolute;
+    width: 100px; height: 100px;
+    left: -30px; bottom: -30px;
+    background: var(--red);
+    transform: rotate(15deg);
+    z-index: 0;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+  .kicker-bar {
+    width: 40px; height: 4px; background: var(--red);
+  }
+  .kicker-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: var(--black);
+  }
+  .hero-text h1 {
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 0.95;
+    letter-spacing: -2px;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-text h1 .line { display: block; }
+  .hero-text h1 .cn {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-weight: 900;
+    letter-spacing: 2px;
+    font-size: 0.92em;
+  }
+  .hero-text h1 .accent-red { color: var(--red); }
+  .hero-text h1 .accent-blue { color: var(--blue); }
+  .hero-text h1 .block {
+    display: inline-block;
+    background: var(--black);
+    color: var(--white);
+    padding: 0.08em 0.25em 0.15em 0.25em;
+    transform: rotate(-1deg);
+  }
+  .hero-text p.lead {
+    max-width: 520px;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 2.5rem;
+    padding-left: 1.2rem;
+    border-left: 6px solid var(--blue);
+    position: relative;
+    z-index: 1;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .btn-solid {
+    padding: 1rem 1.8rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 3px solid var(--black);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: all 0.15s;
+    box-shadow: 4px 4px 0 var(--black);
+  }
+  .btn-solid:hover {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--black);
+  }
+  .btn-black { background: var(--black); color: var(--white); }
+  .btn-yellow { background: var(--yellow); color: var(--black); }
+  .hero-visual {
+    padding: 2.5rem;
+    position: relative;
+    min-height: 480px;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    gap: 0;
+    background: var(--white);
+  }
+  @media (max-width: 900px) {
+    .hero-visual { min-height: 420px; padding: 2rem; }
+  }
+  .hv-shape { position: relative; z-index: 1; }
+  .hv-1 { grid-column: 1 / 5; grid-row: 1 / 5; background: var(--red); }
+  .hv-2 { grid-column: 5 / 9; grid-row: 1 / 3; background: var(--yellow); }
+  .hv-3 {
+    grid-column: 5 / 7; grid-row: 3 / 5;
+    background: var(--blue);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    -webkit-clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  }
+  .hv-4 { grid-column: 7 / 9; grid-row: 3 / 5; background: var(--black); }
+  .hv-5 { grid-column: 1 / 3; grid-row: 5 / 7; background: var(--black); }
+  .hv-6 {
+    grid-column: 3 / 7; grid-row: 5 / 9;
+    background: var(--blue);
+    border-radius: 50%;
+    margin: 10%;
+  }
+  .hv-7 { grid-column: 7 / 9; grid-row: 5 / 7; background: var(--red); border-radius: 50%; }
+  .hv-8 { grid-column: 1 / 3; grid-row: 7 / 9; background: var(--yellow); }
+  .hv-9 { grid-column: 7 / 9; grid-row: 7 / 9; background: var(--black); }
+  .hero-meta {
+    grid-column: 1 / -1;
+    padding: 1.2rem 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    border-top: 3px solid var(--black);
+    background: var(--gray);
+  }
+  @media (max-width: 900px) {
+    .hero-meta { grid-template-columns: repeat(2, 1fr); padding: 1.2rem 1.5rem; }
+  }
+  .meta-cell {
+    border-left: 2px solid var(--black);
+    padding-left: 1rem;
+  }
+  .meta-cell:first-child { border-left: none; padding-left: 0; }
+  @media (max-width: 900px) {
+    .meta-cell { padding-left: 0.8rem; }
+    .meta-cell:nth-child(3) { border-left: none; padding-left: 0; }
+  }
+  .meta-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--black);
+  }
+  .meta-lbl {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gray-dark);
+    margin-top: 0.4rem;
+    font-weight: 500;
+  }
+  .section {
+    margin-bottom: 5rem;
+    position: relative;
+  }
+  .section-head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: end;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid var(--black);
+  }
+  .sec-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--gray);
+    line-height: 0.8;
+  }
+  .sec-title-wrap { min-width: 0; }
+  .sec-title-wrap h2 {
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    letter-spacing: -1px;
+    line-height: 1.05;
+  }
+  .sec-title-wrap h2 .sub {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray-dark);
+    font-weight: 700;
+    margin-top: 0.6rem;
+  }
+  .sec-link {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--black);
+    text-decoration: none;
+    padding: 0.6rem 0;
+    border-top: 2px solid var(--black);
+    border-bottom: 2px solid var(--black);
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .sec-link:hover { background: var(--yellow); padding-left: 0.8rem; padding-right: 0.8rem; }
+  .programs {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 0;
+    border: 3px solid var(--black);
+  }
+  .program {
+    padding: 2.2rem 2rem;
+    position: relative;
+    border-right: 2px solid var(--black);
+    border-bottom: 2px solid var(--black);
+    display: flex;
+    flex-direction: column;
+    min-height: 340px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .program:hover { background: var(--gray); }
+  .program:nth-child(4n) { border-right: none; }
+  .program:nth-last-child(-n+4) { border-bottom: none; }
+  .program .shape {
+    width: 56px; height: 56px;
+    margin-bottom: 1.5rem;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .program .num {
+    position: absolute;
+    top: 1.2rem; right: 1.2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--gray-dark);
+    font-weight: 700;
+  }
+  .program h3 {
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.3px;
+  }
+  .program h3 .en {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gray-dark);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+    font-weight: 400;
+  }
+  .program p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #444;
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+  .program .badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.25rem 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    align-self: flex-start;
+    margin-top: 1rem;
+  }
+  .badge-red { background: var(--red); color: var(--white); }
+  .badge-yellow { background: var(--yellow); color: var(--black); }
+  .badge-blue { background: var(--blue); color: var(--white); }
+  .badge-black { background: var(--black); color: var(--white); }
+  @media (max-width: 1100px) {
+    .program { grid-column: span 6 !important; }
+    .program:nth-child(2n) { border-right: none; }
+    .program:nth-child(4n) { border-right: 2px solid var(--black); }
+    .program:nth-last-child(-n+2) { border-bottom: none; }
+    .program:nth-last-child(-n+4) { border-bottom: 2px solid var(--black); }
+  }
+  @media (max-width: 600px) {
+    .program { grid-column: span 12 !important; border-right: none !important; }
+    .program { border-bottom: 2px solid var(--black); }
+    .program:last-child { border-bottom: none; }
+  }
+  .p-1 { grid-column: span 3; }
+  .p-2 { grid-column: span 3; }
+  .p-3 { grid-column: span 3; }
+  .p-4 { grid-column: span 3; }
+  .manifesto {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    border: 3px solid var(--black);
+    margin-bottom: 4rem;
+  }
+  @media (max-width: 900px) { .manifesto { grid-template-columns: 1fr; } }
+  .manif-left {
+    padding: 3.5rem 3rem;
+    background: var(--black);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .manif-left::after {
+    content: '';
+    position: absolute;
+    width: 320px; height: 320px;
+    right: -160px; bottom: -160px;
+    background: var(--yellow);
+    border-radius: 50%;
+    opacity: 0.95;
+  }
+  .manif-left::before {
+    content: '';
+    position: absolute;
+    width: 140px; height: 140px;
+    left: 3rem; top: 3rem;
+    background: var(--red);
+    transform: rotate(15deg);
+  }
+  .manif-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+  .manif-left h2 {
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .manif-left h2 .accent { color: var(--yellow); }
+  .manif-left p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(245,243,238,0.8);
+    max-width: 420px;
+    position: relative;
+    z-index: 1;
+  }
+  .manif-right {
+    padding: 3.5rem 3rem;
+    background: var(--white);
+    position: relative;
+  }
+  .principle {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 1.2rem;
+    padding: 1.5rem 0;
+    border-bottom: 2px solid rgba(10,10,10,0.1);
+    align-items: start;
+  }
+  .principle:last-child { border-bottom: none; }
+  .principle .p-shape {
+    width: 44px; height: 44px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    position: relative;
+    margin-top: 0.1rem;
+  }
+  .principle h4 {
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+    letter-spacing: -0.2px;
+  }
+  .principle h4 .en {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gray-dark);
+    letter-spacing: 1.5px;
+    margin-left: 0.6rem;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .principle p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #444;
+  }
+  .courses-head {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 3px solid var(--black);
+  }
+  @media (max-width: 800px) { .courses-head { grid-template-columns: 1fr; } }
+  .courses-head h2 {
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    line-height: 1.05;
+    letter-spacing: -1px;
+  }
+  .courses-head p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.8;
+  }
+  .course-list {
+    display: flex;
+    flex-direction: column;
+    border: 3px solid var(--black);
+    margin-bottom: 4rem;
+  }
+  .course-row {
+    display: grid;
+    grid-template-columns: 80px 90px 1fr 130px 130px 110px;
+    gap: 1rem;
+    align-items: center;
+    padding: 1.4rem 1.8rem;
+    border-bottom: 2px solid rgba(10,10,10,0.1);
+    transition: all 0.15s;
+  }
+  .course-row:last-child { border-bottom: none; }
+  .course-row:hover { background: var(--gray); }
+  @media (max-width: 1000px) {
+    .course-row {
+      grid-template-columns: 60px 80px 1fr 110px 90px;
+      grid-template-areas:
+        "code tag title time level"
+        ". tag title price btn";
+      row-gap: 0.5rem;
+    }
+    .course-code { grid-area: code; }
+    .course-tag { grid-area: tag; }
+    .course-title { grid-area: title; }
+    .course-time { grid-area: time; }
+    .course-level { grid-area: level; }
+    .course-price { grid-area: price; text-align: right; }
+    .course-btn { grid-area: btn; }
+  }
+  @media (max-width: 680px) {
+    .course-row {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas:
+        "code tag"
+        "title title"
+        "time price"
+        "level btn";
+      padding: 1.2rem;
+    }
+    .course-price { text-align: right; }
+  }
+  .course-code {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--gray-dark);
+  }
+  .course-tag {
+    width: 40px; height: 40px;
+    flex-shrink: 0;
+  }
+  .course-title h4 {
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 0.15rem;
+  }
+  .course-title p {
+    font-size: 0.8rem;
+    color: var(--gray-dark);
+    line-height: 1.5;
+  }
+  .course-time, .course-level {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #444;
+  }
+  .course-time strong, .course-level strong {
+    display: block;
+    font-size: 0.85rem;
+    letter-spacing: 0;
+    color: var(--black);
+    margin-bottom: 0.2rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    text-transform: none;
+  }
+  .course-price {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+  .course-btn {
+    padding: 0.6rem 0.8rem;
+    background: var(--black);
+    color: var(--white);
+    border: 2px solid var(--black);
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .course-btn:hover {
+    background: var(--red);
+    border-color: var(--red);
+  }
+  footer.page-foot {
+    border-top: 3px solid var(--black);
+    background: var(--black);
+    color: var(--white);
+    padding: 3rem 0 2rem 0;
+    margin-top: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-foot::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    left: -200px; top: -200px;
+    background: var(--blue);
+    border-radius: 50%;
+    opacity: 0.15;
+  }
+  .page-foot::after {
+    content: '';
+    position: absolute;
+    width: 260px; height: 260px;
+    right: -100px; bottom: -130px;
+    background: var(--red);
+    transform: rotate(30deg);
+    opacity: 0.12;
+  }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 2.5rem;
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 1;
+  }
+  @media (max-width: 850px) {
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 500px) {
+    .foot-grid { grid-template-columns: 1fr; }
+  }
+  .foot-brand p {
+    color: rgba(245,243,238,0.65);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin: 1.2rem 0 1.5rem 0;
+    max-width: 360px;
+  }
+  .foot-brand .mini-marks {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .mini-marks span {
+    width: 28px; height: 28px;
+    display: block;
+  }
+  .foot-col h5 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 1.3rem;
+    font-weight: 700;
+  }
+  .foot-col ul { list-style: none; }
+  .foot-col li {
+    padding: 0.35rem 0;
+  }
+  .foot-col a {
+    color: rgba(245,243,238,0.75);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.15s;
+  }
+  .foot-col a:hover { color: var(--white); }
+  .bottom-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.8rem;
+    border-top: 1px solid rgba(245,243,238,0.12);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: rgba(245,243,238,0.45);
+    letter-spacing: 1px;
+    flex-wrap: wrap;
+    gap: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-block">
+    <div class="brand-mark">
+      <span class="bm-red"></span>
+      <span class="bm-yellow"></span>
+      <span class="bm-blue"></span>
+      <span class="bm-black"></span>
+    </div>
+    <div class="brand-text">
+      <div class="brand-name">BAUHAUS&nbsp;WERKSTATT</div>
+      <div class="brand-tag">DESSAU · 德绍工坊 · EST. 1919 / 2026</div>
+    </div>
+  </div>
+  <nav class="nav-grid">
+    <a href="#" class="active">工坊首页</a>
+    <a href="#">课程体系</a>
+    <a href="#">导师团队</a>
+    <a href="#">毕业作品</a>
+    <a href="#">招生信息</a>
+    <a href="#">关于我们</a>
+  </nav>
+  <div class="top-action">
+    <div class="meta">
+      WS / 2026<br>学期开放申请
+    </div>
+    <button class="btn-cta">立即报名 →</button>
+  </div>
+</header>
+
+<div class="container">
+  <section class="hero-grid">
+    <div class="hero-text">
+      <div class="kicker">
+        <span class="kicker-bar"></span>
+        <span class="kicker-text">FORM FOLLOWS FUNCTION · 形随功能而生</span>
+      </div>
+      <h1>
+        <span class="line">学习<span class="accent-red">几何</span>与<span class="accent-blue">原色</span></span>
+        <span class="line cn">重 塑 设 计 的<span class="block"> 本 质 </span></span>
+      </h1>
+      <p class="lead">
+        德绍工坊继承1919年包豪斯精神，以理性主义网格、三原色系统、基础几何形态为教学核心。
+        我们拒绝装饰的浮夸，追求形式与功能的统一，培养在工业时代仍能以思考指导创作的设计师。
+      </p>
+      <div class="hero-actions">
+        <a href="#" class="btn-solid btn-black">⬛ 申请2026学期</a>
+        <a href="#" class="btn-solid btn-yellow">⬜ 下载课程手册</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hv-shape hv-1"></div>
+      <div class="hv-shape hv-2"></div>
+      <div class="hv-shape hv-3"></div>
+      <div class="hv-shape hv-4"></div>
+      <div class="hv-shape hv-5"></div>
+      <div class="hv-shape hv-6"></div>
+      <div class="hv-shape hv-7"></div>
+      <div class="hv-shape hv-8"></div>
+      <div class="hv-shape hv-9"></div>
+    </div>
+    <div class="hero-meta">
+      <div class="meta-cell">
+        <div class="meta-num fg-red">107</div>
+        <div class="meta-lbl">年教学传承</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-num fg-blue">14</div>
+        <div class="meta-lbl">工作坊方向</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-num">96%</div>
+        <div class="meta-lbl">毕业就业率</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-num" style="color:var(--yellow); -webkit-text-stroke:1px var(--black);">38</div>
+        <div class="meta-lbl">国家与地区</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="sec-number">01</div>
+      <div class="sec-title-wrap">
+        <h2>核心工作坊 Core Werkstätten<span class="sub">FOUR PRIMARY WORKSHOPS FOR FOUNDATION YEAR</span></h2>
+      </div>
+      <a href="#" class="sec-link">查看全部 →</a>
+    </div>
+    <div class="programs">
+      <div class="program p-1">
+        <span class="num">01</span>
+        <div class="shape bg-red circle"></div>
+        <h3>平面与排版设计<span class="en">Typography &amp; Print</span></h3>
+        <p>字体结构、网格系统、印刷工艺，训练视觉信息的精确表达能力。</p>
+        <span class="badge badge-red">基础必修</span>
+      </div>
+      <div class="program p-2">
+        <span class="num">02</span>
+        <div class="shape bg-yellow square"></div>
+        <h3>家具与木制品<span class="en">Cabinetmaking &amp; Wood</span></h3>
+        <p>从榫卯结构到量产思维，学习木作工艺与工业化家具设计方案。</p>
+        <span class="badge badge-yellow">工坊实践</span>
+      </div>
+      <div class="program p-3">
+        <span class="num">03</span>
+        <div class="shape bg-blue triangle"></div>
+        <h3>金属与玻璃工艺<span class="en">Metalwork &amp; Glass</span></h3>
+        <p>锻造、焊接、吹制，掌握工业时代最具表现力的材料语言。</p>
+        <span class="badge badge-blue">工坊实践</span>
+      </div>
+      <div class="program p-4">
+        <span class="num">04</span>
+        <div class="shape bg-black" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); border-radius:0;"></div>
+        <h3>建筑与空间规划<span class="en">Architecture &amp; Space</span></h3>
+        <p>结构逻辑、功能分区、模数化设计，构建人在空间中的栖居秩序。</p>
+        <span class="badge badge-black">高阶方向</span>
+      </div>
+      <div class="program p-1">
+        <span class="num">05</span>
+        <div class="shape bg-red" style="border-radius:0;"></div>
+        <h3>纺织与壁毯设计<span class="en">Weaving Workshop</span></h3>
+        <p>经纬之间的几何构成实验，为建筑与工业产品开发定制织物系统。</p>
+        <span class="badge badge-red">工坊实践</span>
+      </div>
+      <div class="program p-2">
+        <span class="num">06</span>
+        <div class="shape bg-yellow circle"></div>
+        <h3>色彩与构成理论<span class="en">Vassily Kandinsky Course</span></h3>
+        <p>形与色的对应、点线面的构成法则，建立理性的视觉判断体系。</p>
+        <span class="badge badge-yellow">基础必修</span>
+      </div>
+      <div class="program p-3">
+        <span class="num">07</span>
+        <div class="shape bg-blue square"></div>
+        <h3>舞台与剧场设计<span class="en">Oskar Schlemmer Stage</span></h3>
+        <p>空间、身体、动作三位一体的实验，探索人机之间的几何关系。</p>
+        <span class="badge badge-blue">选修方向</span>
+      </div>
+      <div class="program p-4">
+        <span class="num">08</span>
+        <div class="shape bg-black triangle"></div>
+        <h3>工业产品原型<span class="en">Industrial Prototyping</span></h3>
+        <p>从需求建模到CAD与3D打印输出，完成一件可量产的产品原型。</p>
+        <span class="badge badge-black">高阶方向</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="manifesto">
+    <div class="manif-left">
+      <div class="manif-label">◼ MANIFESTO · 教 学 宣 言</div>
+      <h2>
+        艺术与技术，<br>
+        <span class="accent">不再对立。</span>
+      </h2>
+      <p>
+        我们相信建筑、雕塑、绘画本是一体，设计师不应再被画室与车间的围墙所分隔。
+        每一位学员都应同时是思考者与工匠，是工程师也是艺术家。
+      </p>
+    </div>
+    <div class="manif-right">
+      <div class="principle">
+        <div class="p-shape bg-red circle"></div>
+        <div>
+          <h4>从零出发 <span class="en">Begin with Zero</span></h4>
+          <p>忘记既有风格的束缚，以点、线、面、圆、方、三角为唯一词汇，重建你的设计语法。</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="p-shape bg-yellow square"></div>
+        <div>
+          <h4>功能先行 <span class="en">Function First</span></h4>
+          <p>形式由功能决定，每一个色块、每一根线条都必须回答「为什么存在」。</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="p-shape bg-blue triangle"></div>
+        <div>
+          <h4>动手思考 <span class="en">Thinking Through Hands</span></h4>
+          <p>在工坊里学习，在材料中思考。不做只存在于图纸上的方案。</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="p-shape bg-black" style="width:32px;height:32px;margin-top:6px;"></div>
+        <div>
+          <h4>面向工业 <span class="en">For Machine Age</span></h4>
+          <p>设计不是为少数收藏家服务，而是为批量生产、为大众生活而存在。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="sec-number">02</div>
+      <div class="sec-title-wrap">
+        <h2>2026冬季学期课程 Curriculum 2026W<span class="sub">APPLY BY 2026 / 09 / 30 · 9月30日前提交申请</span></h2>
+      </div>
+      <a href="#" class="sec-link">完整手册 →</a>
+    </div>
+    <div class="course-list">
+      <div class="course-row">
+        <div class="course-code mono">W-101</div>
+        <div class="course-tag bg-red circle"></div>
+        <div class="course-title">
+          <h4>基础构成：点线面</h4>
+          <p>Vorkurs · 康定斯基基础理论课程</p>
+        </div>
+        <div class="course-time"><strong>周一/周三</strong>09:00 – 12:00</div>
+        <div class="course-level"><strong>入门</strong>LEVEL 1</div>
+        <div class="course-price">¥ 3,800</div>
+        <button class="course-btn">申请</button>
+      </div>
+      <div class="course-row">
+        <div class="course-code mono">W-204</div>
+        <div class="course-tag bg-yellow square"></div>
+        <div class="course-title">
+          <h4>字体与网格系统</h4>
+          <p>Typography &amp; Grid · 瑞士平面设计方法</p>
+        </div>
+        <div class="course-time"><strong>周二/周四</strong>14:00 – 17:00</div>
+        <div class="course-level"><strong>进阶</strong>LEVEL 2</div>
+        <div class="course-price">¥ 5,200</div>
+        <button class="course-btn">申请</button>
+      </div>
+      <div class="course-row">
+        <div class="course-code mono">W-317</div>
+        <div class="course-tag bg-blue triangle"></div>
+        <div class="course-title">
+          <h4>色彩理论与三原色系统</h4>
+          <p>Color Theory · 伊顿色彩体系 + 实践练习</p>
+        </div>
+        <div class="course-time"><strong>周三/周五</strong>09:00 – 12:00</div>
+        <div class="course-level"><strong>入门</strong>LEVEL 1</div>
+        <div class="course-price">¥ 4,500</div>
+        <button class="course-btn">申请</button>
+      </div>
+      <div class="course-row">
+        <div class="course-code mono">W-426</div>
+        <div class="course-tag bg-black"></div>
+        <div class="course-title">
+          <h4>木工家具设计与制作</h4>
+          <p>Workshop · 瓦西里椅 / 巴塞罗那椅解构与制作</p>
+        </div>
+        <div class="course-time"><strong>周六全天</strong>09:00 – 17:00</div>
+        <div class="course-level"><strong>高阶</strong>LEVEL 3</div>
+        <div class="course-price">¥ 8,800</div>
+        <button class="course-btn">申请</button>
+      </div>
+      <div class="course-row">
+        <div class="course-code mono">W-531</div>
+        <div class="course-tag bg-red square"></div>
+        <div class="course-title">
+          <h4>建筑空间与模数</h4>
+          <p>Architecture · 密斯凡德罗流动空间案例分析</p>
+        </div>
+        <div class="course-time"><strong>周二/周四</strong>09:00 – 12:00</div>
+        <div class="course-level"><strong>高阶</strong>LEVEL 3</div>
+        <div class="course-price">¥ 6,400</div>
+        <button class="course-btn">申请</button>
+      </div>
+      <div class="course-row">
+        <div class="course-code mono">W-648</div>
+        <div class="course-tag bg-yellow circle"></div>
+        <div class="course-title">
+          <h4>现代主义设计史</h4>
+          <p>History · 从工艺美术运动到国际主义风格</p>
+        </div>
+        <div class="course-time"><strong>周五下午</strong>14:00 – 17:00</div>
+        <div class="course-level"><strong>入门</strong>LEVEL 1</div>
+        <div class="course-price">¥ 3,200</div>
+        <button class="course-btn">申请</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="page-foot">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand-text" style="margin-bottom:0.5rem;">
+          <div class="brand-name fg-white">BAUHAUS WERKSTATT</div>
+          <div class="brand-tag" style="color:rgba(245,243,238,0.55);">DESSAU · 德绍工坊</div>
+        </div>
+        <p>
+          继承1919年魏玛包豪斯学院的精神遗产，在二十一世纪继续推动
+          艺术、工艺与工业的统一，为大众生活创造真实、理性、耐久的设计。
+        </p>
+        <div class="mini-marks">
+          <span class="bg-red circle"></span>
+          <span class="bg-yellow square"></span>
+          <span class="bg-blue triangle"></span>
+          <span class="bg-white" style="width:28px;height:28px;"></span>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>课程体系</h5>
+        <ul>
+          <li><a href="#">基础预科 Vorkurs</a></li>
+          <li><a href="#">工坊 Werkstätten</a></li>
+          <li><a href="#">高阶方向 Meister</a></li>
+          <li><a href="#">夏季学院 Sommer</a></li>
+          <li><a href="#">线上课程 Online</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>关于工坊</h5>
+        <ul>
+          <li><a href="#">历史与传承</a></li>
+          <li><a href="#">导师团队</a></li>
+          <li><a href="#">毕业校友</a></li>
+          <li><a href="#">合作伙伴</a></li>
+          <li><a href="#">工作机会</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>招生与联系</h5>
+        <ul>
+          <li><a href="#">申请流程</a></li>
+          <li><a href="#">奖学金项目</a></li>
+          <li><a href="#">参观工坊</a></li>
+          <li><a href="#">📧 admission@bauhaus.sh</a></li>
+          <li><a href="#">📞 +86 21 1919 0226</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom-line">
+      <span>© 2026 BAUHAUS WERKSTATT · 德绍工坊 · 版权所有</span>
+      <span>FORM · FUNKTION · FÄHIGKEIT</span>
+      <span>设计的目标是人，不是物。</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

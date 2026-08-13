@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRAG/MENTS — 解构建筑联合工作室</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Mono:wght@300;500&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Work+Sans:wght@100;300;400;600;800&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --dec-bg: #F2EFE9;
+  --dec-dark: #1A1A1A;
+  --dec-gray: #5E5A54;
+  --dec-steel: #8A8E95;
+  --dec-accent: #E8452B;
+  --dec-yellow: #E8C84A;
+  --dec-blue: #2B5DE8;
+  --dec-cream: #EDE7D8;
+}
+
+body {
+  background: var(--dec-bg);
+  color: var(--dec-dark);
+  font-family: 'Work Sans', 'ZCOOL XiaoWei', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(90deg, rgba(26,26,26,0.03) 1px, transparent 1px) 0 0 / 80px 100%,
+    linear-gradient(0deg, rgba(26,26,26,0.03) 1px, transparent 1px) 0 0 / 100% 80px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sticky-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 18px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  mix-blend-mode: difference;
+  color: #fff;
+  pointer-events: none;
+}
+
+.sticky-nav > * { pointer-events: auto; }
+
+.sticky-nav .brand {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 1px;
+  transform: rotate(-4deg);
+}
+
+.sticky-nav .brand span {
+  color: var(--dec-accent);
+  font-style: italic;
+}
+
+.sticky-nav .menu-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border: 1px solid currentColor;
+  transform: rotate(2deg);
+  cursor: pointer;
+}
+
+.hero-wrap {
+  position: relative;
+  min-height: 100vh;
+  z-index: 1;
+  padding: 100px 40px 60px;
+}
+
+.hero-title-a {
+  position: absolute;
+  top: 14%;
+  left: 6%;
+  font-family: 'Abril Fatface', 'Playfair Display', serif;
+  font-size: clamp(70px, 14vw, 200px);
+  line-height: 0.85;
+  color: var(--dec-dark);
+  letter-spacing: -3px;
+  transform: rotate(-3deg);
+  z-index: 3;
+}
+
+.hero-title-a span {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--dec-dark);
+  transform: translateX(40px);
+  font-style: italic;
+}
+
+.hero-title-b {
+  position: absolute;
+  top: 38%;
+  right: 5%;
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: clamp(48px, 9vw, 130px);
+  line-height: 0.9;
+  color: var(--dec-accent);
+  transform: rotate(5deg);
+  z-index: 4;
+  letter-spacing: -2px;
+  mix-blend-mode: multiply;
+}
+
+.hero-title-b em {
+  font-style: italic;
+  color: var(--dec-dark);
+  font-weight: 700;
+}
+
+.hero-chinese {
+  position: absolute;
+  top: 58%;
+  left: 12%;
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: clamp(28px, 5vw, 64px);
+  letter-spacing: 14px;
+  color: var(--dec-gray);
+  transform: rotate(-6deg);
+  z-index: 2;
+}
+
+.hero-chinese::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 0;
+  width: 80%;
+  height: 4px;
+  background: var(--dec-blue);
+  transform: skewX(-20deg);
+}
+
+.hero-chinese::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  right: 0;
+  width: 60%;
+  height: 2px;
+  background: var(--dec-yellow);
+}
+
+.hero-fragment-1 {
+  position: absolute;
+  top: 20%;
+  right: 28%;
+  width: 28vw;
+  height: 36vw;
+  max-width: 360px;
+  max-height: 460px;
+  background: var(--dec-dark);
+  clip-path: polygon(0 0, 100% 8%, 92% 100%, 8% 92%);
+  z-index: 1;
+  overflow: hidden;
+  transform: rotate(-2deg);
+}
+
+.hero-fragment-1::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.06) 50%, transparent 60%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 12px);
+}
+
+.hero-fragment-2 {
+  position: absolute;
+  bottom: 12%;
+  right: 12%;
+  width: 18vw;
+  height: 18vw;
+  max-width: 220px;
+  max-height: 220px;
+  background: var(--dec-yellow);
+  clip-path: polygon(20% 0, 100% 20%, 80% 100%, 0 80%);
+  z-index: 2;
+  transform: rotate(8deg);
+  mix-blend-mode: multiply;
+}
+
+.hero-fragment-3 {
+  position: absolute;
+  bottom: 30%;
+  left: 22%;
+  width: 12vw;
+  height: 22vw;
+  max-width: 140px;
+  max-height: 260px;
+  background: var(--dec-blue);
+  clip-path: polygon(0 10%, 100% 0, 90% 100%, 10% 88%);
+  z-index: 2;
+  transform: rotate(6deg);
+  mix-blend-mode: multiply;
+}
+
+.hero-meta {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--dec-gray);
+  max-width: 280px;
+  transform: rotate(-1deg);
+}
+
+.hero-meta strong {
+  display: block;
+  color: var(--dec-dark);
+  font-weight: 500;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.hero-meta .coords {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border: 1px solid var(--dec-dark);
+  transform: rotate(-1deg);
+}
+
+.hero-credit {
+  position: absolute;
+  bottom: 40px;
+  right: 40px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--dec-gray);
+  transform: rotate(2deg);
+  text-align: right;
+  max-width: 220px;
+}
+
+.hero-credit::before {
+  content: '—';
+  margin-right: 6px;
+  color: var(--dec-accent);
+}
+
+@media (max-width: 800px) {
+  .hero-fragment-1, .hero-fragment-2, .hero-fragment-3 { opacity: 0.35; }
+  .hero-title-b { top: auto; bottom: 28%; right: 8%; }
+  .hero-chinese { top: 46%; }
+}
+
+.decon-section {
+  position: relative;
+  padding: 140px 40px;
+  z-index: 1;
+}
+
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--dec-gray);
+  display: inline-block;
+  padding: 6px 12px;
+  border-left: 3px solid var(--dec-accent);
+  transform: rotate(-1deg);
+  margin-bottom: 40px;
+}
+
+.broken-grid {
+  position: relative;
+  max-width: 1300px;
+  margin: 0 auto;
+  min-height: 800px;
+}
+
+.bg-card {
+  position: absolute;
+  background: var(--dec-cream);
+  border: 1px solid var(--dec-dark);
+  padding: 36px 32px;
+  max-width: 420px;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.bg-card:hover {
+  z-index: 50 !important;
+  filter: drop-shadow(8px 8px 0 var(--dec-dark));
+}
+
+.bgc-1 {
+  top: 0;
+  left: 4%;
+  width: 38%;
+  transform: rotate(-2.5deg);
+  background: var(--dec-dark);
+  color: var(--dec-bg);
+  z-index: 6;
+}
+
+.bgc-1 h3 {
+  font-family: 'Abril Fatface', serif;
+  font-size: clamp(24px, 3vw, 40px);
+  line-height: 1.05;
+  margin-bottom: 16px;
+  color: var(--dec-yellow);
+}
+
+.bgc-1 h3 em {
+  font-style: italic;
+  font-family: 'Playfair Display', serif;
+  color: var(--dec-bg);
+  font-weight: 400;
+}
+
+.bgc-1 p {
+  font-size: 14px;
+  line-height: 1.8;
+  opacity: 0.85;
+}
+
+.bgc-1::before {
+  content: '01';
+  position: absolute;
+  top: -16px;
+  right: 20px;
+  font-family: 'DM Mono', monospace;
+  font-size: 48px;
+  color: var(--dec-accent);
+  transform: rotate(4deg);
+}
+
+.bgc-2 {
+  top: 80px;
+  right: 6%;
+  width: 36%;
+  transform: rotate(3deg);
+  z-index: 5;
+}
+
+.bgc-2 .bld-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background:
+    linear-gradient(115deg, transparent 45%, var(--dec-accent) 45% 50%, var(--dec-dark) 50%),
+    repeating-linear-gradient(0deg, var(--dec-steel) 0 2px, transparent 2px 18px),
+    var(--dec-bg);
+  margin-bottom: 20px;
+  border: 2px solid var(--dec-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.bgc-2 .bld-img::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: 30%;
+  width: 60%;
+  height: 140%;
+  background: var(--dec-dark);
+  transform: rotate(14deg);
+}
+
+.bgc-2 h4 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 20px;
+  margin-bottom: 8px;
+  transform: rotate(-1deg);
+}
+
+.bgc-2 .loc {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--dec-gray);
+  letter-spacing: 2px;
+}
+
+.bgc-2::before {
+  content: 'PROJ/007';
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--dec-accent);
+  letter-spacing: 2px;
+}
+
+.bgc-3 {
+  top: 340px;
+  left: 18%;
+  width: 32%;
+  transform: rotate(1.5deg);
+  z-index: 4;
+  background: var(--dec-yellow);
+}
+
+.bgc-3 ul {
+  list-style: none;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+}
+
+.bgc-3 li {
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--dec-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.bgc-3 li span:first-child {
+  font-style: italic;
+}
+
+.bgc-3 li span:last-child {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.bgc-4 {
+  top: 400px;
+  right: 14%;
+  width: 26%;
+  transform: rotate(-4deg);
+  z-index: 7;
+  background: var(--dec-blue);
+  color: var(--dec-bg);
+  border-color: var(--dec-dark);
+  padding: 32px 28px;
+}
+
+.bgc-4 h4 {
+  font-family: 'Abril Fatface', serif;
+  font-size: 32px;
+  line-height: 0.95;
+  margin-bottom: 16px;
+  color: var(--dec-yellow);
+  transform: rotate(-1deg);
+}
+
+.bgc-4 blockquote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.7;
+  position: relative;
+  padding-left: 16px;
+  border-left: 2px solid var(--dec-yellow);
+}
+
+.bgc-4 cite {
+  display: block;
+  margin-top: 14px;
+  font-size: 11px;
+  opacity: 0.75;
+  letter-spacing: 1px;
+}
+
+.bgc-5 {
+  top: 620px;
+  left: 2%;
+  width: 30%;
+  transform: rotate(2.5deg);
+  z-index: 3;
+  background: var(--dec-bg);
+}
+
+.bgc-5 .stat {
+  font-family: 'Abril Fatface', serif;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--dec-accent);
+  letter-spacing: -2px;
+}
+
+.bgc-5 .stat-caption {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--dec-gray);
+  margin-top: 8px;
+}
+
+.bgc-5 p {
+  margin-top: 18px;
+  font-size: 13px;
+  line-height: 1.8;
+  padding-top: 18px;
+  border-top: 1px solid var(--dec-dark);
+}
+
+.bgc-6 {
+  top: 600px;
+  right: 2%;
+  width: 34%;
+  transform: rotate(-1.5deg);
+  z-index: 4;
+  background: var(--dec-dark);
+  color: var(--dec-bg);
+}
+
+.bgc-6 h4 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.bgc-6 h4 span {
+  color: var(--dec-accent);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.bgc-6 .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.bgc-6 .tags span {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 5px 10px;
+  border: 1px solid currentColor;
+  opacity: 0.8;
+}
+
+.bgc-6 .tags span.hot {
+  background: var(--dec-accent);
+  color: var(--dec-bg);
+  border-color: var(--dec-accent);
+}
+
+.bgc-6 p {
+  font-size: 13px;
+  line-height: 1.8;
+  opacity: 0.85;
+}
+
+.bgc-7 {
+  top: 280px;
+  left: 52%;
+  width: 100px;
+  height: 100px;
+  background: var(--dec-accent);
+  z-index: 5;
+  padding: 0;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  transform: rotate(12deg);
+  transition: all 0.4s;
+}
+
+.bgc-7:hover {
+  transform: rotate(192deg);
+}
+
+@media (max-width: 1000px) {
+  .broken-grid { position: relative; }
+  .bg-card {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    max-width: 520px;
+    margin: 0 auto 32px;
+    transform: rotate(0deg) !important;
+  }
+  .bgc-7 { display: none; }
+}
+
+.skew-band {
+  position: relative;
+  background: var(--dec-dark);
+  color: var(--dec-bg);
+  padding: 100px 40px;
+  margin: 60px 0;
+  transform: skewY(-4deg);
+  z-index: 1;
+  overflow: hidden;
+}
+
+.skew-band > * {
+  transform: skewY(4deg);
+}
+
+.skew-band::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -10%;
+  width: 60%;
+  height: 100%;
+  background: var(--dec-accent);
+  clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
+  transform: skewY(4deg);
+  opacity: 0.9;
+}
+
+.skew-band-inner {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  z-index: 2;
+}
+
+@media (max-width: 800px) {
+  .skew-band-inner { grid-template-columns: 1fr; gap: 40px; }
+}
+
+.skew-band h2 {
+  font-family: 'Abril Fatface', serif;
+  font-size: clamp(36px, 6vw, 80px);
+  line-height: 0.95;
+  letter-spacing: -1px;
+}
+
+.skew-band h2 em {
+  font-style: italic;
+  font-family: 'Playfair Display', serif;
+  color: var(--dec-yellow);
+  font-weight: 400;
+}
+
+.skew-band p {
+  font-size: 16px;
+  line-height: 2;
+  opacity: 0.9;
+  max-width: 420px;
+}
+
+.collab-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 2px solid var(--dec-dark);
+  border-bottom: 2px solid var(--dec-dark);
+  transform: rotate(-0.5deg);
+  margin-bottom: 120px;
+}
+
+@media (max-width: 800px) {
+  .collab-grid { grid-template-columns: repeat(2, 1fr); transform: none; }
+}
+
+.collab-item {
+  padding: 40px 28px;
+  border-right: 2px solid var(--dec-dark);
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s;
+  overflow: hidden;
+}
+
+.collab-item:nth-child(4n) { border-right: none; }
+@media (max-width: 800px) {
+  .collab-item:nth-child(2n) { border-right: none; }
+  .collab-item:nth-child(-n+2) { border-bottom: 2px solid var(--dec-dark); }
+}
+
+.collab-item:nth-child(odd) { transform: translateY(-6px); background: var(--dec-cream); }
+.collab-item:nth-child(even) { transform: translateY(4px); }
+
+.collab-item:hover {
+  background: var(--dec-dark);
+  color: var(--dec-bg);
+  transform: translateY(0) rotate(-1deg);
+  z-index: 2;
+}
+
+.collab-item:hover .c-num { color: var(--dec-yellow); }
+
+.c-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--dec-accent);
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+  display: block;
+}
+
+.c-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.c-name em {
+  font-style: italic;
+  font-weight: 400;
+  opacity: 0.75;
+  display: block;
+  font-size: 14px;
+  letter-spacing: 0;
+  margin-top: 6px;
+}
+
+.c-role {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid currentColor;
+}
+
+.final-decon {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto 120px;
+  padding: 60px 40px;
+}
+
+.fd-title {
+  font-family: 'Abril Fatface', serif;
+  font-size: clamp(48px, 10vw, 140px);
+  line-height: 0.85;
+  color: var(--dec-dark);
+  letter-spacing: -3px;
+  position: relative;
+  display: inline-block;
+}
+
+.fd-title::after {
+  content: '建筑/';
+  position: absolute;
+  top: -30%;
+  right: -30%;
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 32px;
+  letter-spacing: 18px;
+  color: var(--dec-accent);
+  transform: rotate(-10deg);
+  font-weight: normal;
+  -webkit-text-stroke: 0;
+}
+
+.fd-title span {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--dec-dark);
+  display: block;
+  font-style: italic;
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  transform: translateX(80px) rotate(3deg);
+  margin-top: -10px;
+}
+
+.fd-cta {
+  display: inline-block;
+  margin-top: 60px;
+  padding: 28px 60px;
+  background: var(--dec-accent);
+  color: var(--dec-bg);
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 2px;
+  border: 2px solid var(--dec-dark);
+  cursor: pointer;
+  text-decoration: none;
+  transform: rotate(-2deg);
+  transition: all 0.2s;
+  position: relative;
+  z-index: 2;
+}
+
+.fd-cta:hover {
+  background: var(--dec-dark);
+  transform: rotate(0deg) translate(4px, 4px);
+  box-shadow: -8px -8px 0 var(--dec-yellow);
+}
+
+.fd-cta::before {
+  content: 'START';
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 4px 10px;
+  background: var(--dec-yellow);
+  color: var(--dec-dark);
+  transform: rotate(6deg);
+}
+
+.fd-shape-a {
+  position: absolute;
+  top: 80px;
+  right: 80px;
+  width: 240px;
+  height: 240px;
+  background: var(--dec-steel);
+  clip-path: polygon(0 0, 60% 0, 100% 50%, 80% 100%, 0 70%);
+  opacity: 0.4;
+  z-index: 0;
+}
+
+.fd-shape-b {
+  position: absolute;
+  bottom: -20px;
+  right: 200px;
+  width: 140px;
+  height: 140px;
+  background: var(--dec-yellow);
+  clip-path: circle(50% at 30% 30%);
+  opacity: 0.8;
+  z-index: 1;
+  mix-blend-mode: multiply;
+}
+
+.site-footer {
+  position: relative;
+  padding: 80px 40px 40px;
+  background: var(--dec-dark);
+  color: var(--dec-bg);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.site-footer::before {
+  content: 'Frag';
+  position: absolute;
+  bottom: -60px;
+  left: -20px;
+  font-family: 'Abril Fatface', serif;
+  font-size: 260px;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.06);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.footer-inner {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+@media (max-width: 900px) {
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+
+.footer-brand-block h3 {
+  font-family: 'Abril Fatface', serif;
+  font-size: 40px;
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+
+.footer-brand-block h3 span {
+  color: var(--dec-accent);
+  font-style: italic;
+  font-family: 'Playfair Display', serif;
+}
+
+.footer-brand-block p {
+  font-size: 13px;
+  line-height: 1.9;
+  opacity: 0.65;
+  max-width: 320px;
+}
+
+.footer-col h5 {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--dec-accent);
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  display: inline-block;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col li {
+  font-size: 13px;
+  padding: 6px 0;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.footer-col li:hover {
+  opacity: 1;
+  transform: translateX(4px);
+  color: var(--dec-yellow);
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 24px auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  opacity: 0.4;
+  text-transform: uppercase;
+}
+</style>
+</head>
+<body>
+
+<div class="sticky-nav">
+  <div class="brand">FRAG<span>/</span>MENTS</div>
+  <div class="menu-tag">[ menu · 菜单 ]</div>
+</div>
+
+<section class="hero-wrap">
+  <div class="hero-fragment-1"></div>
+  <div class="hero-fragment-2"></div>
+  <div class="hero-fragment-3"></div>
+
+  <h1 class="hero-title-a">Decon<span>struct</span></h1>
+  <h2 class="hero-title-b">不<em>完整</em>的<br>完整。</h2>
+  <div class="hero-chinese">解 构 建 筑</div>
+
+  <div class="hero-meta">
+    <strong>联合建筑工作室 · STUDIO № 35</strong>
+    我们不建造建筑——我们拆解秩序。每一处错位都是一次对惯性的提问。
+    <span class="coords">31°14′N 121°29′E / SHANGHAI</span>
+  </div>
+
+  <div class="hero-credit">
+    秩序是给胆小鬼的<br>避难所。
+  </div>
+</section>
+
+<section class="decon-section">
+  <div class="section-label">/ 在 建 项 目 · PROJECTS UNDER CONSTRUCTION</div>
+  <div class="broken-grid">
+    <div class="bg-card bgc-1">
+      <h3>不连续的<em>连续性</em></h3>
+      <p>建筑不再是从A到B的顺畅叙述。我们插入断裂、错位、意外的开口，让每一次转身都成为一次认知的重启。解构不是毁坏——是重新组织可能性。</p>
+    </div>
+    <div class="bg-card bgc-2">
+      <div class="bld-img"></div>
+      <h4>褶皱博物馆</h4>
+      <div class="loc">Ningbo · Zhejiang · 2026</div>
+    </div>
+    <div class="bg-card bgc-3">
+      <ul>
+        <li><span>项目总数</span><span>147 个</span></li>
+        <li><span>已建成</span><span>93 个</span></li>
+        <li><span>在建</span><span>28 个</span></li>
+        <li><span>奖项</span><span>41 项</span></li>
+        <li><span>合伙人</span><span>9 位</span></li>
+      </ul>
+    </div>
+    <div class="bg-card bgc-4">
+      <h4>"Chaos is a form of order."</h4>
+      <blockquote>建筑不是容器，而是事件。墙体不只是分隔，也是对话。屋顶不只是遮蔽，也是宣言。我们相信所有被故意打碎的东西，都会以更真实的方式重新站起来。</blockquote>
+      <cite>— Gehry & Lin, founding manifesto</cite>
+    </div>
+    <div class="bg-card bgc-5">
+      <div class="stat">26</div>
+      <div class="stat-caption">年 · 实践经验</div>
+      <p>从1999年的第一个违章加建开始，我们就认定：规则是用来被小心地、有尊严地打破的。</p>
+    </div>
+    <div class="bg-card bgc-6">
+      <h4>正在招聘<span>· 3 席</span></h4>
+      <div class="tags">
+        <span class="hot">建筑设计师</span>
+        <span>参数化研究员</span>
+        <span>模型制作师</span>
+        <span>理论批评</span>
+        <span class="hot">实习生</span>
+      </div>
+      <p>我们希望你热爱不稳定、拥抱失控、并且在图纸的矛盾处看见诗。</p>
+    </div>
+    <div class="bg-card bgc-7" title="rotate me"></div>
+  </div>
+</section>
+
+<section class="skew-band">
+  <div class="skew-band-inner">
+    <h2>我们不做<em>完美的</em>建筑。<br>我们做真实的。</h2>
+    <p>真正的城市是嘈杂的、凌乱的、正在修复的。我们的设计从不假装那些不规则不存在——它们拥抱它们。倾斜的梁、错位的墙、意外的窗，都是建筑诚实的一部分。</p>
+  </div>
+</section>
+
+<section class="decon-section">
+  <div class="section-label">/ 合 作 伙 伴 · COLLABORATORS</div>
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <h2 style="font-family: 'Abril Fatface', serif; font-size: clamp(32px, 5vw, 56px); margin-bottom: 60px; line-height: 1; transform: rotate(-1deg); display: inline-block;">
+      与我们一起<span style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; color: var(--dec-accent);">制造混乱</span>的人
+    </h2>
+  </div>
+  <div class="collab-grid">
+    <div class="collab-item">
+      <span class="c-num">C01</span>
+      <div class="c-name">Guggenheim<em>古根海姆基金会</em></div>
+      <div class="c-role">Museum Client · 美术馆委托</div>
+    </div>
+    <div class="collab-item">
+      <span class="c-num">C02</span>
+      <div class="c-name">OMA / AMO<em>大都会建筑事务所</em></div>
+      <div class="c-role">Research Partner · 研究伙伴</div>
+    </div>
+    <div class="collab-item">
+      <span class="c-num">C03</span>
+      <div class="c-name">同济大学 CAUP<em>建筑与城市规划学院</em></div>
+      <div class="c-role">Academic Lab · 学术实验室</div>
+    </div>
+    <div class="collab-item">
+      <span class="c-num">C04</span>
+      <div class="c-name">Bollinger + Grohmann<em>结构工程师事务所</em></div>
+      <div class="c-role">Structure · 结构顾问</div>
+    </div>
+    <div class="collab-item">
+      <span class="c-num">C05</span>
+      <div class="c-name">Zumtobel<em>照明系统供应商</em></div>
+      <div class="c-role">Lighting Design · 光影设计</div>
+    </div>
+    <div class="collab-item">
+      <span class="c-num">C06</span>
+      <div class="c-name">先锋书局<em>独立出版机构</em></div>
+      <div class="c-role">Publications · 出版物合作</div>
+    </div>
+    <div class="collab-item">
+      <span class="c-num">C07</span>
+      <div class="c-name">Diller Scofidio<em>跨界设计工作室</em></div>
+      <div class="c-role">Joint Designs · 联合设计</div>
+    </div>
+    <div class="collab-item">
+      <span class="c-num">C08</span>
+      <div class="c-name">Morphosis<em>形态发生学研究所</em></div>
+      <div class="c-role">Parametric Lab · 参数化</div>
+    </div>
+  </div>
+</section>
+
+<section class="final-decon">
+  <div class="fd-shape-a"></div>
+  <div class="fd-shape-b"></div>
+  <h2 class="fd-title">Let's<br><span>break</span> it.</h2>
+  <button class="fd-cta" onclick="alert('碎片正在重组中……请保持不平衡的状态等待。')">开始一个项目 →</button>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand-block">
+      <h3>FRAG<span>/</span>MENTS</h3>
+      <p>解构建筑联合工作室。上海、柏林、洛杉矶三地办公。我们相信最坚固的结构，往往是那些曾经碎裂过的。</p>
+    </div>
+    <div class="footer-col">
+      <h5>工作室</h5>
+      <ul>
+        <li>上海 · 徐汇</li>
+        <li>柏林 · Kreuzberg</li>
+        <li>洛杉矶 · Downtown</li>
+        <li>东京 · 出张所</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>档案</h5>
+      <ul>
+        <li>建筑项目</li>
+        <li>城市策略</li>
+        <li>展览设计</li>
+        <li>理论写作</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>联系</h5>
+      <ul>
+        <li>hello@fragments.arch</li>
+        <li>press@fragments.arch</li>
+        <li>jobs@fragments.arch</li>
+        <li>+86 21 6688 3535</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 FRAGMENTS ARCHITECTURE COLLECTIVE</span>
+    <span>NO ORDER · NO HARMONY · NO APOLOGIES</span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.bg-card').forEach(card => {
+  card.addEventListener('mouseenter', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const tx = (x / rect.width - 0.5) * 8;
+    const ty = (y / rect.height - 0.5) * 8;
+    const baseRot = parseFloat(getComputedStyle(card).transform.match(/rotate\(([-\d.]+)deg\)/)?.[1] || 0);
+    card.style.transform = `translate(${tx}px, ${ty}px) rotate(${baseRot + 1}deg) scale(1.02)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+document.querySelectorAll('.collab-item').forEach((ci, i) => {
+  const rot = (i % 2 === 0 ? -1 : 1) * 0.8;
+  ci.style.transform += ` rotate(${rot}deg)`;
+});
+
+const fdShapeA = document.querySelector('.fd-shape-a');
+const fdShapeB = document.querySelector('.fd-shape-b');
+document.querySelector('.final-decon').addEventListener('mousemove', (e) => {
+  const r = e.currentTarget.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - 0.5;
+  const y = (e.clientY - r.top) / r.height - 0.5;
+  fdShapeA.style.transform = `translate(${x * 20}px, ${y * 20}px) rotate(${x * 6}deg)`;
+  fdShapeB.style.transform = `translate(${-x * 16}px, ${-y * 16}px) rotate(${-x * 8}deg)`;
+});
+</script>
+</body>
+</html>

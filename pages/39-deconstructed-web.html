@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DELTA/// — 解构即建构 / Deconstruction as Construction</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Abril+Fatface&family=JetBrains+Mono:wght@100;300;500;800&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{
+  background:#f4f1ea;
+  color:#111;
+  overflow-x:hidden;
+  font-family:'JetBrains Mono',monospace;
+  position:relative;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,0,0,.04) 1px,transparent 1px);
+  background-size:80px 80px,80px 80px;
+  z-index:0;pointer-events:none;
+}
+body::after{
+  content:"";
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse at 10% 10%,rgba(255,200,0,.15),transparent 50%),
+    radial-gradient(ellipse at 90% 80%,rgba(200,0,50,.12),transparent 50%);
+  z-index:0;pointer-events:none;
+}
+::selection{background:#111;color:#ffc800}
+
+.hidden-nav{
+  position:fixed;
+  z-index:999;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  background:#111;color:#fff;
+  padding:6px 10px;
+  cursor:pointer;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  writing-mode:vertical-rl;
+  transition:all .4s;
+}
+.hidden-nav.a{top:22%;right:2px;transform:rotate(180deg)}
+.hidden-nav.b{bottom:38%;left:-4px;letter-spacing:6px;opacity:.7}
+.hidden-nav.c{top:68%;right:18%;writing-mode:horizontal-tb;transform:rotate(-6deg);background:#ffc800;color:#111}
+.hidden-nav.d{top:8px;left:50%;transform:translateX(-50%);writing-mode:horizontal-tb;background:transparent;color:#c80032;border:1px solid #c80032;padding:2px 8px;font-size:9px}
+.hidden-nav:hover{background:#c80032;color:#fff;transform:scale(1.08)}
+
+.scrolling-text{
+  position:fixed;
+  top:50%;left:-100%;
+  font-family:'Archivo Black',sans-serif;
+  font-size:22vw;
+  white-space:nowrap;
+  color:rgba(17,17,17,.04);
+  pointer-events:none;
+  z-index:1;
+  line-height:.8;
+  animation:marquee 40s linear infinite;
+}
+@keyframes marquee{to{left:-10%;transform:translateX(-50%)}}
+
+.piece{
+  position:relative;z-index:2;
+}
+.piece-01{
+  min-height:100vh;
+  padding:24px;
+  display:grid;
+  place-items:center;
+}
+.piece-01 .corner-top{
+  position:absolute;top:24px;left:24px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  transform:rotate(-90deg);
+  transform-origin:top left;
+  color:#888;
+  letter-spacing:4px;
+}
+.piece-01 .corner-top::before{content:"[ ";color:#c80032}
+.piece-01 .corner-top::after{content:" ]";color:#c80032}
+.piece-01 .corner-bot{
+  position:absolute;bottom:24px;right:24px;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:48px;
+  color:#c80032;
+  transform:rotate(180deg);
+}
+.piece-01 h1{
+  font-family:'Archivo Black',sans-serif;
+  font-size:clamp(72px,18vw,260px);
+  line-height:.82;
+  position:relative;
+}
+.piece-01 h1 .w1{
+  display:inline-block;
+  transform:translate(-24px,20px) rotate(-5deg);
+  color:#c80032;
+  mix-blend-mode:multiply;
+}
+.piece-01 h1 .w2{
+  display:inline-block;
+  transform:translate(60px,-10px) rotate(3deg);
+  font-family:'Abril Fatface',serif;
+  font-weight:400;
+  letter-spacing:.02em;
+}
+.piece-01 h1 .w3{
+  display:inline-block;
+  transform:translate(-40px,30px) rotate(-1.5deg);
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;
+  font-style:italic;
+  text-decoration:line-through;
+  text-decoration-thickness:2px;
+  text-decoration-color:#111;
+}
+.piece-01 h1 .w4{
+  display:inline-block;
+  transform:translate(80px,-40px) rotate(6deg);
+  background:#111;color:#ffc800;
+  padding:0 .12em;
+  font-size:.55em;
+  vertical-align:top;
+  letter-spacing:.08em;
+}
+.piece-01 .slogan{
+  position:absolute;
+  bottom:18%;left:12%;
+  max-width:320px;
+  transform:rotate(-3deg);
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;line-height:1.5;
+  color:#444;
+  font-style:italic;
+  border-top:1px solid #111;
+  padding-top:16px;
+}
+.piece-01 .slogan strong{
+  font-family:'Archivo Black',sans-serif;
+  font-size:14px;letter-spacing:2px;
+  color:#111;font-style:normal;
+  display:block;margin-bottom:10px;
+  transform:rotate(3deg);
+}
+.piece-01 .axis{
+  position:absolute;top:30%;right:14%;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  color:#666;letter-spacing:3px;
+}
+.piece-01 .axis::before{
+  content:"";display:block;
+  width:1px;height:120px;background:#111;
+  margin:0 auto 10px;
+}
+
+.piece-02{
+  min-height:95vh;
+  position:relative;
+  padding:80px 24px;
+}
+.piece-02 .block-a{
+  position:relative;
+  max-width:520px;
+  margin-left:4%;
+  transform:rotate(-1.2deg);
+}
+.piece-02 .block-a .kicker{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:6px;
+  color:#c80032;margin-bottom:24px;
+  display:flex;align-items:center;gap:16px;
+}
+.piece-02 .block-a .kicker::after{
+  content:"";flex:1;height:1px;background:#111;
+}
+.piece-02 .block-a h2{
+  font-family:'Abril Fatface',serif;
+  font-size:clamp(40px,7vw,96px);
+  line-height:1;
+  font-weight:400;
+}
+.piece-02 .block-a h2 span{
+  display:inline-block;
+  padding:0 8px;
+  background:#111;color:#ffc800;
+  transform:rotate(2deg);
+  margin-left:12px;
+}
+.piece-02 .block-b{
+  position:absolute;
+  top:24%;right:8%;
+  width:380px;
+  transform:rotate(5deg);
+  background:#fff;
+  padding:32px;
+  border:1px solid #111;
+  box-shadow:12px 12px 0 #111;
+}
+.piece-02 .block-b .num{
+  font-family:'Archivo Black',sans-serif;
+  font-size:88px;line-height:.8;
+  color:#ffc800;
+  -webkit-text-stroke:1px #111;
+}
+.piece-02 .block-b h3{
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;letter-spacing:3px;
+  margin:16px 0 12px;
+  text-transform:uppercase;
+}
+.piece-02 .block-b p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;line-height:1.6;
+  color:#333;
+}
+.piece-02 .block-b p em{color:#c80032;font-style:italic}
+.piece-02 .fragment{
+  position:absolute;
+  font-family:'Archivo Black',sans-serif;
+  font-size:200px;line-height:1;
+  color:rgba(17,17,17,.08);
+  letter-spacing:-.05em;
+  pointer-events:none;
+}
+.piece-02 .fragment.f1{top:-60px;left:40%;transform:rotate(90deg)}
+.piece-02 .fragment.f2{bottom:40px;right:0;transform:rotate(-15deg);color:rgba(200,0,50,.1);font-family:'Abril Fatface',serif}
+
+.piece-03{
+  min-height:110vh;
+  position:relative;
+  padding:40px 24px;
+  overflow:hidden;
+}
+.piece-03 .card{
+  position:absolute;
+  background:#fff;
+  border:1px solid #111;
+  padding:20px;
+  max-width:320px;
+  transition:transform .3s;
+}
+.piece-03 .card:hover{z-index:10}
+.piece-03 .card.c1{top:4%;left:6%;transform:rotate(-4deg)}
+.piece-03 .card.c1:hover{transform:rotate(0) scale(1.03)}
+.piece-03 .card.c2{top:18%;left:42%;transform:rotate(6deg);background:#ffc800}
+.piece-03 .card.c2:hover{transform:rotate(0) scale(1.03)}
+.piece-03 .card.c3{top:48%;left:12%;transform:rotate(2.5deg)}
+.piece-03 .card.c3:hover{transform:rotate(0) scale(1.03)}
+.piece-03 .card.c4{top:60%;left:50%;transform:rotate(-5.5deg);background:#111;color:#f4f1ea}
+.piece-03 .card.c4:hover{transform:rotate(0) scale(1.03)}
+.piece-03 .card.c5{top:30%;right:4%;transform:rotate(8deg);max-width:260px}
+.piece-03 .card.c5:hover{transform:rotate(0) scale(1.03)}
+.piece-03 .card .tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:3px;
+  color:#c80032;margin-bottom:10px;
+  text-transform:uppercase;
+  display:flex;justify-content:space-between;
+}
+.piece-03 .card.c4 .tag{color:#ffc800}
+.piece-03 .card h4{
+  font-family:'Abril Fatface',serif;
+  font-size:26px;line-height:1.1;
+  margin-bottom:10px;font-weight:400;
+}
+.piece-03 .card p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:15px;line-height:1.55;
+  color:#333;
+}
+.piece-03 .card.c4 p{color:#d4d0c8}
+.piece-03 .card .strike{text-decoration:line-through;text-decoration-color:#c80032}
+.piece-03 .center-word{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-family:'Archivo Black',sans-serif;
+  font-size:clamp(60px,14vw,220px);
+  line-height:.9;
+  pointer-events:none;
+}
+.piece-03 .center-word span{
+  display:block;
+}
+.piece-03 .center-word span:nth-child(1){color:rgba(17,17,17,.15);transform:translate(-80px,-20px)}
+.piece-03 .center-word span:nth-child(2){color:#111;transform:translate(40px,0)}
+.piece-03 .center-word span:nth-child(3){color:#c80032;transform:translate(-30px,20px) rotate(-2deg)}
+
+.piece-04{
+  min-height:100vh;
+  padding:80px 24px;
+  position:relative;
+  display:grid;
+  place-items:center;
+}
+.piece-04 .essay{
+  max-width:780px;
+  columns:2;
+  column-gap:60px;
+  column-rule:1px dashed #999;
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;line-height:1.7;
+  color:#222;
+}
+.piece-04 .essay h5{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:4px;
+  color:#c80032;margin-bottom:20px;
+  break-after:avoid;
+  column-span:all;
+  text-align:center;
+}
+.piece-04 .essay p{margin-bottom:18px;text-align:justify;text-indent:1.8em}
+.piece-04 .essay p:first-child:first-letter{
+  font-family:'Abril Fatface',serif;
+  font-size:68px;float:left;
+  line-height:.85;padding:4px 8px 0 0;
+  color:#c80032;
+}
+.piece-04 .essay .pull-quote{
+  column-span:all;
+  margin:40px 0;
+  padding:30px 80px;
+  border-top:2px solid #111;
+  border-bottom:2px solid #111;
+  font-family:'Abril Fatface',serif;
+  font-size:clamp(22px,3.5vw,40px);
+  line-height:1.2;text-align:center;
+  font-weight:400;
+}
+.piece-04 .essay .pull-quote::before{
+  content:"“";
+  display:block;
+  font-size:100px;line-height:.4;
+  color:#ffc800;
+  -webkit-text-stroke:1px #111;
+  margin-bottom:10px;
+}
+.piece-04 .crossbar{
+  position:absolute;left:0;right:0;top:42%;
+  height:2px;background:#111;
+  pointer-events:none;
+}
+.piece-04 .crossbar::before,.piece-04 .crossbar::after{
+  content:"";position:absolute;top:-6px;width:14px;height:14px;border:2px solid #111;
+}
+.piece-04 .crossbar::before{left:10%;transform:rotate(45deg);background:#ffc800}
+.piece-04 .crossbar::after{right:10%;transform:rotate(45deg);background:#c80032}
+
+.piece-05{
+  min-height:90vh;
+  position:relative;
+  padding:60px 24px 120px;
+}
+.piece-05 .big-text{
+  font-family:'Archivo Black',sans-serif;
+  font-size:clamp(100px,24vw,360px);
+  line-height:.85;
+  color:#111;
+  overflow:hidden;
+}
+.piece-05 .big-text div{position:relative}
+.piece-05 .big-text .t1{transform:translate(-4%,0);color:#111}
+.piece-05 .big-text .t2{transform:translate(10%,-4%);color:#ffc800;-webkit-text-stroke:2px #111}
+.piece-05 .big-text .t3{transform:translate(-2%,-8%);color:#c80032;mix-blend-mode:multiply;letter-spacing:-.05em}
+.piece-05 .foot{
+  margin-top:80px;
+  padding-top:40px;
+  border-top:1px solid #111;
+  display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:40px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:#666;letter-spacing:2px;
+}
+.piece-05 .foot .col{max-width:300px}
+.piece-05 .foot .col .label{
+  color:#111;margin-bottom:10px;font-weight:500;
+}
+.piece-05 .foot .big{
+  font-family:'Abril Fatface',serif;
+  font-size:64px;color:#c80032;
+  transform:rotate(-2deg);
+  line-height:.9;
+}
+
+.spin{
+  position:fixed;bottom:40px;right:40px;
+  width:80px;height:80px;z-index:999;
+  cursor:pointer;
+  animation:spin 12s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin svg{width:100%;height:100%}
+.spin:hover{animation-play-state:paused}
+
+@media(max-width:900px){
+  .piece-02 .block-b{position:relative;top:auto;right:auto;width:100%;transform:none;margin:40px 0 0}
+  .piece-03 .card{position:relative !important;top:auto !important;left:auto !important;right:auto !important;transform:none !important;max-width:100% !important;margin:16px 0}
+  .piece-03 .center-word{position:relative;transform:none;margin:40px 0;text-align:center}
+  .piece-03 .center-word span{transform:none !important;display:inline-block !important}
+  .piece-04 .essay{columns:1;column-rule:none}
+  .piece-04 .crossbar{display:none}
+  .piece-05 .foot{flex-direction:column;align-items:flex-start}
+  .hidden-nav{font-size:9px;padding:4px 6px}
+}
+</style>
+</head>
+<body>
+
+<div class="scrolling-text">DELTA /// DECONSTRUCTION · ARCHITECTURE · LANGUAGE · RUPTURE /// DELTA ///</div>
+
+<div class="hidden-nav a" onclick="goto('p2')">[菜单 / MENU]↓</div>
+<div class="hidden-nav b" onclick="goto('p4')">·essay·</div>
+<div class="hidden-nav c" onclick="goto('p5')">END →</div>
+<div class="hidden-nav d" onclick="goto('p1')">▲ home</div>
+
+<section class="piece piece-01" id="p1">
+  <div class="corner-top">DOC. № 01 / ISSUE Δ / AUTUMN 2026</div>
+  <div class="axis">Y<br>↑<br>↓<br>NORTH</div>
+  <h1>
+    <span class="w1">解</span><span class="w2">构</span><span class="w3">主</span><span class="w4">义 DECONSTRUCT</span>
+  </h1>
+  <p class="slogan">
+    <strong>不存在「中心」</strong>
+    文本在差异的游戏中自行延异。每一次阅读都是一次重新书写，每一个网格生来就渴望被打破。
+  </p>
+  <div class="corner-bot">?</div>
+</section>
+
+<section class="piece piece-02" id="p2">
+  <div class="fragment f1">Δ</div>
+  <div class="fragment f2">différance</div>
+  <div class="block-a">
+    <div class="kicker">§ 01 — 关于秩序的病</div>
+    <h2>对称是<br>一种懒惰<br><span>的借口。</span></h2>
+  </div>
+  <div class="block-b">
+    <div class="num">047</div>
+    <h3>→ 德里达 / 1967</h3>
+    <p>「在意义的深处，没有什么是<em>在场</em>的。我们所发现的，不过是踪迹的踪迹、符号的符号。一个<em>永远无法闭合</em>的链条。」</p>
+  </div>
+</section>
+
+<section class="piece piece-03" id="p3">
+  <div class="card c1">
+    <div class="tag"><span>CASE ▸ 001</span><span>·LAC·</span></div>
+    <h4>拉·维莱特公园</h4>
+    <p>Bernard Tschumi · 1982 — 分解、叠层、并置。点线面三套系统的叠加，产生了<em>比功能更多</em>的城市空间。</p>
+  </div>
+  <div class="card c2">
+    <div class="tag"><span>CASE ▸ 002</span><span>·ZHR·</span></div>
+    <h4>Fire &amp; Ice 大楼</h4>
+    <p>Daniel Libeskind · 2000 — 三条错位的体量围绕虚无的中庭<em>旋转</em>，每一个转角都拒绝被归纳。</p>
+  </div>
+  <div class="card c3">
+    <div class="tag"><span>CASE ▸ 003</span><span>·BER·</span></div>
+    <h4>犹太人博物馆</h4>
+    <p>Studio Libeskind · 1999 — 一条<em class="strike">连续的</em>断裂的叙事线，穿过虚空、穿过混凝土、穿过缺席的名字。</p>
+  </div>
+  <div class="card c4">
+    <div class="tag"><span>CASE ▸ 004</span><span>·TKY·</span></div>
+    <h4>螺旋大厦</h4>
+    <p>Eisenman Architects · 1991 — 网格被推挤、被扭曲、被<em>自我冲突</em>，最终在每一层都变得略微不同。</p>
+  </div>
+  <div class="card c5">
+    <div class="tag"><span>CASE ▸ 005</span><span>·NET·</span></div>
+    <h4>网页不必是书</h4>
+    <p>反常规的滚动、错位的元素、<em class="strike">消失的</em>出现的导航——一切<em>稳定</em>的UI惯例都值得被怀疑。</p>
+  </div>
+  <div class="center-word">
+    <span>DIS</span>
+    <span>JOINT</span>
+    <span>ED.</span>
+  </div>
+</section>
+
+<section class="piece piece-04" id="p4">
+  <div class="crossbar"></div>
+  <div class="essay">
+    <h5>— 长文 / 论不稳定界面的诗学 —</h5>
+    <p>用户体验行业花了二十年时间，终于把网页训练成一只温顺的狗。按钮必须在右上角，汉堡图标只能是那三条线，滚动必须线性流畅，任何"找不到"都被视为失败。解构主义者反对这一切。</p>
+    <p>我们问：为什么首页必须是信息的"门厅"？为什么导航不能是一次小小的冒险？为什么用户永远不应该被<em>短暂地</em>迷惑？迷惑是注意力的重置，是从习惯中苏醒的第一刻。</p>
+    <div class="pull-quote">
+      最好的界面，不是让你忘记它的存在，而是让你第一次<em>真正看见</em>它。
+    </div>
+    <p>当然，这并不是为了反人类而反人类。解构主义的反体验，其终点恰恰是<em>再体验</em>。它把你从自动驾驶里拽出来，让你重新思考：我读的是什么？我在哪一页？我为什么要按这个按钮？</p>
+    <p>德里达提醒我们，文本之外别无他物。但屏幕上的像素恰恰不是文本，也不是图像，而是<em>两者之间的颤动</em>。当滚动让文字错位，当按钮藏在页面边缘，我们并没有减少功能，我们只是让功能的发生变得可见。</p>
+    <p>在这种可见性里，网页第一次从"工具"回到了"书写"——而书写，从古老的羊皮纸开始，就从来没有承诺过<em>容易</em>。</p>
+  </div>
+</section>
+
+<section class="piece piece-05" id="p5">
+  <div class="big-text">
+    <div class="t1">FIN</div>
+    <div class="t2">IS</div>
+    <div class="t3">Δ.</div>
+  </div>
+  <div class="foot">
+    <div class="col">
+      <div class="label">编辑 / EDITOR-IN-CHIEF</div>
+      <div>Δ·Mori Office<br>hello@delta-mori.work</div>
+    </div>
+    <div class="col">
+      <div class="label">发行 / PUBLISHED</div>
+      <div>Tokyo · Berlin · Taipei<br>№01 / Autumn 2026</div>
+    </div>
+    <div class="col">
+      <div class="label">法律 / LEGAL</div>
+      <div>所有内容故意不完整<br>本文档拒绝被完美</div>
+    </div>
+    <div class="big">THERE IS NO CENTER.</div>
+  </div>
+</section>
+
+<div class="spin" title="随机跳转" onclick="randomJump()">
+  <svg viewBox="0 0 100 100">
+    <defs>
+      <path id="circle" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"/>
+    </defs>
+    <text font-family="JetBrains Mono, monospace" font-size="11" fill="#111" letter-spacing="2">
+      <textPath href="#circle">·DELTA· Δ DECONSTRUCTION Δ ISSUE 001 Δ AUTUMN 2026 Δ </textPath>
+    </text>
+    <circle cx="50" cy="50" r="6" fill="#c80032"/>
+  </svg>
+</div>
+
+<script>
+const goto=id=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+const randomJump=()=>{
+  const ids=['p1','p2','p3','p4','p5'];
+  const t=ids[Math.floor(Math.random()*ids.length)];
+  goto(t);
+  document.body.style.filter='invert(.2) hue-rotate('+Math.floor(Math.random()*60)+'deg)';
+  setTimeout(()=>document.body.style.filter='',380);
+};
+window.addEventListener('scroll',()=>{
+  const st=window.scrollY;
+  document.querySelectorAll('.piece-01 h1 span').forEach((s,i)=>{
+    s.style.transform=`translateY(${st*(-0.04+i*0.025)}px) rotate(${-5+i*2.5+st*0.003}deg)`;
+  });
+  const f1=document.querySelector('.fragment.f1');
+  const f2=document.querySelector('.fragment.f2');
+  if(f1)f1.style.transform=`rotate(${90+st*0.03}deg) translateY(${st*0.04}px)`;
+  if(f2)f2.style.transform=`rotate(${-15-st*0.02}deg)`;
+  document.querySelectorAll('.piece-03 .card').forEach((c,i)=>{
+    if(i%2===0)c.style.marginTop=`${st*0.02*(i+1)*0.3}px`;
+    else c.style.marginTop=`${-st*0.015*(i+1)*0.3}px`;
+  });
+});
+</script>
+
+</body>
+</html>

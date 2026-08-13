@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>嘟嘟记事本 · Doodle's Notebook</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Patrick+Hand&family=Shadows+Into+Light&family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Patrick Hand', 'Caveat', 'Shadows Into Light', cursive;
+    background: #fffde7;
+    background-image:
+      linear-gradient(rgba(100,150,200,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,200,150,0.08) 1px, transparent 1px);
+    background-size: 100% 32px, 32px 100%;
+    color: #2d2d2d;
+    min-height: 100vh;
+    position: relative;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; bottom: 0;
+    left: 60px; width: 2px;
+    background: #ffabab;
+    z-index: 0;
+  }
+  .doodle-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cpath d='M20,40 Q30,20 50,30 T80,25' fill='none' stroke='%23000' stroke-width='2'/%3E%3Ccircle cx='150' cy='50' r='12' fill='none' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M30,150 l20,-10 l10,20 l-15,5 z' fill='none' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M140,140 q20,-30 40,0 q-20,10 -40,0z' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+  }
+  .page-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 60px 30px 90px;
+  }
+
+  .scribble-header {
+    position: relative;
+    padding: 25px 0 35px;
+    margin-bottom: 20px;
+  }
+  .scribble-header::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: -10px; right: -10px; height: 3px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='4' viewBox='0 0 400 4'%3E%3Cpath d='M0,2 Q50,0 100,2 T200,2 T300,2 T400,2' fill='none' stroke='%232d2d2d' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+  }
+  .notebook-title {
+    font-family: 'Gochi Hand', 'Caveat', cursive;
+    font-size: 3rem;
+    transform: rotate(-2deg);
+    display: inline-block;
+    position: relative;
+  }
+  .notebook-title span {
+    background: #fff176;
+    padding: 2px 18px;
+    display: inline-block;
+    border-radius: 4px;
+    box-shadow: 2px 3px 0 rgba(0,0,0,0.08);
+    transform: rotate(1deg);
+  }
+  .date-stamp {
+    position: absolute;
+    top: 15px; right: 0;
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    color: #666;
+    transform: rotate(3deg);
+    padding: 4px 14px;
+    border: 2px dashed #bbb;
+    border-radius: 4px;
+  }
+  .weather-doodle {
+    position: absolute;
+    top: 70px; right: 5px;
+    width: 50px;
+    transform: rotate(-5deg);
+  }
+  .header-doodle {
+    position: absolute;
+    top: -10px; left: -15px;
+    width: 60px;
+    transform: rotate(-15deg);
+    opacity: 0.8;
+  }
+
+  .hero-doodle {
+    padding: 25px 10px 40px;
+    position: relative;
+    margin-bottom: 40px;
+  }
+  .hero-doodle h1 {
+    font-family: 'Gochi Hand', 'Caveat', cursive;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1.15;
+    margin-bottom: 15px;
+    color: #212121;
+  }
+  .hero-doodle h1 .underline-scribble {
+    position: relative;
+    display: inline-block;
+  }
+  .hero-doodle h1 .underline-scribble::after {
+    content: '';
+    position: absolute;
+    bottom: -8px; left: -5%; right: -5%; height: 14px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='14' viewBox='0 0 200 14'%3E%3Cpath d='M2,8 Q50,1 100,7 Q150,13 198,5' fill='none' stroke='%23ff6f61' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    opacity: 0.85;
+  }
+  .hero-doodle .intro {
+    font-size: 1.35rem;
+    line-height: 1.7;
+    color: #424242;
+    max-width: 720px;
+  }
+  .hero-sticky {
+    position: absolute;
+    top: 20px;
+    right: 10px;
+    background: #fff59d;
+    padding: 18px 22px;
+    width: 220px;
+    transform: rotate(4deg);
+    box-shadow: 3px 4px 10px rgba(0,0,0,0.12);
+    font-family: 'Caveat', cursive;
+    font-size: 1.35rem;
+    line-height: 1.4;
+    z-index: 5;
+  }
+  .hero-sticky::before {
+    content: '';
+    position: absolute;
+    top: -10px; left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    width: 70px; height: 22px;
+    background: rgba(255,100,100,0.4);
+    box-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+  }
+  .hero-sticky small {
+    display: block;
+    font-size: 1rem;
+    color: #888;
+    margin-top: 8px;
+    border-top: 1px dashed #aaa;
+    padding-top: 6px;
+  }
+
+  .section-todo {
+    margin-bottom: 45px;
+    padding: 20px;
+    background: #fff;
+    border: 2px solid #2d2d2d;
+    border-radius: 8px 30px 8px 18px;
+    position: relative;
+    box-shadow: 5px 6px 0 rgba(0,0,0,0.08);
+    transform: rotate(-0.5deg);
+  }
+  .section-tag {
+    position: absolute;
+    top: -20px; left: 15px;
+    background: #ff6f61;
+    color: #fff;
+    padding: 4px 16px;
+    border-radius: 5px;
+    font-family: 'Gochi Hand', cursive;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    transform: rotate(-3deg);
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+  }
+  .todo-list {
+    list-style: none;
+    margin-top: 10px;
+  }
+  .todo-list li {
+    padding: 12px 15px 12px 50px;
+    font-size: 1.25rem;
+    position: relative;
+    border-bottom: 1px dotted #ccc;
+  }
+  .todo-list li:last-child { border-bottom: none; }
+  .todo-list li::before {
+    content: '';
+    position: absolute;
+    left: 12px; top: 50%;
+    transform: translateY(-50%);
+    width: 22px; height: 22px;
+    border: 2px solid #333;
+    border-radius: 4px;
+    background: #fff;
+  }
+  .todo-list li.done::after {
+    content: '✓';
+    position: absolute;
+    left: 14px; top: 50%;
+    transform: translateY(-58%);
+    font-size: 1.3rem;
+    color: #4caf50;
+    font-weight: bold;
+  }
+  .todo-list li.done { color: #888; text-decoration: line-through; text-decoration-style: wavy; text-decoration-color: #ef5350; }
+  .todo-list li .note {
+    display: block;
+    font-family: 'Caveat', cursive;
+    color: #ff6f61;
+    font-size: 1rem;
+    margin-top: 2px;
+  }
+  .todo-side-doodle {
+    position: absolute;
+    bottom: -15px; right: -25px;
+    width: 90px;
+    transform: rotate(8deg);
+    opacity: 0.85;
+  }
+
+  .ideas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin: 40px 0;
+  }
+  .sticky-note {
+    padding: 25px 20px 30px;
+    position: relative;
+    min-height: 200px;
+    font-family: 'Caveat', 'Shadows Into Light', cursive;
+    font-size: 1.35rem;
+    line-height: 1.5;
+    box-shadow: 3px 5px 12px rgba(0,0,0,0.15);
+    transition: transform 0.25s;
+  }
+  .sticky-note:hover { transform: scale(1.04) rotate(0deg) !important; z-index: 5; }
+  .sticky-note::before {
+    content: '';
+    position: absolute;
+    top: -12px; left: 50%;
+    transform: translateX(-50%) rotate(2deg);
+    width: 80px; height: 22px;
+    background: rgba(180,180,180,0.35);
+    box-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+  }
+  .sn1 { background: #ffecb3; transform: rotate(-2deg); color: #5d4037; }
+  .sn2 { background: #f8bbd0; transform: rotate(2.5deg); color: #4a148c; }
+  .sn3 { background: #b3e5fc; transform: rotate(-1.5deg); color: #01579b; }
+  .sn4 { background: #c5e1a5; transform: rotate(3deg); color: #1b5e20; }
+  .sticky-note h4 {
+    font-family: 'Gochi Hand', 'Patrick Hand', cursive;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px dashed rgba(0,0,0,0.2);
+  }
+
+  .doodle-entry {
+    background: #fff;
+    border: 2.5px solid #333;
+    border-radius: 15px 6px 20px 8px;
+    padding: 30px 28px;
+    margin: 40px 0;
+    position: relative;
+    box-shadow: 6px 7px 0 rgba(0,0,0,0.09);
+    transform: rotate(0.4deg);
+  }
+  .doodle-entry .entry-num {
+    position: absolute;
+    top: -20px; left: 25px;
+    width: 48px; height: 48px;
+    background: #ffca28;
+    border: 2.5px solid #333;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Gochi Hand', cursive;
+    font-size: 1.5rem;
+    color: #333;
+    box-shadow: 2px 3px 0 rgba(0,0,0,0.1);
+    transform: rotate(-6deg);
+  }
+  .doodle-entry h3 {
+    font-family: 'Gochi Hand', cursive;
+    font-size: 1.9rem;
+    margin-left: 40px;
+    margin-bottom: 12px;
+    color: #212121;
+  }
+  .doodle-entry .meta {
+    margin-left: 40px;
+    margin-bottom: 18px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.2rem;
+    color: #888;
+  }
+  .doodle-entry p {
+    font-size: 1.2rem;
+    line-height: 1.85;
+    color: #424242;
+  }
+  .entry-doodle {
+    float: right;
+    width: 180px;
+    margin: 0 0 15px 20px;
+    transform: rotate(3deg);
+  }
+  .entry-doodle svg { width: 100%; }
+
+  .week-planner {
+    background: #fff;
+    border: 2px solid #333;
+    border-radius: 10px;
+    padding: 25px;
+    margin: 40px 0;
+    position: relative;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.08);
+  }
+  .planner-title {
+    font-family: 'Gochi Hand', cursive;
+    font-size: 1.8rem;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+  }
+  .day {
+    border: 1.5px dashed #999;
+    border-radius: 6px;
+    padding: 12px 8px;
+    min-height: 130px;
+    font-size: 0.95rem;
+    position: relative;
+    background: #fffef8;
+  }
+  .day-name {
+    font-family: 'Gochi Hand', cursive;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ff6f61;
+    padding-bottom: 5px;
+    border-bottom: 1.5px dashed #ddd;
+    margin-bottom: 8px;
+  }
+  .day.weekend { background: #fff3e0; }
+  .day.today { background: #fff59d; border: 2px solid #ff6f61; border-style: solid; }
+  .day.today::after {
+    content: '⭐ TODAY!';
+    position: absolute;
+    top: -14px; right: -6px;
+    background: #ff6f61;
+    color: #fff;
+    font-family: 'Gochi Hand', cursive;
+    font-size: 0.8rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    transform: rotate(5deg);
+  }
+  .task-chip {
+    display: block;
+    background: #e3f2fd;
+    color: #01579b;
+    padding: 4px 6px;
+    margin: 4px 0;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    border-left: 3px solid #42a5f5;
+  }
+  .task-chip.fun { background: #fce4ec; color: #880e4f; border-color: #ec407a; }
+  .task-chip.work { background: #e8f5e9; color: #1b5e20; border-color: #66bb6a; }
+  .task-chip.idea { background: #fff8e1; color: #bf360c; border-color: #ffa726; }
+
+  .quote-box {
+    text-align: center;
+    padding: 40px 25px;
+    margin: 40px 0;
+    position: relative;
+  }
+  .quote-box svg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    opacity: 0.7;
+  }
+  .quote-box .quote-text {
+    position: relative;
+    font-family: 'Shadows Into Light', 'Caveat', cursive;
+    font-size: 2rem;
+    line-height: 1.5;
+    color: #212121;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+  }
+  .quote-box .quote-author {
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    color: #666;
+    margin-top: 15px;
+    position: relative;
+  }
+
+  .comments {
+    margin: 40px 0;
+  }
+  .comment {
+    background: #fff;
+    border: 2px solid #333;
+    border-radius: 20px 6px 25px 10px;
+    padding: 18px 20px 18px 80px;
+    margin-bottom: 18px;
+    position: relative;
+    box-shadow: 3px 4px 0 rgba(0,0,0,0.08);
+  }
+  .avatar {
+    position: absolute;
+    left: 12px; top: 12px;
+    width: 54px; height: 54px;
+    border: 2px solid #333;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #fff;
+  }
+  .avatar svg { width: 100%; height: 100%; }
+  .comment .name {
+    font-family: 'Gochi Hand', cursive;
+    font-size: 1.3rem;
+    color: #1565c0;
+    margin-bottom: 4px;
+  }
+  .comment .time {
+    font-family: 'Caveat', cursive;
+    font-size: 1rem;
+    color: #999;
+    margin-left: 10px;
+  }
+  .comment .txt {
+    font-size: 1.15rem;
+    line-height: 1.6;
+  }
+
+  .scribble-footer {
+    margin-top: 50px;
+    padding: 30px 10px 20px;
+    text-align: center;
+    border-top: 3px dashed #bbb;
+    position: relative;
+  }
+  .scribble-footer::before {
+    content: '';
+    position: absolute;
+    top: -18px; left: 50%;
+    transform: translateX(-50%);
+    width: 80px; height: 30px;
+    background: #ffabab;
+    border: 2px solid #333;
+    border-radius: 50%;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+  }
+  .scribble-footer p {
+    font-family: 'Caveat', cursive;
+    font-size: 1.4rem;
+    color: #666;
+  }
+  .scribble-footer .small {
+    font-size: 1.1rem;
+    color: #999;
+    margin-top: 5px;
+  }
+
+  @media (max-width: 900px) {
+    body::before { left: 20px; }
+    .page-wrap { padding: 20px 20px 20px 45px; }
+    .hero-sticky { position: relative; inset: auto; margin: 20px auto; width: 260px; }
+    .entry-doodle { float: none; width: 140px; margin: 0 auto 15px; display: block; }
+    .week-grid { grid-template-columns: repeat(2, 1fr); }
+    .date-stamp { position: relative; top: auto; right: auto; display: inline-block; margin-top: 10px; }
+    .weather-doodle, .header-doodle { display: none; }
+    .doodle-entry h3, .doodle-entry .meta { margin-left: 0; }
+    .doodle-entry .entry-num { top: -18px; left: 15px; width: 40px; height: 40px; font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="doodle-bg"></div>
+<div class="page-wrap">
+
+  <svg class="header-doodle" viewBox="0 0 60 60">
+    <path d="M30,10 L35,25 L52,27 L39,37 L43,54 L30,45 L17,54 L21,37 L8,27 L25,25 Z" fill="none" stroke="#ff6f61" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="30" cy="32" r="5" fill="#fff176" stroke="#333" stroke-width="2"/>
+  </svg>
+
+  <header class="scribble-header">
+    <div class="notebook-title"><span>📓 嘟嘟的小记事本</span></div>
+    <div class="date-stamp">2026 · 08 · 12 周三</div>
+    <svg class="weather-doodle" viewBox="0 0 50 50">
+      <circle cx="18" cy="22" r="10" fill="#ffd54f" stroke="#333" stroke-width="1.8"/>
+      <path d="M18,5 v6 M18,33 v6 M5,22 h6 M31,22 h6 M8,12 l4 4 M28,32 l4 4 M8,32 l4 -4 M28,12 l4 -4" stroke="#ffa726" stroke-width="2" stroke-linecap="round"/>
+      <path d="M28,30 q-5,-10 5,-12 q12,-2 10,8 q8,2 2,10 q-5,6 -12,0 q-8,5 -10,-4 z" fill="#fff" stroke="#333" stroke-width="1.8"/>
+    </svg>
+  </header>
+
+  <section class="hero-doodle">
+    <div class="hero-sticky">
+      ✨ 今日心情：超棒！<br>完成度 90%<br>
+      <small>距离周末还有 2 天</small>
+    </div>
+    <h1>
+      嗨！欢迎来到我的<br>
+      <span class="underline-scribble">涂鸦小本本</span> 🎨
+    </h1>
+    <p class="intro">
+      这里是我记录各种奇思妙想的地方～ 有的是碎碎念，有的是灵感碎片，还有一些画到一半的小涂鸦。别嫌弃线条歪歪扭扭，毕竟不完美才是手绘的灵魂嘛！(๑•̀ㅂ•́)و✧
+    </p>
+  </section>
+
+  <section class="section-todo">
+    <span class="section-tag">✅ 今日待办</span>
+    <ul class="todo-list">
+      <li class="done">早上7点起床出门跑步 <span class="note">（已经完成啦！坚持第23天💪）</span></li>
+      <li class="done">写一篇关于「手绘网页设计」的博客</li>
+      <li>给小橘猫买猫粮（三文鱼味！）<span class="note">记得买罐装的那个牌子</span></li>
+      <li>下午3点和设计师朋友喝咖啡聊新项目</li>
+      <li>晚上看《间谍过家家》最新一集 <span class="note">Anya酱赛高！🌸</span></li>
+    </ul>
+    <svg class="todo-side-doodle" viewBox="0 0 90 90">
+      <circle cx="45" cy="45" r="32" fill="#ffecb3" stroke="#333" stroke-width="2"/>
+      <circle cx="38" cy="40" r="3" fill="#333"/>
+      <circle cx="52" cy="40" r="3" fill="#333"/>
+      <path d="M35,52 Q45,62 55,52" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="30" cy="48" rx="5" ry="3" fill="#ffabab" opacity="0.6"/>
+      <ellipse cx="60" cy="48" rx="5" ry="3" fill="#ffabab" opacity="0.6"/>
+      <path d="M25,20 l5,-8 l7,7" fill="none" stroke="#66bb6a" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </section>
+
+  <section>
+    <h2 style="font-family:'Gochi Hand',cursive;font-size:2rem;margin:30px 0 15px;padding-left:15px;border-left:6px solid #42a5f5;transform:rotate(-1deg);display:inline-block;">
+      💡 灵感便签们
+    </h2>
+    <div class="ideas">
+      <div class="sticky-note sn1">
+        <h4>下一个项目</h4>
+        做一个「手绘风」的任务管理APP！像翻本子一样翻页，画个圈就代表完成任务。
+      </div>
+      <div class="sticky-note sn2">
+        <h4>下周食谱 🥗</h4>
+        周一：番茄意面<br>
+        周三：日式咖喱<br>
+        周五：和朋友去吃火锅！
+      </div>
+      <div class="sticky-note sn3">
+        <h4>书影音清单</h4>
+        想看：《奥本海默》<br>
+        在读：《设计心理学》<br>
+        单曲循环：Sunflower
+      </div>
+      <div class="sticky-note sn4">
+        <h4>存钱目标！</h4>
+        年底前要买新平板 💰<br>
+        距离目标还差 ¥3,200<br>
+        这个月少喝几杯奶茶！
+      </div>
+    </div>
+  </section>
+
+  <article class="doodle-entry">
+    <div class="entry-num">01</div>
+    <h3>关于「不完美」的一些思考</h3>
+    <div class="meta">🌤 上午 10:23 · 写于阳台小书桌 · 咖啡 ☕</div>
+
+    <div class="entry-doodle">
+      <svg viewBox="0 0 180 180">
+        <path d="M90,25 l12,35 l38,5 -28,26 l8,37 l-30,-17 l-30,17 l8,-37 l-28,-26 l38,-5 z" fill="#fff59d" stroke="#333" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M90,25 l12,35 l-12,10 l-12,-10 z" fill="#ffee58"/>
+        <path d="M90,60 l22,5 l-18,20 l-4,-25 z" fill="#ffd54f"/>
+        <circle cx="90" cy="85" r="10" fill="#fff" stroke="#333" stroke-width="2"/>
+        <circle cx="87" cy="83" r="2" fill="#333"/>
+        <path d="M85,90 Q90,94 95,90" fill="none" stroke="#333" stroke-width="1.5"/>
+        <path d="M45,160 q10,-10 20,0 q10,-10 20,0 q10,-10 20,0 q10,-10 20,0 q10,-10 20,0" fill="none" stroke="#4caf50" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M55,160 l3,-12 l8,12" fill="none" stroke="#66bb6a" stroke-width="2" stroke-linecap="round"/>
+        <path d="M110,160 l4,-15 l9,15" fill="none" stroke="#66bb6a" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <p>
+      最近我突然想通一件事 —— 为什么一定要追求「完美」呢？<br><br>
+      画歪了的线条反而更有个性，写错字涂掉的痕迹让纸页更有故事感，那些被水笔晕开的墨迹，就像生活里突如其来的小意外，回头看反而变成了最有味道的部分。<br><br>
+      以前做设计总是逼自己像素级对齐，结果越改越焦虑。现在反而喜欢用手绘板故意画得「不工整」一点。手绘感之所以让人放松，大概是因为它允许我们做回普通人吧。<br><br>
+      就像这个小本本里的每一页，我都不会打草稿，想到什么就写什么，画坏了也不撕。时间久了翻回去看，反而觉得最「丑」的那些页，藏着最真实的心情。<br><br>
+      <strong style="font-family:'Gochi Hand',cursive;font-size:1.3rem;color:#ff6f61;">—— 所以今天也允许自己画歪一条线吧 :)</strong>
+    </p>
+  </article>
+
+  <section class="week-planner">
+    <div class="planner-title">
+      <svg width="32" height="32" viewBox="0 0 32 32">
+        <rect x="4" y="6" width="24" height="22" rx="3" fill="#fff59d" stroke="#333" stroke-width="2"/>
+        <path d="M4,14 h24 M11,6 v5 M21,6 v5" stroke="#333" stroke-width="2"/>
+        <circle cx="16" cy="20" r="4" fill="#ff6f61"/>
+      </svg>
+      这周的小安排（8.11 - 8.17）
+    </div>
+    <div class="week-grid">
+      <div class="day">
+        <div class="day-name">周一</div>
+        <span class="task-chip work">改项目提案</span>
+        <span class="task-chip">健身·上肢日</span>
+      </div>
+      <div class="day today">
+        <div class="day-name">周二</div>
+        <span class="task-chip work">开会 15:00</span>
+        <span class="task-chip idea">写博客</span>
+        <span class="task-chip fun">追番 🍿</span>
+      </div>
+      <div class="day">
+        <div class="day-name">周三</div>
+        <span class="task-chip">买猫粮</span>
+        <span class="task-chip work">提交设计稿</span>
+        <span class="task-chip fun">爵士之夜 🎷</span>
+      </div>
+      <div class="day">
+        <div class="day-name">周四</div>
+        <span class="task-chip work">用户访谈×3</span>
+        <span class="task-chip">健身·跑步</span>
+      </div>
+      <div class="day">
+        <div class="day-name">周五</div>
+        <span class="task-chip fun">火锅局！</span>
+        <span class="task-chip idea">逛书店</span>
+      </div>
+      <div class="day weekend">
+        <div class="day-name">周六 🎉</div>
+        <span class="task-chip fun">城市漫步 📷</span>
+        <span class="task-chip fun">陶艺体验课</span>
+      </div>
+      <div class="day weekend">
+        <div class="day-name">周日</div>
+        <span class="task-chip">睡到自然醒</span>
+        <span class="task-chip">整理小本本</span>
+        <span class="task-chip idea">下周计划</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="quote-box">
+    <svg viewBox="0 0 800 250" preserveAspectRatio="none">
+      <path d="M30,125 Q150,40 400,90 Q650,140 770,125 Q700,220 400,190 Q100,160 30,125 Z" fill="#ffe0b2" stroke="#333" stroke-width="2.5" stroke-dasharray="6,4"/>
+    </svg>
+    <div class="quote-text">
+      「画画不是为了画得好看，<br>是为了把脑袋里飘来飘去的想法，<br>找个地方放起来。」
+    </div>
+    <div class="quote-author">—— 某个小学美术老师说过的话</div>
+  </div>
+
+  <section class="comments">
+    <h2 style="font-family:'Gochi Hand',cursive;font-size:2rem;margin:10px 0 20px;padding-left:15px;border-left:6px solid #ec407a;transform:rotate(-0.5deg);display:inline-block;">
+      💬 小伙伴们的留言
+    </h2>
+
+    <div class="comment">
+      <div class="avatar">
+        <svg viewBox="0 0 54 54">
+          <circle cx="27" cy="27" r="25" fill="#bbdefb" stroke="#333" stroke-width="2"/>
+          <circle cx="27" cy="22" r="9" fill="#ffe0b2"/>
+          <path d="M14,42 Q27,32 40,42" fill="#64b5f6"/>
+          <circle cx="23" cy="22" r="1.5" fill="#333"/>
+          <circle cx="31" cy="22" r="1.5" fill="#333"/>
+          <path d="M24,27 Q27,29 30,27" fill="none" stroke="#333" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div>
+        <span class="name">小蓝同学</span>
+        <span class="time">· 40分钟前</span>
+      </div>
+      <div class="txt">这个本子太可爱啦！！请问那个便签的样式是怎么实现的呀，想抄到自己的博客里 🌊</div>
+    </div>
+
+    <div class="comment">
+      <div class="avatar">
+        <svg viewBox="0 0 54 54">
+          <circle cx="27" cy="27" r="25" fill="#ffccbc" stroke="#333" stroke-width="2"/>
+          <circle cx="27" cy="22" r="10" fill="#ffe0b2"/>
+          <path d="M15,40 q12,12 24,0" fill="#d7ccc8"/>
+          <path d="M17,20 q10,-12 20,0" fill="none" stroke="#5d4037" stroke-width="3"/>
+          <circle cx="23" cy="22" r="1.5" fill="#333"/>
+          <circle cx="31" cy="22" r="1.5" fill="#333"/>
+          <circle cx="20" cy="26" r="2" fill="#ffabab"/>
+          <circle cx="34" cy="26" r="2" fill="#ffabab"/>
+          <path d="M25,30 Q27,32 29,30" fill="none" stroke="#c62828" stroke-width="1.8"/>
+        </svg>
+      </div>
+      <div>
+        <span class="name">橘子汽水</span>
+        <span class="time">· 2小时前</span>
+      </div>
+      <div class="txt">等一下！那个周五的火锅局！缺不缺我！我自带筷子🥢 顺便说一句不完美的线条真的太治愈了 ✨</div>
+    </div>
+
+    <div class="comment">
+      <div class="avatar">
+        <svg viewBox="0 0 54 54">
+          <circle cx="27" cy="27" r="25" fill="#c8e6c9" stroke="#333" stroke-width="2"/>
+          <rect x="17" y="14" width="20" height="18" rx="2" fill="#a5d6a7"/>
+          <path d="M15,22 h24 M24,14 v18" stroke="#333" stroke-width="1.5"/>
+          <circle cx="20" cy="20" r="1" fill="#fff"/>
+          <circle cx="34" cy="20" r="1" fill="#fff"/>
+          <path d="M22,42 q5,-5 10,0" fill="#fff" stroke="#333" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div>
+        <span class="name">抹茶拿铁</span>
+        <span class="time">· 昨天</span>
+      </div>
+      <div class="txt">看了你的周记我也去买了个实体笔记本开始手写了！！电子的方便但是手写的真的超解压，谢谢分享这个治愈的小角落🍵💚</div>
+    </div>
+  </section>
+
+  <footer class="scribble-footer">
+    <p>📝 谢谢你翻到最后一页 · 下次见啦！</p>
+    <p class="small">© 2026 嘟嘟的记事本 · 本子用完了就换一本新的就好啦 ✿</p>
+  </footer>
+</div>
+
+<script>
+  document.querySelectorAll('.todo-list li').forEach(li => {
+    li.style.cursor = 'pointer';
+    li.addEventListener('click', () => {
+      li.classList.toggle('done');
+      li.animate([
+        { transform: 'scale(1)' },
+        { transform: 'scale(1.02)' },
+        { transform: 'scale(1)' }
+      ], { duration: 250 });
+    });
+  });
+
+  const scribbleTexts = document.querySelectorAll('.underline-scribble');
+  scribbleTexts.forEach(el => {
+    el.style.transition = 'transform 0.3s';
+    el.addEventListener('mouseenter', () => {
+      el.style.transform = 'scale(1.03) rotate(-1deg)';
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = '';
+    });
+  });
+
+  document.querySelectorAll('.day').forEach(d => {
+    d.addEventListener('click', () => {
+      d.animate([
+        { boxShadow: 'inset 0 0 0 rgba(255,111,97,0)' },
+        { boxShadow: 'inset 0 0 30px rgba(255,111,97,0.2)' },
+        { boxShadow: 'inset 0 0 0 rgba(255,111,97,0)' }
+      ], { duration: 600 });
+    });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = entry.target.classList.contains('doodle-entry') ? 'rotate(0.4deg) translateY(0)' : 'translateY(0)';
+      }
+    });
+  }, {threshold: 0.08});
+
+  document.querySelectorAll('.sticky-note, .doodle-entry, .section-todo, .week-planner').forEach((el,i) => {
+    const orig = el.style.transform || '';
+    el.style.opacity = '0';
+    if(!el.classList.contains('sticky-note') && !el.classList.contains('section-todo')) {
+      el.style.transform = (el.classList.contains('doodle-entry') ? 'rotate(0.4deg) ' : '') + 'translateY(30px)';
+    }
+    el.style.transition = `opacity 0.6s ${i*0.05}s ease, transform 0.6s ${i*0.05}s ease`;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>

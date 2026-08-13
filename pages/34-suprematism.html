@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUPREMATIS — 至上几何研究所</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@200;300;400;500&family=Noto+Serif+SC:wght@200;400;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --sup-white: #FAFAF8;
+  --sup-black: #0A0A0A;
+  --sup-red: #D9322A;
+  --sup-gray: #E8E8E4;
+}
+
+html, body {
+  background: var(--sup-white);
+  color: var(--sup-black);
+  min-height: 100vh;
+  position: relative;
+}
+
+body {
+  font-family: 'Noto Serif SC', 'Cormorant Garamond', serif;
+  font-weight: 300;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-canvas {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--sup-white);
+  overflow: hidden;
+}
+
+.sup-shape {
+  position: absolute;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.sup-black-square {
+  width: 22vw;
+  height: 22vw;
+  min-width: 200px;
+  min-height: 200px;
+  max-width: 340px;
+  max-height: 340px;
+  background: var(--sup-black);
+  top: 18%;
+  left: 10%;
+  z-index: 3;
+}
+
+.sup-black-square::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 50%, rgba(0,0,0,0.1) 100%);
+}
+
+.sup-red-square {
+  width: 14vw;
+  height: 14vw;
+  min-width: 120px;
+  min-height: 120px;
+  max-width: 220px;
+  max-height: 220px;
+  background: var(--sup-red);
+  top: 52%;
+  left: 30%;
+  transform: rotate(45deg);
+  z-index: 4;
+}
+
+.sup-black-circle {
+  width: 16vw;
+  height: 16vw;
+  min-width: 140px;
+  min-height: 140px;
+  max-width: 260px;
+  max-height: 260px;
+  background: var(--sup-black);
+  border-radius: 50%;
+  top: 30%;
+  right: 18%;
+  z-index: 2;
+}
+
+.sup-black-triangle {
+  width: 0;
+  height: 0;
+  border-left: 9vw solid transparent;
+  border-right: 9vw solid transparent;
+  border-bottom: 15vw solid var(--sup-black);
+  bottom: 12%;
+  right: 10%;
+  z-index: 3;
+}
+
+.sup-red-line {
+  width: 32vw;
+  height: 6px;
+  background: var(--sup-red);
+  top: 72%;
+  left: 8%;
+  transform: rotate(-28deg);
+  transform-origin: left center;
+  z-index: 2;
+}
+
+.sup-black-rect-v {
+  width: 4vw;
+  height: 18vw;
+  min-width: 30px;
+  min-height: 140px;
+  max-width: 60px;
+  max-height: 280px;
+  background: var(--sup-black);
+  top: 56%;
+  right: 36%;
+  transform: rotate(18deg);
+  z-index: 1;
+  opacity: 0.9;
+}
+
+.sup-black-rect-h {
+  width: 14vw;
+  height: 3vw;
+  min-width: 110px;
+  min-height: 24px;
+  max-width: 220px;
+  max-height: 50px;
+  background: var(--sup-black);
+  top: 12%;
+  right: 8%;
+  z-index: 1;
+}
+
+.sup-red-small {
+  width: 4vw;
+  height: 4vw;
+  min-width: 30px;
+  min-height: 30px;
+  max-width: 70px;
+  max-height: 70px;
+  background: var(--sup-red);
+  bottom: 22%;
+  left: 44%;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.hero-text {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 10;
+  max-width: 640px;
+  padding: 0 24px;
+}
+
+.hero-cn {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 200;
+  font-size: clamp(14px, 2vw, 20px);
+  letter-spacing: 12px;
+  text-indent: 12px;
+  color: var(--sup-black);
+  margin-bottom: 18px;
+  opacity: 0.7;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(40px, 9vw, 104px);
+  line-height: 1;
+  letter-spacing: 2px;
+  color: var(--sup-black);
+  margin-bottom: 20px;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--sup-red);
+  font-weight: 400;
+}
+
+.hero-en-sub {
+  font-family: 'Inter', sans-serif;
+  font-weight: 200;
+  font-size: clamp(11px, 1.2vw, 14px);
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--sup-black);
+  opacity: 0.5;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  opacity: 0.35;
+  z-index: 10;
+}
+
+.side-number {
+  position: absolute;
+  top: 50%;
+  left: 32px;
+  transform: translateY(-50%) rotate(-90deg);
+  transform-origin: left center;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 14px;
+  letter-spacing: 8px;
+  opacity: 0.3;
+  z-index: 10;
+}
+
+.side-mark {
+  position: absolute;
+  top: 40px;
+  right: 32px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 2px;
+  opacity: 0.4;
+  z-index: 10;
+  text-align: right;
+}
+
+.side-mark::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--sup-black);
+  margin-left: auto;
+  margin-bottom: 10px;
+  opacity: 0.5;
+}
+
+.content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 140px 40px;
+}
+
+.essay-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-bottom: 160px;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .essay-intro { grid-template-columns: 1fr; gap: 40px; }
+}
+
+.essay-col-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  opacity: 0.4;
+  margin-bottom: 24px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(0,0,0,0.15);
+}
+
+.essay-col h2 {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 400;
+  font-size: clamp(24px, 3.4vw, 36px);
+  line-height: 1.5;
+  margin-bottom: 28px;
+  letter-spacing: 1px;
+}
+
+.essay-col h2 em {
+  font-style: normal;
+  color: var(--sup-red);
+  font-weight: 600;
+}
+
+.essay-col p {
+  font-size: 16px;
+  line-height: 2;
+  margin-bottom: 18px;
+  color: #333;
+  font-weight: 300;
+}
+
+.essay-col .small {
+  font-size: 13px;
+  line-height: 1.9;
+  opacity: 0.7;
+  padding-left: 20px;
+  border-left: 1px solid rgba(217,50,42,0.4);
+}
+
+.manifesto-section {
+  margin-bottom: 160px;
+  position: relative;
+}
+
+.manifesto-num {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 280px;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(0,0,0,0.08);
+  letter-spacing: -10px;
+  pointer-events: none;
+}
+
+.manifesto-text {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 60px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.manifesto-text h3 {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 400;
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.7;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.manifesto-items {
+  counter-reset: manifesto;
+  list-style: none;
+}
+
+.manifesto-items li {
+  counter-increment: manifesto;
+  padding: 28px 0 28px 72px;
+  position: relative;
+  border-top: 1px solid rgba(0,0,0,0.1);
+  font-size: 16px;
+  line-height: 1.9;
+  color: #2a2a2a;
+}
+
+.manifesto-items li:last-child { border-bottom: 1px solid rgba(0,0,0,0.1); }
+
+.manifesto-items li::before {
+  content: counter(manifesto, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 28px;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 28px;
+  color: var(--sup-red);
+  letter-spacing: -1px;
+}
+
+.shapes-gallery {
+  margin-bottom: 160px;
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.section-head .label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  font-size: 11px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  opacity: 0.4;
+  margin-bottom: 20px;
+}
+
+.section-head h2 {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 400;
+  font-size: clamp(26px, 4vw, 40px);
+  letter-spacing: 2px;
+}
+
+.section-head h2 em {
+  font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  color: var(--sup-red);
+  margin-right: 8px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+}
+
+.gallery-frame {
+  border: 1px solid rgba(0,0,0,0.12);
+  padding: 28px;
+  background: var(--sup-white);
+  transition: all 0.4s;
+  cursor: pointer;
+}
+
+.gallery-frame:hover {
+  border-color: var(--sup-black);
+  transform: translateY(-4px);
+}
+
+.gallery-canvas {
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  background: var(--sup-white);
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+
+.gc-1 .g-black-square {
+  position: absolute;
+  width: 60%;
+  height: 60%;
+  background: var(--sup-black);
+  top: 20%;
+  left: 20%;
+}
+
+.gc-2 { background: var(--sup-white); }
+.gc-2 .g-red-square {
+  position: absolute;
+  width: 42%;
+  height: 42%;
+  background: var(--sup-red);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -60%) rotate(45deg);
+}
+.gc-2 .g-black-line {
+  position: absolute;
+  width: 70%;
+  height: 3px;
+  background: var(--sup-black);
+  bottom: 18%;
+  left: 15%;
+  transform: rotate(-12deg);
+}
+
+.gc-3 .g-circle-big {
+  position: absolute;
+  width: 68%;
+  height: 68%;
+  border-radius: 50%;
+  background: var(--sup-black);
+  top: 16%;
+  left: 16%;
+}
+.gc-3 .g-circle-small {
+  position: absolute;
+  width: 16%;
+  height: 16%;
+  border-radius: 50%;
+  background: var(--sup-red);
+  top: 64%;
+  left: 64%;
+}
+
+.gc-4 .g-triangle {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 38% solid transparent;
+  border-right: 38% solid transparent;
+  border-bottom: 66% solid var(--sup-black);
+  top: 18%;
+  left: 12%;
+}
+.gc-4 .g-red-dot {
+  position: absolute;
+  width: 10%;
+  height: 10%;
+  border-radius: 50%;
+  background: var(--sup-red);
+  top: 70%;
+  right: 18%;
+}
+
+.gc-5 .g-cross-v {
+  position: absolute;
+  width: 12%;
+  height: 72%;
+  background: var(--sup-black);
+  top: 14%;
+  left: 44%;
+}
+.gc-5 .g-cross-h {
+  position: absolute;
+  width: 72%;
+  height: 12%;
+  background: var(--sup-black);
+  top: 44%;
+  left: 14%;
+}
+.gc-5 .g-red-rect {
+  position: absolute;
+  width: 18%;
+  height: 24%;
+  background: var(--sup-red);
+  bottom: 12%;
+  right: 12%;
+}
+
+.gc-6 .g-rect-a {
+  position: absolute;
+  width: 22%;
+  height: 56%;
+  background: var(--sup-black);
+  top: 22%;
+  left: 18%;
+  transform: rotate(15deg);
+}
+.gc-6 .g-rect-b {
+  position: absolute;
+  width: 48%;
+  height: 14%;
+  background: var(--sup-black);
+  top: 38%;
+  left: 36%;
+}
+.gc-6 .g-circle-red {
+  position: absolute;
+  width: 22%;
+  height: 22%;
+  border-radius: 50%;
+  background: var(--sup-red);
+  bottom: 16%;
+  left: 18%;
+}
+
+.gallery-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0,0,0,0.08);
+}
+
+.gallery-title {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.gallery-year {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  opacity: 0.4;
+  letter-spacing: 2px;
+}
+
+.final-section {
+  position: relative;
+  padding: 140px 40px;
+  text-align: center;
+  margin: 0 -40px -140px;
+  border-top: 1px solid rgba(0,0,0,0.1);
+  background: linear-gradient(180deg, var(--sup-white) 0%, #F2F0EB 100%);
+}
+
+.final-square {
+  width: 120px;
+  height: 120px;
+  background: var(--sup-black);
+  margin: 0 auto 60px;
+  position: relative;
+  animation: breathe 6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.04); opacity: 0.92; }
+}
+
+.final-text {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.final-text h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(22px, 3.2vw, 34px);
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.final-text p {
+  font-size: 14px;
+  line-height: 2;
+  opacity: 0.6;
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+footer-minimal {
+  display: block;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  border-top: 1px solid rgba(0,0,0,0.08);
+}
+
+footer-minimal p {
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  font-size: 11px;
+  letter-spacing: 3px;
+  opacity: 0.35;
+  text-transform: uppercase;
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="hero-canvas">
+    <div class="side-number">№ 000 — 34 / KAZIMIR MALEVICH ARCHIVE</div>
+    <div class="side-mark">Black Square<br>1915 / Petrograd</div>
+
+    <div class="sup-shape sup-black-square"></div>
+    <div class="sup-shape sup-red-square"></div>
+    <div class="sup-shape sup-black-circle"></div>
+    <div class="sup-shape sup-black-triangle"></div>
+    <div class="sup-shape sup-red-line"></div>
+    <div class="sup-shape sup-black-rect-v"></div>
+    <div class="sup-shape sup-black-rect-h"></div>
+    <div class="sup-shape sup-red-small"></div>
+
+    <div class="hero-text">
+      <p class="hero-cn">至 上 主 义</p>
+      <h1 class="hero-title">Supre<em>ma</em>tism</h1>
+      <p class="hero-en-sub">The Black Square on White — Since 1915</p>
+    </div>
+    <div class="scroll-hint">scroll ↓ 向下滚动</div>
+  </section>
+
+  <section class="content">
+    <div class="essay-intro">
+      <div class="essay-col">
+        <div class="essay-col-label">序言 · PREFACE</div>
+        <h2>我们将世界的一切装饰卸下，只为露出<em>纯粹的形状</em>。</h2>
+        <p>1915年，在彼得格勒的《最后一次未来主义展览0.10》上，一个黑方块被悬挂在墙角——那是人们悬挂圣像的位置。那一刻，再现的艺术终结了，纯粹的艺术开始了。</p>
+        <p>黑方块不是黑色的方块。它是一种感觉，一种对客观世界零依赖的创造力的证明。它的意义不在于它像什么，而在于它是什么。</p>
+      </div>
+      <div class="essay-col">
+        <div class="essay-col-label">理论 · ESSAY</div>
+        <h2>感觉是创造内容的<em>唯一源泉</em>。</h2>
+        <p class="small">
+          至上主义已不再关心对物或环境的识别，而只关心感觉本身，以及脱离任何客观世界而存在于我们自身之中的那种被唤起的感觉。<br><br>
+          —— 卡西米尔·马列维奇，《非客观世界》，1926
+        </p>
+        <p>当艺术家不再描绘事物，而开始呈现形状本身，绘画便获得了自由。方块、圆、三角、直线——它们不是任何东西的代表，它们就是它们自己。这是一种全新的现实，一种只属于画布的、非客观的现实。</p>
+      </div>
+    </div>
+
+    <section class="manifesto-section">
+      <div class="manifesto-num">03</div>
+      <div class="manifesto-text">
+        <h3>至 上 六 原 则</h3>
+        <ol class="manifesto-items">
+          <li>艺术必须脱离一切再现的企图，无论是描绘、象征还是隐喻。</li>
+          <li>画布上最基本的单元是几何形状——方块、圆、三角、矩形与直线。</li>
+          <li>白色是无限的背景，是形状获得意义的空间，也是艺术家的呼吸。</li>
+          <li>黑色是感觉的凝聚点，是无限密度与绝对存在的视觉等价物。</li>
+          <li>红色是革命的介入，是运动与断裂的痕迹，是意志的可见形态。</li>
+          <li>观者面对作品时，感受到的不是物体，而是纯粹的、无法言说的情感。</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="shapes-gallery">
+      <div class="section-head">
+        <div class="label">几何形态档案 · GEOMETRY ARCHIVE</div>
+        <h2><em>Shape</em>六种基本形</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-frame">
+          <div class="gallery-canvas gc-1">
+            <div class="g-black-square"></div>
+          </div>
+          <div class="gallery-info">
+            <div class="gallery-title">黑方块 · 绝对</div>
+            <div class="gallery-year">1915</div>
+          </div>
+        </div>
+        <div class="gallery-frame">
+          <div class="gallery-canvas gc-2">
+            <div class="g-red-square"></div>
+            <div class="g-black-line"></div>
+          </div>
+          <div class="gallery-info">
+            <div class="gallery-title">红菱形 · 意志</div>
+            <div class="gallery-year">1915</div>
+          </div>
+        </div>
+        <div class="gallery-frame">
+          <div class="gallery-canvas gc-3">
+            <div class="g-circle-big"></div>
+            <div class="g-circle-small"></div>
+          </div>
+          <div class="gallery-info">
+            <div class="gallery-title">黑圆 · 完满</div>
+            <div class="gallery-year">1915</div>
+          </div>
+        </div>
+        <div class="gallery-frame">
+          <div class="gallery-canvas gc-4">
+            <div class="g-triangle"></div>
+            <div class="g-red-dot"></div>
+          </div>
+          <div class="gallery-info">
+            <div class="gallery-title">黑三角 · 上升</div>
+            <div class="gallery-year">1916</div>
+          </div>
+        </div>
+        <div class="gallery-frame">
+          <div class="gallery-canvas gc-5">
+            <div class="g-cross-v"></div>
+            <div class="g-cross-h"></div>
+            <div class="g-red-rect"></div>
+          </div>
+          <div class="gallery-info">
+            <div class="gallery-title">十字 · 交汇</div>
+            <div class="gallery-year">1920</div>
+          </div>
+        </div>
+        <div class="gallery-frame">
+          <div class="gallery-canvas gc-6">
+            <div class="g-rect-a"></div>
+            <div class="g-rect-b"></div>
+            <div class="g-circle-red"></div>
+          </div>
+          <div class="gallery-info">
+            <div class="gallery-title">组合 · 构成</div>
+            <div class="gallery-year">1923</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-section">
+      <div class="final-square"></div>
+      <div class="final-text">
+        <h2>"只有通过纯粹的创造，艺术家才能成为宇宙的公民。"</h2>
+        <p>KAZIMIR SEVERINOVICH MALEVICH · 1878 — 1935 · SUPREMATISM研究所</p>
+      </div>
+    </section>
+  </section>
+
+  <footer-minimal style="max-width: 1100px; margin: 0 auto; padding: 48px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; border-top: 1px solid rgba(0,0,0,0.08);">
+    <p>© 2026 SUPREMATIS ARCHIVE</p>
+    <p>感觉至上 · SHAPE IS CONTENT</p>
+  </footer-minimal>
+</div>
+
+<script>
+const shapes = document.querySelectorAll('.sup-shape');
+const hero = document.querySelector('.hero-canvas');
+
+hero.addEventListener('mousemove', (e) => {
+  const x = (e.clientX / window.innerWidth - 0.5) * 2;
+  const y = (e.clientY / window.innerHeight - 0.5) * 2;
+  shapes.forEach((s, i) => {
+    const factor = (i + 1) * 4;
+    const dir = i % 2 === 0 ? 1 : -1;
+    s.style.transform = `translate(${x * factor * dir}px, ${y * factor * dir}px)`;
+  });
+});
+
+hero.addEventListener('mouseleave', () => {
+  shapes.forEach(s => s.style.transform = '');
+});
+
+document.querySelectorAll('.gallery-frame').forEach(f => {
+  f.addEventListener('click', () => {
+    const canvas = f.querySelector('.gallery-canvas');
+    canvas.style.transition = 'transform 0.6s ease';
+    canvas.style.transform = 'scale(0.96) rotate(-1deg)';
+    setTimeout(() => {
+      canvas.style.transform = '';
+    }, 600);
+  });
+});
+</script>
+</body>
+</html>

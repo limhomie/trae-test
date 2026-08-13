@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>毒核工業 · TOXIC//CORE Industries</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --neon-green: #00ff66;
+    --neon-purple: #cc00ff;
+    --neon-blue: #00eeff;
+    --toxic-purple: #660099;
+    --cyber-black: #05020a;
+    --cyber-dark: #0a0612;
+  }
+  body {
+    font-family: 'Rajdhani', 'Share Tech Mono', sans-serif;
+    background: var(--cyber-black);
+    color: #c8ffd8;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    background:
+      repeating-linear-gradient(180deg, transparent 0 2px, rgba(0,255,102,0.03) 2px 3px);
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 998;
+    background:
+      radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.7) 100%);
+  }
+  .circuit-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cpath d='M10 10 H90 V40 H150 V90 H200' stroke='%2300ff66' stroke-width='1' fill='none'/%3E%3Ccircle cx='10' cy='10' r='3' fill='%2300ff66'/%3E%3Ccircle cx='90' cy='40' r='3' fill='%2300ff66'/%3E%3Ccircle cx='150' cy='90' r='3' fill='%2300ff66'/%3E%3Crect x='60' y='120' width='30' height='20' stroke='%23cc00ff' stroke-width='1' fill='none'/%3E%3Cpath d='M170 150 V120 H120 V180' stroke='%2300eeff' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+  }
+  .page { position: relative; z-index: 5; max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 14px;
+    border: 1px solid var(--neon-green);
+    background: linear-gradient(90deg, rgba(0,255,102,0.05), rgba(204,0,255,0.05), rgba(0,238,255,0.05));
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    color: var(--neon-green);
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .top-bar .blink { animation: blink 1.2s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0.2; } }
+  .top-bar .live { color: #ff2040; }
+  .top-bar .purple { color: var(--neon-purple); }
+  .top-bar .blue { color: var(--neon-blue); }
+
+  .hero {
+    position: relative;
+    padding: 40px 24px;
+    border: 1px solid var(--neon-purple);
+    background:
+      linear-gradient(135deg, rgba(102,0,153,0.15) 0%, rgba(0,255,102,0.08) 100%),
+      var(--cyber-dark);
+    margin-bottom: 30px;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      repeating-linear-gradient(0deg, rgba(0,255,102,0.04) 0 1px, transparent 1px 20px),
+      repeating-linear-gradient(90deg, rgba(204,0,255,0.04) 0 1px, transparent 1px 20px);
+    pointer-events: none;
+  }
+  .hero-corner {
+    position: absolute;
+    width: 30px; height: 30px;
+    border: 2px solid var(--neon-green);
+    animation: cornerGlow 2s ease-in-out infinite alternate;
+  }
+  .hc-tl { top: 8px; left: 8px; border-right: none; border-bottom: none; }
+  .hc-tr { top: 8px; right: 8px; border-left: none; border-bottom: none; animation-delay: 0.5s; }
+  .hc-bl { bottom: 8px; left: 8px; border-right: none; border-top: none; animation-delay: 1s; }
+  .hc-br { bottom: 8px; right: 8px; border-left: none; border-top: none; animation-delay: 1.5s; }
+  @keyframes cornerGlow {
+    0% { border-color: var(--neon-green); box-shadow: -3px -3px 0 rgba(0,255,102,0.4) inset; }
+    100% { border-color: var(--neon-blue); box-shadow: -3px -3px 0 rgba(0,238,255,0.4) inset; }
+  }
+
+  .hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+    position: relative;
+  }
+  .hero-text .code-tag {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--neon-blue);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+  .hero-text h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.4rem, 7vw, 5rem);
+    line-height: 1;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .hero-text h1 .line1 {
+    color: var(--neon-green);
+    text-shadow:
+      0 0 10px var(--neon-green),
+      0 0 25px rgba(0,255,102,0.5),
+      2px 0 0 var(--neon-purple),
+      -2px 0 0 var(--neon-blue);
+    display: block;
+    letter-spacing: 3px;
+  }
+  .hero-text h1 .line2 {
+    color: var(--neon-purple);
+    text-shadow:
+      0 0 10px var(--neon-purple),
+      0 0 25px rgba(204,0,255,0.5),
+      2px 0 0 var(--neon-green),
+      -2px 0 0 var(--neon-blue);
+    display: block;
+    letter-spacing: 6px;
+  }
+  .hero-text .slogan {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--neon-blue);
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    margin: 15px 0 20px;
+  }
+  .hero-text .slogan::before { content: '> '; }
+  .hero-text p.desc {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #a0e0c0;
+    margin-bottom: 20px;
+  }
+  .hero-text p.desc strong {
+    color: var(--neon-green);
+    font-weight: 700;
+  }
+
+  .mask-display {
+    aspect-ratio: 1;
+    max-width: 360px;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hud-ring {
+    position: absolute;
+    inset: 0;
+    border: 2px dashed var(--neon-green);
+    border-radius: 50%;
+    opacity: 0.4;
+    animation: spin 15s linear infinite;
+  }
+  .hud-ring.r2 { inset: 20px; border-color: var(--neon-purple); border-style: dotted; animation-direction: reverse; animation-duration: 20s; }
+  .hud-ring.r3 { inset: 40px; border-color: var(--neon-blue); border-style: double; animation-duration: 10s; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .mask-display svg { width: 70%; height: 70%; filter: drop-shadow(0 0 15px var(--neon-green)); }
+
+  .cta-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  .btn-neon {
+    padding: 12px 24px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    border: none;
+    background: transparent;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+  }
+  .btn-neon.green {
+    color: var(--neon-green);
+    border: 1px solid var(--neon-green);
+    box-shadow: 0 0 10px rgba(0,255,102,0.3), inset 0 0 10px rgba(0,255,102,0.1);
+  }
+  .btn-neon.green:hover {
+    background: rgba(0,255,102,0.15);
+    box-shadow: 0 0 20px rgba(0,255,102,0.6), inset 0 0 20px rgba(0,255,102,0.2);
+    color: #fff;
+  }
+  .btn-neon.purple {
+    color: var(--neon-purple);
+    border: 1px solid var(--neon-purple);
+    box-shadow: 0 0 10px rgba(204,0,255,0.3), inset 0 0 10px rgba(204,0,255,0.1);
+  }
+  .btn-neon.purple:hover {
+    background: rgba(204,0,255,0.15);
+    box-shadow: 0 0 20px rgba(204,0,255,0.6), inset 0 0 20px rgba(204,0,255,0.2);
+    color: #fff;
+  }
+
+  .nav-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    border-top: 1px solid var(--toxic-purple);
+    border-bottom: 1px solid var(--toxic-purple);
+    margin-bottom: 30px;
+  }
+  .nav-strip a {
+    padding: 14px 10px;
+    text-align: center;
+    color: #a0ffc0;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 500;
+    letter-spacing: 2px;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    position: relative;
+    transition: all 0.3s;
+    border-left: 1px solid rgba(102,0,153,0.3);
+  }
+  .nav-strip a:first-child { border-left: none; }
+  .nav-strip a::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 2px;
+    background: var(--neon-green);
+    transition: width 0.3s;
+    box-shadow: 0 0 10px var(--neon-green);
+  }
+  .nav-strip a:hover {
+    background: rgba(0,255,102,0.05);
+    color: var(--neon-green);
+  }
+  .nav-strip a:hover::before { width: 80%; }
+  .nav-strip a span.num {
+    display: block;
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--neon-purple);
+    font-size: 0.7rem;
+    margin-bottom: 4px;
+  }
+
+  .prod-section-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 40px 0 20px;
+  }
+  .prod-section-title::before,
+  .prod-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon-green), transparent);
+  }
+  .prod-section-title h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--neon-green);
+    text-shadow: 0 0 10px rgba(0,255,102,0.4);
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  .product {
+    position: relative;
+    background: var(--cyber-dark);
+    border: 1px solid var(--toxic-purple);
+    padding: 0;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .product:hover {
+    border-color: var(--neon-green);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 30px rgba(0,255,102,0.15);
+  }
+  .product-tag {
+    position: absolute;
+    top: 10px; left: 10px;
+    padding: 3px 8px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    z-index: 2;
+  }
+  .product-tag.new {
+    background: var(--neon-green);
+    color: #000;
+  }
+  .product-tag.cyber {
+    background: var(--neon-purple);
+    color: #fff;
+  }
+  .product-tag.hot {
+    background: #ff2040;
+    color: #fff;
+    animation: flicker 0.8s infinite alternate;
+  }
+  .product-visual {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(204,0,255,0.2), transparent 70%),
+      repeating-linear-gradient(45deg, transparent 0 20px, rgba(0,255,102,0.03) 20px 22px);
+    border-bottom: 1px solid var(--toxic-purple);
+    position: relative;
+  }
+  .product-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 60%, var(--cyber-dark));
+    pointer-events: none;
+  }
+  .product-visual svg {
+    width: 60%; height: 60%;
+    filter: drop-shadow(0 0 8px var(--neon-green));
+  }
+  .product-body {
+    padding: 16px 18px 20px;
+  }
+  .product-body .model {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--neon-blue);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+  .product-body h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.05rem;
+    color: #e0ffe8;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .product-body .desc {
+    font-size: 0.88rem;
+    color: #80c09a;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+  .product-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .product-foot .price {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    color: var(--neon-green);
+    font-size: 1.3rem;
+    text-shadow: 0 0 8px rgba(0,255,102,0.5);
+  }
+  .product-foot .price small {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--neon-purple);
+    font-weight: 400;
+    margin-left: 5px;
+    text-shadow: none;
+  }
+  .product-foot .add-btn {
+    padding: 6px 12px;
+    border: 1px solid var(--neon-blue);
+    color: var(--neon-blue);
+    background: transparent;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .product-foot .add-btn:hover {
+    background: var(--neon-blue);
+    color: #000;
+    box-shadow: 0 0 15px rgba(0,238,255,0.6);
+  }
+
+  .spec-panel {
+    margin: 40px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .spec-card {
+    border: 1px solid var(--neon-blue);
+    padding: 25px 22px;
+    background:
+      linear-gradient(135deg, rgba(0,238,255,0.08), rgba(0,0,0,0.9)),
+      var(--cyber-dark);
+    position: relative;
+  }
+  .spec-card::before {
+    content: '█';
+    position: absolute;
+    top: -12px; left: 20px;
+    background: var(--cyber-black);
+    padding: 0 8px;
+    color: var(--neon-blue);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+  }
+  .spec-card.a::before { content: '[ SYSTEM_A ]'; }
+  .spec-card.b::before { content: '[ SYSTEM_B ]'; }
+  .spec-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    color: var(--neon-blue);
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+  }
+  .spec-list {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.85rem;
+    color: #b0e8ff;
+    line-height: 2;
+  }
+  .spec-list .k { color: var(--neon-purple); }
+  .spec-list .v { color: var(--neon-green); float: right; }
+
+  .events-banner {
+    margin: 40px 0;
+    padding: 35px 25px;
+    border: 1px solid var(--neon-purple);
+    position: relative;
+    overflow: hidden;
+    background:
+      linear-gradient(90deg, rgba(204,0,255,0.08), rgba(0,255,102,0.05), rgba(0,238,255,0.08)),
+      repeating-linear-gradient(90deg, transparent 0 40px, rgba(204,0,255,0.05) 40px 41px);
+    text-align: center;
+  }
+  .events-banner h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--neon-purple);
+    letter-spacing: 6px;
+    text-shadow: 0 0 20px rgba(204,0,255,0.5), 3px 0 0 var(--neon-green);
+    margin-bottom: 10px;
+  }
+  .events-banner .sub {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--neon-blue);
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+  }
+  .events-banner .date {
+    display: inline-block;
+    padding: 8px 20px;
+    border: 1px dashed var(--neon-green);
+    font-family: 'Orbitron', sans-serif;
+    color: var(--neon-green);
+    letter-spacing: 3px;
+    font-size: 1rem;
+    margin: 10px 5px 0;
+  }
+
+  .footer-neon {
+    margin-top: 50px;
+    padding: 30px 20px 20px;
+    border-top: 1px solid var(--toxic-purple);
+    font-family: 'Share Tech Mono', monospace;
+    color: #406050;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    text-align: center;
+  }
+  .footer-neon .logo {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    color: var(--neon-green);
+    font-size: 1.4rem;
+    letter-spacing: 4px;
+    margin-bottom: 6px;
+    text-shadow: 0 0 10px rgba(0,255,102,0.4);
+  }
+  .footer-neon .ascii {
+    color: var(--toxic-purple);
+    line-height: 1.2;
+    margin: 15px 0;
+    font-size: 0.7rem;
+    white-space: pre;
+    overflow: auto;
+  }
+
+  @media (max-width: 768px) {
+    .hero-content { grid-template-columns: 1fr; }
+    .spec-panel { grid-template-columns: 1fr; }
+    .mask-display { max-width: 260px; }
+  }
+</style>
+</head>
+<body>
+<div class="circuit-bg"></div>
+<div class="page">
+  <div class="top-bar">
+    <span class="blink">●</span>
+    <span class="live">LIVE TRANSMISSION</span>
+    <span class="purple">SYS://TOXIC_CORE_v4.7.2</span>
+    <span class="blue">NET://DARKNET_NODE_666</span>
+    <span id="clock" class="blink green" style="color:var(--neon-green);">--:--:--</span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-corner hc-tl"></div>
+    <div class="hero-corner hc-tr"></div>
+    <div class="hero-corner hc-bl"></div>
+    <div class="hero-corner hc-br"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="code-tag">[ MANIFESTO 2089 ] — // WELCOME TO THE UNDERGROUND</div>
+        <h1>
+          <span class="line1">TOXIC//</span>
+          <span class="line2">CORE</span>
+        </h1>
+        <div class="slogan">WEAR THE POLLUTION · BREATHE THE NEON · SURVIVE THE NIGHT</div>
+        <p class="desc">
+          公元2089年的地球，大气层已被第七次企业战争彻底毒化。<strong>TOXIC//CORE</strong>为新世代地下幸存者制造<strong>军用级防毒面具</strong>、<strong>义体改造装备</strong>、<strong>霓虹街头服饰</strong>与<strong>工业舞曲周边</strong>——让你在废土之上，仍如毒药般致命耀眼。
+        </p>
+        <div class="cta-row">
+          <a href="#catalog" class="btn-neon green">⟶ 浏览毒装目录</a>
+          <a href="#event" class="btn-neon purple">⟶ 加入祭典活动</a>
+        </div>
+      </div>
+      <div class="mask-display">
+        <div class="hud-ring"></div>
+        <div class="hud-ring r2"></div>
+        <div class="hud-ring r3"></div>
+        <svg viewBox="0 0 200 200" fill="none">
+          <ellipse cx="100" cy="100" rx="75" ry="70" fill="#05020a" stroke="var(--neon-green)" stroke-width="2"/>
+          <ellipse cx="100" cy="100" rx="70" ry="65" fill="none" stroke="var(--neon-purple)" stroke-width="0.5" opacity="0.5"/>
+          <rect x="35" y="70" width="50" height="32" rx="8" fill="#0a0612" stroke="var(--neon-blue)" stroke-width="1.5"/>
+          <rect x="115" y="70" width="50" height="32" rx="8" fill="#0a0612" stroke="var(--neon-blue)" stroke-width="1.5"/>
+          <rect x="40" y="75" width="40" height="22" rx="4" fill="var(--neon-green)" opacity="0.3"/>
+          <rect x="120" y="75" width="40" height="22" rx="4" fill="var(--neon-green)" opacity="0.3"/>
+          <path d="M60 102 L60 125 Q60 145 100 145 Q140 145 140 125 L140 102" stroke="var(--neon-green)" stroke-width="1.5" fill="#1a0025"/>
+          <circle cx="100" cy="130" r="6" fill="var(--neon-purple)" opacity="0.7"/>
+          <circle cx="100" cy="130" r="10" fill="none" stroke="var(--neon-purple)" stroke-width="0.5" opacity="0.6"/>
+          <path d="M60 102 L40 108 L30 120" stroke="var(--neon-green)" stroke-width="1.5" fill="none"/>
+          <path d="M140 102 L160 108 L170 120" stroke="var(--neon-green)" stroke-width="1.5" fill="none"/>
+          <g stroke="var(--neon-green)" stroke-width="0.8" opacity="0.7">
+            <line x1="40" y1="120" x2="30" y2="150"/><line x1="35" y1="130" x2="25" y2="160"/>
+            <line x1="170" y1="120" x2="180" y2="150"/><line x1="175" y1="130" x2="185" y2="160"/>
+          </g>
+          <path d="M75 55 Q85 45 100 45 Q115 45 125 55" stroke="var(--neon-purple)" stroke-width="1" fill="none" opacity="0.7"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-strip">
+    <a href="#masks"><span class="num">01</span>防毒面罩</a>
+    <a href="#implants"><span class="num">02</span>义体组件</a>
+    <a href="#apparel"><span class="num">03</span>霓虹服饰</a>
+    <a href="#audio"><span class="num">04</span>音频装备</a>
+    <a href="#lab"><span class="num">05</span>地下实验室</a>
+    <a href="#contact"><span class="num">06</span>暗网联络</a>
+  </nav>
+
+  <div class="prod-section-title" id="catalog"><h2>★ COMBAT GEAR · 装备目录 ★</h2></div>
+  <div class="product-grid">
+    <div class="product">
+      <span class="product-tag new">NEW</span>
+      <div class="product-visual">
+        <svg viewBox="0 0 200 200" fill="none">
+          <ellipse cx="100" cy="95" rx="60" ry="55" fill="#05020a" stroke="var(--neon-green)" stroke-width="2"/>
+          <rect x="60" y="75" width="30" height="18" rx="3" fill="var(--neon-green)" opacity="0.4" stroke="var(--neon-green)"/>
+          <rect x="110" y="75" width="30" height="18" rx="3" fill="var(--neon-green)" opacity="0.4" stroke="var(--neon-green)"/>
+          <path d="M70 118 Q100 140 130 118" stroke="var(--neon-purple)" stroke-width="2" fill="#0a0612"/>
+          <path d="M40 110 L15 115 L10 140" stroke="var(--neon-blue)" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+      <div class="product-body">
+        <div class="model">MASK-TC//X-404</div>
+        <h3>"毒蟒"四型 · 全封闭战术面具</h3>
+        <div class="desc">军工级陶瓷滤毒罐，生物制剂阻隔率99.97%。红外夜视目镜 + HUD信息叠加。可连接脊椎接口。</div>
+        <div class="product-foot">
+          <div class="price">¥4,880<small>/UNIT</small></div>
+          <button class="add-btn">+ 加入购物车</button>
+        </div>
+      </div>
+    </div>
+    <div class="product">
+      <span class="product-tag hot">HOT</span>
+      <div class="product-visual" style="background:radial-gradient(circle at 50% 50%, rgba(0,255,102,0.2), transparent 70%);">
+        <svg viewBox="0 0 200 200" fill="none">
+          <rect x="70" y="30" width="60" height="150" rx="10" fill="#05020a" stroke="var(--neon-purple)" stroke-width="2"/>
+          <rect x="78" y="40" width="44" height="30" rx="4" fill="var(--neon-purple)" opacity="0.3" stroke="var(--neon-purple)"/>
+          <line x1="85" y1="55" x2="115" y2="55" stroke="var(--neon-green)" stroke-width="2"/>
+          <g stroke="var(--neon-green)" stroke-width="1" opacity="0.7">
+            <line x1="80" y1="85" x2="120" y2="85"/><line x1="80" y1="98" x2="110" y2="98"/>
+            <line x1="80" y1="111" x2="115" y2="111"/><line x1="80" y1="124" x2="108" y2="124"/>
+          </g>
+          <path d="M70 130 Q50 145 55 170" stroke="var(--neon-blue)" stroke-width="2" fill="none"/>
+          <circle cx="55" cy="172" r="6" fill="var(--neon-blue)" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="product-body">
+        <div class="model">IMPL-BIO//ARM-21</div>
+        <h3>"幽蓝"左臂神经义体</h3>
+        <div class="desc">碳纤维肌丝 + 神经双向接口，握力3.2吨，内置USB-C充电口及霓虹灯管，街舞模式可选。</div>
+        <div class="product-foot">
+          <div class="price">¥12,400<small>/UNIT</small></div>
+          <button class="add-btn">+ 加入购物车</button>
+        </div>
+      </div>
+    </div>
+    <div class="product">
+      <span class="product-tag cyber">CYBER</span>
+      <div class="product-visual" style="background:radial-gradient(circle at 50% 50%, rgba(0,238,255,0.2), transparent 70%);">
+        <svg viewBox="0 0 200 200" fill="none">
+          <path d="M60 40 L140 40 L150 170 L50 170 Z" fill="#0a0612" stroke="var(--neon-blue)" stroke-width="2"/>
+          <path d="M60 40 L70 30 L130 30 L140 40" fill="none" stroke="var(--neon-green)" stroke-width="1.5"/>
+          <g stroke="var(--neon-green)" stroke-width="1" opacity="0.7">
+            <line x1="60" y1="60" x2="140" y2="60"/>
+            <line x1="60" y1="80" x2="140" y2="80"/>
+            <line x1="60" y1="100" x2="140" y2="100"/>
+          </g>
+          <g fill="var(--neon-purple)" opacity="0.6">
+            <circle cx="75" cy="130" r="4"/><circle cx="100" cy="135" r="4"/><circle cx="125" cy="128" r="4"/>
+            <circle cx="100" cy="155" r="3"/>
+          </g>
+        </svg>
+      </div>
+      <div class="product-body">
+        <div class="model">APR-TEK//JKT-007</div>
+        <h3>"电浆风暴"发光战术夹克</h3>
+        <div class="desc">EL冷光线全衣嵌入，八色可切换编程。夹层含防弹凯夫拉。肩部可拆卸为武器挂载点。</div>
+        <div class="product-foot">
+          <div class="price">¥2,180<small>/UNIT</small></div>
+          <button class="add-btn">+ 加入购物车</button>
+        </div>
+      </div>
+    </div>
+    <div class="product">
+      <span class="product-tag new">NEW</span>
+      <div class="product-visual">
+        <svg viewBox="0 0 200 200" fill="none">
+          <path d="M30 120 Q30 50 100 50 Q170 50 170 120" stroke="var(--neon-purple)" stroke-width="2.5" fill="none"/>
+          <g stroke="var(--neon-green)" stroke-width="1.5" opacity="0.7">
+            <line x1="55" y1="90" x2="55" y2="130"/>
+            <line x1="145" y1="90" x2="145" y2="130"/>
+          </g>
+          <circle cx="55" cy="138" r="22" fill="#05020a" stroke="var(--neon-purple)" stroke-width="2"/>
+          <circle cx="145" cy="138" r="22" fill="#05020a" stroke="var(--neon-purple)" stroke-width="2"/>
+          <circle cx="55" cy="138" r="12" fill="var(--neon-blue)" opacity="0.4"/>
+          <circle cx="145" cy="138" r="12" fill="var(--neon-blue)" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="product-body">
+        <div class="model">AUD-BASS//HEADPHONE-Z7</div>
+        <h3>"ZOMBIE-7" 低频轰炸耳机</h3>
+        <div class="desc">工业舞曲专属调校。15Hz超低频下潜，120dB极限响度。头梁内置紫光灯管，夜店神器。</div>
+        <div class="product-foot">
+          <div class="price">¥1,560<small>/UNIT</small></div>
+          <button class="add-btn">+ 加入购物车</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec-panel">
+    <div class="spec-card a">
+      <h3>◈ 面具核心参数</h3>
+      <div class="spec-list">
+        <div><span class="k">model</span><span class="v">TC//X-404</span></div>
+        <div><span class="k">weight</span><span class="v">1.8 kg</span></div>
+        <div><span class="k">battery</span><span class="v">72h</span></div>
+        <div><span class="k">filter_type</span><span class="v">HEPA-NBC</span></div>
+        <div><span class="k">vision_mode</span><span class="v">IR / UV / HUD</span></div>
+        <div><span class="k">comm_link</span><span class="v">MeshNet 5.8G</span></div>
+        <div><span class="k">hazard_rating</span><span class="v">LEVEL 7</span></div>
+      </div>
+    </div>
+    <div class="spec-card b">
+      <h3>◈ 会员网络协议</h3>
+      <div class="spec-list">
+        <div><span class="k">tier_bronze</span><span class="v">¥199 /mo</span></div>
+        <div><span class="k">tier_neon</span><span class="v">¥680 /mo</span></div>
+        <div><span class="k">tier_cyber</span><span class="v">¥2,088 /mo</span></div>
+        <div><span class="k">tier_phantom</span><span class="v">INVITE ONLY</span></div>
+        <div><span class="k">darknet_chat</span><span class="v">INCLUDED</span></div>
+        <div><span class="k">offline_drop</span><span class="v">ALL CITIES</span></div>
+        <div><span class="k">insurance</span><span class="v">PHANTOM ONLY</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="events-banner" id="event">
+    <h2>// UNDERGROUND RAVE 2089 //</h2>
+    <div class="sub">废土工业舞曲祭典 · 第六届 · 地下13层</div>
+    <div class="date">◈ 2089/11/13  FRIDAY  23:59 ◈</div>
+    <div class="date" style="border-color:var(--neon-purple);color:var(--neon-purple);">◈ 旧上海 · 地铁四号线废墟 ◈</div>
+    <div style="margin-top:20px;">
+      <a href="#" class="btn-neon purple">◈ 立即抢购限量门票 ◈</a>
+    </div>
+    <div style="margin-top:18px;font-family:'Share Tech Mono',monospace;color:#80c0ff;font-size:0.8rem;letter-spacing:2px;">
+      DJ阵容：// NEON-VAMPYRE // BINARY_DREAMS // PSYKILLER // 毒蝎-G //
+    </div>
+  </div>
+
+  <footer class="footer-neon">
+    <div class="logo">TOXIC//CORE INDUSTRIES</div>
+    <div>总部坐标：31.2304°N, 121.4737°E · Sector 13 · Underground Level -7</div>
+    <div class="ascii">
+╔══════════════════════════════════════════╗
+║  WARNING: ALL PRODUCTS TESTED ON HUMANS  ║
+║  WEAR RESPONSIBLY · SURVIVE UNAPOLOGETICALLY  ║
+╚══════════════════════════════════════════╝</div>
+    <small>© 2089 TOXIC//CORE · 暗网域名: toxiccore.onion · 所有装备终身(有限)保修</small>
+  </footer>
+</div>
+
+<script>
+  function updateClock() {
+    const d = new Date();
+    const p = n => String(n).padStart(2, '0');
+    const el = document.getElementById('clock');
+    if (el) el.textContent = `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())} T+08:00`;
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const orig = this.textContent;
+      this.textContent = '✓ ADDED';
+      this.style.background = 'var(--neon-green)';
+      this.style.color = '#000';
+      this.style.boxShadow = '0 0 20px rgba(0,255,102,0.7)';
+      setTimeout(() => {
+        this.textContent = orig;
+        this.style.background = '';
+        this.style.color = '';
+        this.style.boxShadow = '';
+      }, 1200);
+    });
+  });
+</script>
+</body>
+</html>

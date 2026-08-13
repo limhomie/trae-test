@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURELION · 奥瑞利安 — 臻品珠宝与腕表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --gold: #c9a962;
+    --gold-light: #e8d5a3;
+    --gold-dark: #8b7355;
+    --gold-gradient: linear-gradient(135deg, #f2e6c1 0%, #c9a962 25%, #8b6914 50%, #c9a962 75%, #f2e6c1 100%);
+    --black: #0a0a0a;
+    --black-2: #111111;
+    --black-3: #1a1a1a;
+    --black-4: #222222;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+    background-color: var(--black);
+    color: #d4c5a0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.79 0 0 0 0 0.66 0 0 0 0 0.38 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(201, 169, 98, 0.05) 0%, transparent 50%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(201, 169, 98, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse 100% 100% at 50% 120%, rgba(201, 169, 98, 0.04) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .gold-text {
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% 200%;
+  }
+  .gold-border {
+    border-image: var(--gold-gradient) 1;
+  }
+  .container { max-width: 1320px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+  .top-bar {
+    border-bottom: 1px solid rgba(201, 169, 98, 0.15);
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    color: rgba(201, 169, 98, 0.7);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .top-bar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 10px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .top-links { display: flex; gap: 28px; }
+  .top-links span { cursor: pointer; transition: color 0.3s; }
+  .top-links span:hover { color: var(--gold-light); }
+  header {
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(201, 169, 98, 0.2);
+    position: sticky;
+    top: 35px;
+    background: rgba(10, 10, 10, 0.92);
+    backdrop-filter: blur(15px);
+    z-index: 99;
+  }
+  .header-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    cursor: pointer;
+    position: relative;
+    padding: 4px 0;
+  }
+  .brand::before, .brand::after {
+    content: '';
+    position: absolute;
+    width: 28px;
+    height: 1px;
+    background: var(--gold-gradient);
+    top: 50%;
+  }
+  .brand::before { left: -48px; }
+  .brand::after { right: -48px; }
+  nav { display: flex; gap: 48px; }
+  nav a {
+    text-decoration: none;
+    color: #b8a986;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    font-weight: 500;
+    text-transform: uppercase;
+    padding: 6px 0;
+    position: relative;
+    transition: color 0.3s ease;
+    font-family: 'Noto Serif SC', serif;
+  }
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold-gradient);
+    transition: width 0.4s ease;
+  }
+  nav a:hover { color: var(--gold-light); }
+  nav a:hover::after { width: 100%; }
+  .header-actions { display: flex; gap: 20px; }
+  .h-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    cursor: pointer;
+    transition: color 0.3s;
+    font-size: 16px;
+  }
+  .h-icon:hover { color: var(--gold-light); }
+  .hero {
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 70% 30%, rgba(201, 169, 98, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 20% 70%, rgba(201, 169, 98, 0.05) 0%, transparent 60%);
+  }
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(45deg, rgba(201, 169, 98, 0.03) 25%, transparent 25%, transparent 75%, rgba(201, 169, 98, 0.03) 75%),
+      linear-gradient(45deg, rgba(201, 169, 98, 0.03) 25%, transparent 25%, transparent 75%, rgba(201, 169, 98, 0.03) 75%);
+    background-size: 60px 60px;
+    background-position: 0 0, 30px 30px;
+  }
+  .hero-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 32px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-collection {
+    font-size: 0.8rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    margin-bottom: 28px;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+  .hero-collection::before {
+    content: '◆';
+    margin-right: 14px;
+    color: var(--gold);
+    opacity: 0.6;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 32px;
+    letter-spacing: 0.02em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-desc {
+    font-size: 1.1rem;
+    line-height: 2;
+    color: #a89978;
+    max-width: 500px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 24px; flex-wrap: wrap; }
+  .btn-gold {
+    padding: 16px 44px;
+    background: var(--gold-gradient);
+    background-size: 200% 200%;
+    color: var(--black);
+    border: none;
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-gold::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.6s;
+  }
+  .btn-gold:hover::before { left: 100%; }
+  .btn-gold:hover {
+    background-position: 100% 50%;
+    box-shadow: 0 10px 40px rgba(201, 169, 98, 0.3);
+  }
+  .btn-outline-gold {
+    padding: 16px 44px;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+  }
+  .btn-outline-gold:hover {
+    background: rgba(201, 169, 98, 0.08);
+    color: var(--gold-light);
+    box-shadow: inset 0 0 20px rgba(201, 169, 98, 0.1);
+  }
+  .hero-visual {
+    aspect-ratio: 4/5;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-frame {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(201, 169, 98, 0.3);
+  }
+  .hero-frame::before {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    border: 1px solid rgba(201, 169, 98, 0.2);
+  }
+  .hero-frame::after {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    border: 1px solid rgba(201, 169, 98, 0.1);
+  }
+  .hero-corner {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-color: var(--gold);
+    border-style: solid;
+    border-width: 0;
+  }
+  .hc-tl { top: -2px; left: -2px; border-top-width: 1px; border-left-width: 1px; }
+  .hc-tr { top: -2px; right: -2px; border-top-width: 1px; border-right-width: 1px; }
+  .hc-bl { bottom: -2px; left: -2px; border-bottom-width: 1px; border-left-width: 1px; }
+  .hc-br { bottom: -2px; right: -2px; border-bottom-width: 1px; border-right-width: 1px; }
+  .hero-ring {
+    width: 70%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, #1a1a1a 40%, transparent 41%),
+      radial-gradient(circle, rgba(201, 169, 98, 0.05) 0%, transparent 70%),
+      conic-gradient(from 0deg, rgba(201,169,98,0.4), rgba(242,230,193,0.1), rgba(201,169,98,0.4), rgba(139,105,20,0.5), rgba(201,169,98,0.4));
+    box-shadow:
+      inset 0 0 60px rgba(201, 169, 98, 0.1),
+      0 0 80px rgba(201, 169, 98, 0.15);
+    position: relative;
+    animation: rotateRing 30s linear infinite;
+  }
+  @keyframes rotateRing {
+    to { transform: rotate(360deg); }
+  }
+  .hero-ring::after {
+    content: '1893';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 3rem;
+    font-weight: 600;
+    animation: rotateRing 30s linear infinite reverse;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.1em;
+  }
+  .marquee {
+    padding: 20px 0;
+    border-top: 1px solid rgba(201, 169, 98, 0.15);
+    border-bottom: 1px solid rgba(201, 169, 98, 0.15);
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 60px;
+    white-space: nowrap;
+    animation: marquee 40s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.4em;
+    color: rgba(201, 169, 98, 0.6);
+    text-transform: uppercase;
+  }
+  .marquee-item::after {
+    content: '◆';
+    margin-left: 60px;
+    color: rgba(201, 169, 98, 0.4);
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  .section { padding: 120px 0; position: relative; }
+  .section-head { text-align: center; margin-bottom: 80px; }
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    font-family: 'Cinzel', serif;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .section-title em {
+    font-style: italic;
+    font-weight: 400;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .section-sub {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #8b7e62;
+    line-height: 1.9;
+    font-size: 1rem;
+    font-weight: 300;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .product {
+    background: linear-gradient(180deg, rgba(26,26,26,0.6) 0%, rgba(10,10,10,0.8) 100%);
+    border: 1px solid rgba(201, 169, 98, 0.12);
+    transition: all 0.5s ease;
+    position: relative;
+  }
+  .product:hover {
+    border-color: rgba(201, 169, 98, 0.4);
+    transform: translateY(-6px);
+    box-shadow:
+      0 20px 60px rgba(0,0,0,0.5),
+      0 0 40px rgba(201, 169, 98, 0.08);
+  }
+  .product-img {
+    aspect-ratio: 4/3;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(201, 169, 98, 0.1);
+  }
+  .pimg1 {
+    background:
+      radial-gradient(ellipse at center, rgba(201, 169, 98, 0.35) 0%, rgba(201, 169, 98, 0.1) 40%, var(--black-2) 70%);
+  }
+  .pimg2 {
+    background:
+      radial-gradient(ellipse at 30% 40%, rgba(201, 169, 98, 0.25) 0%, transparent 40%),
+      radial-gradient(ellipse at 70% 60%, rgba(201, 169, 98, 0.3) 0%, transparent 40%),
+      var(--black-2);
+  }
+  .pimg3 {
+    background:
+      conic-gradient(from 45deg at 50% 50%, rgba(201,169,98,0.1), rgba(242,230,193,0.3), rgba(201,169,98,0.1), rgba(139,105,20,0.2), rgba(201,169,98,0.1)),
+      var(--black-2);
+  }
+  .product-img::after {
+    content: attr(data-icon);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 90px;
+    filter: drop-shadow(0 0 20px rgba(201, 169, 98, 0.5));
+  }
+  .product-tag {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 5px 14px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    font-family: 'Cinzel', serif;
+    text-transform: uppercase;
+    background: rgba(0,0,0,0.6);
+  }
+  .product-info { padding: 32px 28px 36px; }
+  .product-cat {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-family: 'Cinzel', serif;
+  }
+  .product-name {
+    font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin-bottom: 14px;
+    color: #e8d5a3;
+    line-height: 1.3;
+  }
+  .product-desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #8b7e62;
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+  .product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(201, 169, 98, 0.1);
+  }
+  .product-price {
+    font-family: 'Cinzel', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.05em;
+  }
+  .view-btn {
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    font-family: 'Cinzel', serif;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.3s;
+    border: none;
+    background: none;
+  }
+  .view-btn::after { content: ' →'; transition: margin 0.3s; display: inline-block; }
+  .view-btn:hover { color: var(--gold-light); }
+  .view-btn:hover::after { margin-left: 6px; }
+  .heritage {
+    margin: 40px 0 120px;
+    padding: 100px 60px;
+    border: 1px solid rgba(201, 169, 98, 0.2);
+    position: relative;
+    background:
+      radial-gradient(ellipse at 10% 10%, rgba(201, 169, 98, 0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 90%, rgba(201, 169, 98, 0.05) 0%, transparent 50%),
+      rgba(17, 17, 17, 0.6);
+  }
+  .heritage::before, .heritage::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 1px solid var(--gold);
+    opacity: 0.5;
+  }
+  .heritage::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+  .heritage::after { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+  .heritage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 60px;
+    margin-top: 60px;
+  }
+  .heritage-item { text-align: center; }
+  .h-year {
+    font-family: 'Cinzel', serif;
+    font-size: 3.5rem;
+    font-weight: 600;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .h-title {
+    font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: #e8d5a3;
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+  .h-desc {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: #8b7e62;
+    font-weight: 300;
+  }
+  .craftsmanship {
+    background:
+      linear-gradient(180deg, transparent 0%, rgba(201, 169, 98, 0.03) 50%, transparent 100%);
+    border-top: 1px solid rgba(201, 169, 98, 0.1);
+    border-bottom: 1px solid rgba(201, 169, 98, 0.1);
+  }
+  .craft-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .craft-visual {
+    aspect-ratio: 1;
+    position: relative;
+  }
+  .craft-box {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(201, 169, 98, 0.2);
+  }
+  .craft-box::before {
+    content: '';
+    position: absolute;
+    inset: 30px;
+    border: 1px solid rgba(201, 169, 98, 0.15);
+  }
+  .craft-content {
+    position: absolute;
+    inset: 60px;
+    background:
+      radial-gradient(ellipse at 30% 30%, rgba(201, 169, 98, 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 70%, rgba(201, 169, 98, 0.12) 0%, transparent 50%),
+      var(--black-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .craft-monogram {
+    font-family: 'Cinzel', serif;
+    font-size: 6rem;
+    font-weight: 700;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .craft-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .craft-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    margin-bottom: 28px;
+    line-height: 1.25;
+  }
+  .craft-text h2 em {
+    font-style: italic;
+    font-weight: 400;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .craft-text p {
+    color: #a89978;
+    line-height: 2;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    font-weight: 300;
+  }
+  .craft-features {
+    list-style: none;
+    margin: 36px 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .craft-features li {
+    padding-left: 28px;
+    position: relative;
+    color: #c9b88f;
+    font-size: 0.95rem;
+  }
+  .craft-features li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--gold);
+    font-size: 0.6rem;
+    line-height: 1.8;
+  }
+  .flagship {
+    padding: 100px 60px;
+    margin: 120px 0;
+    background:
+      linear-gradient(135deg, rgba(26,26,26,0.8) 0%, rgba(10,10,10,0.9) 100%);
+    border: 1px solid rgba(201, 169, 98, 0.2);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .flagship::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201, 169, 98, 0.08) 0%, transparent 60%);
+  }
+  .flagship-inner { position: relative; max-width: 700px; margin: 0 auto; }
+  .flagship-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .flagship h2 {
+    font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.3;
+    margin-bottom: 28px;
+  }
+  .flagship h2 em {
+    font-style: italic;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .flagship p {
+    color: #a89978;
+    line-height: 2;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+  .flagship-price {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .flagship-price strong {
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+    margin: 0 8px;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  footer {
+    border-top: 1px solid rgba(201, 169, 98, 0.15);
+    background: rgba(0,0,0,0.4);
+    padding: 70px 0 30px;
+    position: relative;
+    z-index: 2;
+  }
+  .foot-grid {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 32px 50px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+    gap: 40px;
+    border-bottom: 1px solid rgba(201, 169, 98, 0.1);
+  }
+  .foot-brand {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+  }
+  .foot-slogan {
+    color: #8b7e62;
+    font-size: 0.9rem;
+    line-height: 1.9;
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+  .foot-est {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+  }
+  .foot-col h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 22px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(201, 169, 98, 0.15);
+  }
+  .foot-col ul { list-style: none; }
+  .foot-col ul li {
+    margin-bottom: 12px;
+  }
+  .foot-col ul li a {
+    color: #8b7e62;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s;
+  }
+  .foot-col ul li a:hover { color: var(--gold-light); }
+  .foot-news p { color: #8b7e62; font-size: 0.85rem; line-height: 1.7; margin-bottom: 18px; }
+  .news-form { display: flex; border: 1px solid rgba(201, 169, 98, 0.25); }
+  .news-form input {
+    flex: 1;
+    padding: 12px 16px;
+    background: rgba(0,0,0,0.3);
+    border: none;
+    outline: none;
+    color: #d4c5a0;
+    font-family: inherit;
+    font-size: 0.85rem;
+  }
+  .news-form input::placeholder { color: rgba(201, 169, 98, 0.4); }
+  .news-form button {
+    padding: 0 22px;
+    background: var(--gold-gradient);
+    border: none;
+    color: var(--black);
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .copy {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 28px 32px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: rgba(139, 126, 98, 0.7);
+  }
+  @media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 60px; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .heritage-grid { grid-template-columns: 1fr; gap: 40px; }
+    .craft-inner { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    nav { display: none; }
+    .brand::before, .brand::after { display: none; }
+    .products-grid { grid-template-columns: 1fr; }
+    .heritage { padding: 60px 30px; }
+    .flagship { padding: 60px 30px; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .craft-content { inset: 30px; }
+    .craft-monogram { font-size: 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <span>AURELION · HAUTE JOAILLERIE & HORLOGERIE · DEPUIS 1893</span>
+    <div class="top-links">
+      <span>私人定制</span>
+      <span>预约鉴赏</span>
+      <span>EN / 中文</span>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="brand gold-text">AURELION</div>
+    <nav>
+      <a href="#collections">臻品系列</a>
+      <a href="#heritage">品牌传承</a>
+      <a href="#craftsmanship">匠心工艺</a>
+      <a href="#flagship">旗舰之作</a>
+      <a href="#boutiques">精品门店</a>
+    </nav>
+    <div class="header-actions">
+      <div class="h-icon">🔍</div>
+      <div class="h-icon">♥</div>
+      <div class="h-icon">👤</div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-collection">2025 高级珠宝 & 复杂腕表 · 限量典藏</div>
+      <h1>镌刻时光<br>· <em>光耀永恒</em> ·</h1>
+      <p class="hero-desc">自公元1893年于巴黎旺多姆广场创立以来，奥瑞利安以炉火纯青的金工技艺与稀世宝石，为世界上最具品味的收藏家打造代代相传的臻品。每一件作品，皆是时光与匠心的对话。</p>
+      <div class="hero-btns">
+        <button class="btn-gold">探索 2025 典藏</button>
+        <button class="btn-outline-gold">预约私人鉴赏</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-frame">
+        <div class="hero-corner hc-tl"></div>
+        <div class="hero-corner hc-tr"></div>
+        <div class="hero-corner hc-bl"></div>
+        <div class="hero-corner hc-br"></div>
+      </div>
+      <div class="hero-ring"></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">Paris · Place Vendôme</span>
+    <span class="marquee-item">London · New Bond Street</span>
+    <span class="marquee-item">Hong Kong · Central</span>
+    <span class="marquee-item">Tokyo · Ginza</span>
+    <span class="marquee-item">Shanghai · The Bund</span>
+    <span class="marquee-item">New York · Fifth Avenue</span>
+    <span class="marquee-item">Paris · Place Vendôme</span>
+    <span class="marquee-item">London · New Bond Street</span>
+    <span class="marquee-item">Hong Kong · Central</span>
+    <span class="marquee-item">Tokyo · Ginza</span>
+    <span class="marquee-item">Shanghai · The Bund</span>
+    <span class="marquee-item">New York · Fifth Avenue</span>
+  </div>
+</div>
+
+<section class="section" id="collections">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">◆ Signature Collections ◆</div>
+      <h2 class="section-title">臻品系列 <em>· Signature Pieces ·</em></h2>
+      <p class="section-sub">甄选世界顶级稀有宝石，由巴黎大工坊工匠耗时逾八百小时手工精制，每件作品皆附独立编号与终身认证。</p>
+    </div>
+    <div class="products-grid">
+      <div class="product">
+        <div class="product-img pimg1" data-icon="💍">
+          <span class="product-tag">High Jewelry</span>
+        </div>
+        <div class="product-info">
+          <div class="product-cat">Ring · 18K Yellow Gold</div>
+          <div class="product-name">L'Etoile du Matin<br>晨星钻戒</div>
+          <div class="product-desc">主石5.28克拉 D色 VVS1 祖母绿形切割钻石，配镶2.4克拉梨形粉钻，日内瓦实验室认证。</div>
+          <div class="product-bottom">
+            <div class="product-price">¥ 2,880,000</div>
+            <button class="view-btn">详情</button>
+          </div>
+        </div>
+      </div>
+      <div class="product">
+        <div class="product-img pimg2" data-icon="⌚">
+          <span class="product-tag">Grand Complication</span>
+        </div>
+        <div class="product-info">
+          <div class="product-cat">Watch · Rose Gold Tourbillon</div>
+          <div class="product-name">Chronos Impérial<br>帝国陀飞轮</div>
+          <div class="product-desc">三问陀飞轮万年历腕表，搭载A5208机芯，58小时动力储存，限量发行28枚。</div>
+          <div class="product-bottom">
+            <div class="product-price">¥ 4,650,000</div>
+            <button class="view-btn">详情</button>
+          </div>
+        </div>
+      </div>
+      <div class="product">
+        <div class="product-img pimg3" data-icon="👑">
+          <span class="product-tag">Limited Edition</span>
+        </div>
+        <div class="product-info">
+          <div class="product-cat">Necklace · Sapphire Diamond</div>
+          <div class="product-name">Couronne Impériale<br>皇家蓝宝石项链</div>
+          <div class="product-desc">28.62克拉克什米尔天然蓝宝石，配镶68克拉D色圆钻，独家孤品，可传承收藏。</div>
+          <div class="product-bottom">
+            <div class="product-price">¥ 18,800,000</div>
+            <button class="view-btn">详情</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container" id="heritage">
+  <div class="section-head">
+    <div class="section-label">◆ Heritage · 1893 - 2025 ◆</div>
+    <h2 class="section-title">跨越三个世纪的 <em>· 匠心传承 ·</em></h2>
+  </div>
+  <div class="heritage">
+    <div class="heritage-grid">
+      <div class="heritage-item">
+        <div class="h-year">1893</div>
+        <div class="h-title">品牌创立 · 巴黎</div>
+        <div class="h-desc">创始人奥古斯汀·德·奥瑞利安伯爵于巴黎旺多姆广场开设第一家珠宝工坊，为欧洲皇室设计加冕冠冕。</div>
+      </div>
+      <div class="heritage-item">
+        <div class="h-year">1956</div>
+        <div class="h-title">东方之约 · 首登中国</div>
+        <div class="h-desc">摩纳哥王妃格蕾丝·凯利佩戴奥瑞利安项链出席戛纳影展，品牌同年在上海外滩开设远东首家精品店。</div>
+      </div>
+      <div class="heritage-item">
+        <div class="h-year">2025</div>
+        <div class="h-title">新纪元 · 璀璨前行</div>
+        <div class="h-desc">历经五代传承，奥瑞利安在全球26个国家设有72家精品店，持续为全球最挑剔的藏家呈献卓越臻品。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section craftsmanship" id="craftsmanship">
+  <div class="container">
+    <div class="craft-inner">
+      <div class="craft-visual">
+        <div class="craft-box"></div>
+        <div class="craft-content">
+          <div class="craft-monogram">A</div>
+          <div class="craft-tag">Savoir-faire · 顶级工艺</div>
+        </div>
+      </div>
+      <div class="craft-text">
+        <div class="section-label" style="text-align:left;margin-bottom:20px;">◆ Craftsmanship · 工艺 ◆</div>
+        <h2>匠心独运 <em>· 精益求精 ·</em><br>每件臻品耗时逾 <em>800</em> 小时</h2>
+        <p>在巴黎大工坊内，百余位传承工艺大师将百年技艺倾注于每一件作品。从原石甄选、设计绘稿到金工镶嵌，每一步皆由匠人手工完成，毫厘之间，尽显非凡。</p>
+        <ul class="craft-features">
+          <li>稀有宝石 · GIA权威认证</li>
+          <li>18K金 · 独家配方合金</li>
+          <li>隐形镶嵌 · 专利工艺</li>
+          <li>珐琅微绘 · 百年技艺</li>
+          <li>终身保养 · 全球联保</li>
+          <li>私人定制 · 专属服务</li>
+        </ul>
+        <button class="btn-gold">探索工艺细节</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container" id="flagship">
+  <div class="flagship">
+    <div class="flagship-inner">
+      <div class="flagship-label">◆ Flagship Masterpiece · 旗舰孤品 ◆</div>
+      <h2>「<em>寰宇之心</em>」<br>Supernova Diamond Crown</h2>
+      <p>品牌130周年至高献礼。主石为130克拉枕形切割D色无瑕钻石，源自博茨瓦纳，历经三年精心切磨。整冠镶嵌1300余颗宝石，由12位大师耗时逾2600小时共同完成。仅作此一件，举世无双。</p>
+      <div class="flagship-price">价洽 · <strong>Private Sale</strong> · 面议</div>
+      <button class="btn-outline-gold">提交意向申请 · 预约专属鉴赏</button>
+    </div>
+  </div>
+</section>
+
+<footer id="boutiques">
+  <div class="foot-grid">
+    <div>
+      <div class="foot-brand">AURELION</div>
+      <p class="foot-slogan">"Quod non habet exemplar, factum est auro."<br>—— 凡无双者，必以金铸。</p>
+      <div class="foot-est">EST · PARIS · MDCCCXCIII</div>
+    </div>
+    <div class="foot-col">
+      <h4>臻品</h4>
+      <ul>
+        <li><a href="#">高级珠宝</a></li>
+        <li><a href="#">婚嫁系列</a></li>
+        <li><a href="#">复杂腕表</a></li>
+        <li><a href="#">限定典藏</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>服务</h4>
+      <ul>
+        <li><a href="#">私人定制</a></li>
+        <li><a href="#">预约鉴赏</a></li>
+        <li><a href="#">终身保养</a></li>
+        <li><a href="#">真伪鉴定</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>关于</h4>
+      <ul>
+        <li><a href="#">品牌历史</a></li>
+        <li><a href="#">匠心工艺</a></li>
+        <li><a href="#">精品门店</a></li>
+        <li><a href="#">联系我们</a></li>
+      </ul>
+    </div>
+    <div class="foot-news">
+      <h4 style="font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.3em;color:var(--gold);text-transform:uppercase;margin-bottom:22px;padding-bottom:10px;border-bottom:1px solid rgba(201,169,98,0.15);">订阅</h4>
+      <p>订阅奥瑞利安私享通讯，第一时间获取限定新品发布与品牌活动邀请。</p>
+      <div class="news-form">
+        <input type="email" placeholder="您的邮箱地址">
+        <button>订阅</button>
+      </div>
+    </div>
+  </div>
+  <div class="copy">
+    <span>© 2025 AURELION PARIS · ALL RIGHTS RESERVED · 保留所有权利</span>
+    <span>隐私政策 · 使用条款 · Cookies设置</span>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = 1;
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product, .heritage-item').forEach((el, i) => {
+    el.style.opacity = 0;
+    el.style.transform = 'translateY(40px)';
+    el.style.transition = `all 0.8s ease ${i*0.1}s`;
+    observer.observe(el);
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>

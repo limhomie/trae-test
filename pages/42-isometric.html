@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isometric City - 等距城市规划局</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --iso-bg: #e8f4f8;
+    --iso-ground: #c8e6c9;
+    --iso-ground-alt: #a5d6a7;
+    --iso-building1: #ff8a65;
+    --iso-building2: #64b5f6;
+    --iso-building3: #ba68c8;
+    --iso-building4: #ffd54f;
+    --iso-road: #90a4ae;
+    --iso-tree: #66bb6a;
+    --text: #2c3e50;
+    --text-light: #546e7a;
+  }
+  body {
+    font-family: 'DM Sans', 'Poppins', sans-serif;
+    background: linear-gradient(180deg, #e3f2fd 0%, #bbdefb 50%, #c8e6c9 100%);
+    min-height: 100vh;
+    color: var(--text);
+  }
+  nav {
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--iso-building1);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 1.4rem;
+    font-family: 'Poppins', sans-serif;
+    color: var(--text);
+  }
+  .logo-cube {
+    width: 36px;
+    height: 36px;
+    position: relative;
+  }
+  .logo-cube svg { width: 100%; height: 100%; }
+  .nav-links { display: flex; gap: 30px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--iso-building1); }
+  .nav-btn {
+    padding: 10px 24px;
+    background: var(--iso-building1);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 4px 0 #e64a19;
+    transition: all 0.15s;
+  }
+  .nav-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #e64a19; }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 60px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: center;
+  }
+  .hero-text h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+  .hero-text h1 span {
+    background: linear-gradient(135deg, var(--iso-building1), var(--iso-building3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-text p {
+    font-size: 1.15rem;
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 30px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .hero-btn {
+    padding: 14px 32px;
+    border: none;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    font-family: inherit;
+    border-radius: 4px;
+  }
+  .btn-primary-iso {
+    background: var(--iso-building2);
+    color: #fff;
+    box-shadow: 0 5px 0 #1976d2;
+    transition: all 0.15s;
+  }
+  .btn-primary-iso:active { transform: translateY(3px); box-shadow: 0 2px 0 #1976d2; }
+  .btn-outline-iso {
+    background: #fff;
+    color: var(--text);
+    box-shadow: 0 5px 0 #b0bec5;
+    border: 2px solid var(--iso-road);
+  }
+  .btn-outline-iso:active { transform: translateY(3px); box-shadow: 0 2px 0 #b0bec5; }
+
+  .iso-scene {
+    width: 100%;
+    aspect-ratio: 1;
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .iso-scene svg { width: 100%; height: 100%; animation: iso-rotate 20s linear infinite; transform-origin: center; }
+  @keyframes iso-rotate {
+    0%,100% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(3deg) scale(1.02); }
+  }
+
+  .section {
+    padding: 80px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .section-header h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .section-header p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .buildings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+  }
+  .building-card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 8px 0 #cfd8dc, 0 12px 24px rgba(0,0,0,0.08);
+    transition: all 0.3s;
+  }
+  .building-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 13px 0 #cfd8dc, 0 18px 30px rgba(0,0,0,0.12);
+  }
+  .building-preview {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .building-preview svg { width: 100%; height: 100%; }
+  .bp1 { background: linear-gradient(135deg, #ffe0b2, #ffccbc); }
+  .bp2 { background: linear-gradient(135deg, #bbdefb, #e1bee7); }
+  .bp3 { background: linear-gradient(135deg, #c8e6c9, #b2dfdb); }
+  .bp4 { background: linear-gradient(135deg, #fff9c4, #ffe0b2); }
+  .building-info { padding: 24px; }
+  .building-info h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+  }
+  .building-info .tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .tag-residential { background: #ffe0b2; color: #e65100; }
+  .tag-commercial { background: #bbdefb; color: #1565c0; }
+  .tag-industrial { background: #c8e6c9; color: #2e7d32; }
+  .tag-public { background: #fff9c4; color: #f57f17; }
+  .building-info p { color: var(--text-light); font-size: 0.95rem; line-height: 1.6; }
+  .building-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed #cfd8dc;
+    font-size: 0.85rem;
+    color: var(--text-light);
+    font-weight: 600;
+  }
+
+  .city-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    background: #fff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 8px 0 #cfd8dc;
+    margin: 40px 0;
+  }
+  .city-stat {
+    text-align: center;
+    padding: 20px;
+  }
+  .city-stat .stat-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 12px;
+  }
+  .city-stat .num {
+    font-size: 2.2rem;
+    font-weight: 800;
+    font-family: 'Poppins', sans-serif;
+    color: var(--iso-building1);
+  }
+  .city-stat .lbl {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  .timeline {
+    position: relative;
+    padding: 20px 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--iso-road);
+    transform: translateX(-50%);
+  }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 1fr 80px 1fr;
+    align-items: center;
+    margin: 40px 0;
+  }
+  .timeline-item.left .tl-content { grid-column: 1; text-align: right; padding-right: 30px; }
+  .timeline-item.right .tl-content { grid-column: 3; text-align: left; padding-left: 30px; }
+  .tl-dot {
+    grid-column: 2;
+    width: 40px;
+    height: 40px;
+    background: var(--iso-building4);
+    border: 4px solid #fff;
+    box-shadow: 0 3px 0 var(--iso-road);
+    margin: 0 auto;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: #fff;
+    font-size: 0.9rem;
+  }
+  .tl-content h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+  }
+  .tl-content p { color: var(--text-light); font-size: 0.95rem; }
+
+  footer {
+    background: #263238;
+    color: #fff;
+    padding: 50px 40px 30px;
+    text-align: center;
+  }
+  footer .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  footer .footer-links a {
+    color: #b0bec5;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  footer .copyright { color: #78909c; font-size: 0.9rem; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 40px 20px; }
+    .section { padding: 60px 20px; }
+    nav { padding: 15px 20px; flex-wrap: wrap; gap: 15px; }
+    .nav-links { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; }
+    .timeline::before { left: 20px; }
+    .timeline-item { grid-template-columns: 40px 1fr; }
+    .timeline-item .tl-content, .timeline-item.left .tl-content, .timeline-item.right .tl-content {
+      grid-column: 2; text-align: left; padding-left: 20px; padding-right: 0;
+    }
+    .tl-dot { grid-column: 1; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-cube">
+      <svg viewBox="0 0 40 40">
+        <polygon points="20,5 35,14 35,30 20,39 5,30 5,14" fill="#ff8a65" stroke="#e64a19" stroke-width="1.5"/>
+        <polygon points="20,5 35,14 20,23" fill="#ffab91"/>
+        <polygon points="20,5 5,14 20,23" fill="#ffccbc"/>
+        <polygon points="5,14 5,30 20,39 20,23" fill="#f4511e" opacity="0.3"/>
+      </svg>
+    </div>
+    ISO City
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">建筑库</a></li>
+    <li><a href="#">规划工具</a></li>
+    <li><a href="#">社区作品</a></li>
+    <li><a href="#">学习中心</a></li>
+  </ul>
+  <button class="nav-btn">开始建造</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>设计你的<br><span>等距梦想城市</span></h1>
+    <p>用最简单的2.5D方块构建最复杂的都市景观。从住宅区到商业区，从公园到摩天楼，每一个立方体都是你城市故事的一部分。就像《模拟城市》一样，但更具艺术感。</p>
+    <div class="hero-actions">
+      <button class="hero-btn btn-primary-iso">免费试用规划器</button>
+      <button class="hero-btn btn-outline-iso">查看示例城市</button>
+    </div>
+  </div>
+  <div class="iso-scene">
+    <svg viewBox="0 0 600 600">
+      <g transform="translate(300,300)">
+        <polygon points="0,-200 173,-100 0,0 -173,-100" fill="#a5d6a7"/>
+        <polygon points="173,-100 346,0 173,100 0,0" fill="#c8e6c9"/>
+        <polygon points="-173,-100 0,0 -173,100 -346,0" fill="#81c784" opacity="0.8"/>
+        <polygon points="0,0 173,100 0,200 -173,100" fill="#a5d6a7" opacity="0.9"/>
+        <polygon points="-60,-80 -30,-95 0,-80 -30,-65" fill="#90a4ae"/>
+        <polygon points="0,-80 30,-95 60,-80 30,-65" fill="#b0bec5"/>
+        <polygon points="-60,-80 -30,-65 30,-65 60,-80 30,-50 -30,-50" fill="#78909c"/>
+        <g>
+          <polygon points="-130,-20 -100,-35 -70,-20 -70,40 -100,55 -130,40" fill="#ff8a65"/>
+          <polygon points="-130,-20 -100,-35 -100,-5 -130,10" fill="#ffab91"/>
+          <polygon points="-70,-20 -100,-35 -100,-5 -70,10" fill="#f4511e" opacity="0.7"/>
+          <polygon points="-115,-20 -100,-27 -85,-20 -85,0 -100,7 -115,0" fill="#ffd54f" opacity="0.3"/>
+          <rect x="-112" y="-12" width="8" height="8" fill="#fff" opacity="0.6"/>
+          <rect x="-96" y="-12" width="8" height="8" fill="#fff" opacity="0.6"/>
+          <rect x="-112" y="6" width="8" height="8" fill="#fff" opacity="0.6"/>
+          <rect x="-96" y="6" width="8" height="8" fill="#fff" opacity="0.6"/>
+          <rect x="-112" y="24" width="8" height="8" fill="#fff" opacity="0.6"/>
+        </g>
+        <g>
+          <polygon points="20,-80 50,-95 80,-80 80,-10 50,5 20,-10" fill="#64b5f6"/>
+          <polygon points="20,-80 50,-95 50,-65 20,-50" fill="#90caf9"/>
+          <polygon points="80,-80 50,-95 50,-65 80,-50" fill="#1976d2" opacity="0.6"/>
+          <polygon points="20,-50 50,-65 80,-50 80,-10 50,5 20,-10" fill="#42a5f5"/>
+          <rect x="30" y="-60" width="10" height="10" fill="#fff" opacity="0.7"/>
+          <rect x="50" y="-60" width="10" height="10" fill="#fff" opacity="0.7"/>
+          <rect x="30" y="-40" width="10" height="10" fill="#fff" opacity="0.7"/>
+          <rect x="50" y="-40" width="10" height="10" fill="#fff" opacity="0.7"/>
+          <rect x="30" y="-20" width="10" height="10" fill="#fff" opacity="0.7"/>
+          <rect x="50" y="-20" width="10" height="10" fill="#fff" opacity="0.7"/>
+        </g>
+        <g>
+          <polygon points="-30,40 0,25 30,40 30,100 0,115 -30,100" fill="#ba68c8"/>
+          <polygon points="-30,40 0,25 0,50 -30,65" fill="#ce93d8"/>
+          <polygon points="30,40 0,25 0,50 30,65" fill="#8e24aa" opacity="0.6"/>
+          <polygon points="-10,25 0,20 10,25 10,40 0,45 -10,40" fill="#f8bbd0"/>
+          <rect x="-15" y="55" width="8" height="10" fill="#fff" opacity="0.6"/>
+          <rect x="7" y="55" width="8" height="10" fill="#fff" opacity="0.6"/>
+          <rect x="-15" y="75" width="8" height="10" fill="#fff" opacity="0.6"/>
+          <rect x="7" y="75" width="8" height="10" fill="#fff" opacity="0.6"/>
+        </g>
+        <g transform="translate(-100,60)">
+          <polygon points="0,0 15,-8 15,-40 0,-32 -15,-40 -15,-8" fill="#ef5350"/>
+          <polygon points="0,-60 15,-52 15,-40 0,-32 -15,-40 -15,-52" fill="#66bb6a"/>
+          <polygon points="0,-60 15,-52 0,-44 -15,-52" fill="#81c784"/>
+          <polygon points="0,-80 10,-74 10,-60 0,-52 -10,-60 -10,-74" fill="#43a047"/>
+          <polygon points="0,-80 10,-74 0,-68 -10,-74" fill="#66bb6a"/>
+        </g>
+        <g transform="translate(100,80)">
+          <polygon points="0,0 20,-10 20,30 0,40 -20,30 -20,-10" fill="#8d6e63"/>
+          <polygon points="0,0 20,-10 0,-20 -20,-10" fill="#ffd54f"/>
+          <polygon points="0,0 20,-10 0,-10" fill="#ffeb3b"/>
+          <polygon points="0,0 -20,-10 0,-10" fill="#f9a825"/>
+          <rect x="-5" y="10" width="10" height="20" fill="#5d4037"/>
+        </g>
+        <g transform="translate(-160,-40)">
+          <polygon points="0,0 13,-7 13,-53 0,-60 -13,-53 -13,-7" fill="#78909c"/>
+          <polygon points="0,-60 13,-53 0,-46 -13,-53" fill="#455a64"/>
+          <polygon points="0,-120 13,-113 13,-53 0,-60 -13,-53 -13,-113" fill="#546e7a"/>
+          <polygon points="0,-120 13,-113 0,-106 -13,-113" fill="#37474f"/>
+          <rect x="-6" y="-100" width="5" height="6" fill="#ffeb3b" opacity="0.8"/>
+          <rect x="1" y="-100" width="5" height="6" fill="#ffeb3b" opacity="0.8"/>
+          <rect x="-6" y="-85" width="5" height="6" fill="#ffeb3b" opacity="0.8"/>
+          <rect x="1" y="-85" width="5" height="6" fill="#ffeb3b" opacity="0.8"/>
+          <rect x="-6" y="-70" width="5" height="6" fill="#fff"/>
+          <rect x="1" y="-70" width="5" height="6" fill="#fff"/>
+        </g>
+        <g transform="translate(130,-50)">
+          <circle cx="0" cy="0" r="18" fill="#b3e5fc"/>
+          <polygon points="-15,10 -12,8 -10,10 -8,8 -6,10 -4,8 -2,10 0,8 2,10 4,8 6,10 8,8 10,10 12,8 15,10 15,15 -15,15" fill="#64b5f6"/>
+          <rect x="-3" y="-5" width="2" height="20" fill="#795548"/>
+          <ellipse cx="-8" cy="-10" rx="10" ry="5" fill="#66bb6a" transform="rotate(-20 -8 -10)"/>
+          <ellipse cx="8" cy="-12" rx="9" ry="4" fill="#81c784" transform="rotate(25 8 -12)"/>
+          <ellipse cx="0" cy="-18" rx="9" ry="5" fill="#4caf50"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <h2>建筑类型库</h2>
+    <p>400+预设等距建筑模型，拖拽即可放置，支持自定义配色与尺寸</p>
+  </div>
+
+  <div class="buildings-grid">
+    <div class="building-card">
+      <div class="building-preview bp1">
+        <svg viewBox="0 0 200 160">
+          <g transform="translate(100,100)">
+            <polygon points="-50,-10 -20,-25 10,-10 10,60 -20,75 -50,60" fill="#ff8a65"/>
+            <polygon points="-50,-10 -20,-25 -20,5 -50,20" fill="#ffab91"/>
+            <polygon points="10,-10 -20,-25 -20,5 10,20" fill="#f4511e" opacity="0.6"/>
+            <rect x="-38" y="5" width="7" height="8" fill="#fff" opacity="0.7"/>
+            <rect x="-22" y="5" width="7" height="8" fill="#fff" opacity="0.7"/>
+            <rect x="-38" y="25" width="7" height="8" fill="#fff" opacity="0.7"/>
+            <rect x="-22" y="25" width="7" height="8" fill="#fff" opacity="0.7"/>
+          </g>
+        </svg>
+      </div>
+      <div class="building-info">
+        <span class="tag tag-residential">住宅</span>
+        <h3>橘园公寓楼</h3>
+        <p>温暖的橙色调6层公寓，配宽大凸窗，每个单元都有独立阳台和储物空间。</p>
+        <div class="building-stats">
+          <span>🏠 24户</span><span>📐 32×24</span><span>⭐ 4.8</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="building-card">
+      <div class="building-preview bp2">
+        <svg viewBox="0 0 200 160">
+          <g transform="translate(100,100)">
+            <polygon points="-45,-20 -15,-35 15,-20 15,60 -15,75 -45,60" fill="#64b5f6"/>
+            <polygon points="-45,-20 -15,-35 -15,0 -45,15" fill="#90caf9"/>
+            <polygon points="15,-20 -15,-35 -15,0 15,15" fill="#1976d2" opacity="0.6"/>
+            <polygon points="-30,-35 -15,-42 0,-35 0,-20 -15,-13 -30,-20" fill="#e3f2fd"/>
+            <rect x="-33" y="0" width="6" height="7" fill="#fff" opacity="0.8"/>
+            <rect x="-21" y="0" width="6" height="7" fill="#fff" opacity="0.8"/>
+            <rect x="-9" y="0" width="6" height="7" fill="#fff" opacity="0.8"/>
+            <rect x="-33" y="20" width="6" height="7" fill="#fff" opacity="0.8"/>
+            <rect x="-21" y="20" width="6" height="7" fill="#fff" opacity="0.8"/>
+            <rect x="-9" y="20" width="6" height="7" fill="#fff" opacity="0.8"/>
+          </g>
+        </svg>
+      </div>
+      <div class="building-info">
+        <span class="tag tag-commercial">商业</span>
+        <h3>云端办公中心</h3>
+        <p>现代玻璃幕墙办公建筑，屋顶设有直升机停机坪与CEO专属花园露台。</p>
+        <div class="building-stats">
+          <span>🏢 8层</span><span>📐 40×30</span><span>⭐ 4.9</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="building-card">
+      <div class="building-preview bp3">
+        <svg viewBox="0 0 200 160">
+          <g transform="translate(100,100)">
+            <polygon points="-55,0 -25,-15 5,0 5,65 -25,80 -55,65" fill="#78909c"/>
+            <polygon points="-55,0 -25,-15 -25,15 -55,30" fill="#90a4ae"/>
+            <polygon points="5,0 -25,-15 -25,15 5,30" fill="#546e7a" opacity="0.7"/>
+            <polygon points="-55,-30 -25,-45 5,-30 5,0 -25,15 -55,0" fill="#607d8b"/>
+            <polygon points="-55,-30 -25,-45 -25,-30 -55,-15" fill="#90a4ae"/>
+            <circle cx="-30" cy="35" r="5" fill="#ffeb3b"/>
+            <circle cx="-10" cy="35" r="5" fill="#f44336"/>
+            <rect x="-40" y="48" width="30" height="5" fill="#455a64"/>
+          </g>
+        </svg>
+      </div>
+      <div class="building-info">
+        <span class="tag tag-industrial">工业</span>
+        <h3>制造工坊2号</h3>
+        <p>双层高顶工业厂房，配备大型货物装卸区与烟囱排放系统，适合各类生产线。</p>
+        <div class="building-stats">
+          <span>🏭 2跨</span><span>📐 60×45</span><span>⭐ 4.6</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="building-card">
+      <div class="building-preview bp4">
+        <svg viewBox="0 0 200 160">
+          <g transform="translate(100,110)">
+            <polygon points="-45,-50 -15,-65 15,-50 15,30 -15,45 -45,30" fill="#ffd54f"/>
+            <polygon points="-45,-50 -15,-65 -15,-35 -45,-20" fill="#fff176"/>
+            <polygon points="15,-50 -15,-65 -15,-35 15,-20" fill="#f9a825" opacity="0.6"/>
+            <polygon points="-15,-65 0,-80 15,-65 15,-50 0,-35 -15,-50" fill="#ff8f00"/>
+            <rect x="-8" y="-15" width="16" height="30" fill="#5d4037"/>
+            <circle cx="0" cy="-5" r="2" fill="#ffd54f"/>
+          </g>
+        </svg>
+      </div>
+      <div class="building-info">
+        <span class="tag tag-public">公共</span>
+        <h3>城市中央钟楼</h3>
+        <p>新哥特风格市政钟楼，整点报时，塔内设有小型历史展览和观景台。</p>
+        <div class="building-stats">
+          <span>🕐 地标</span><span>📐 20×20</span><span>⭐ 5.0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="city-stats">
+    <div class="city-stat">
+      <svg class="stat-icon" viewBox="0 0 60 60"><g transform="translate(30,35)"><polygon points="-20,-5 0,-15 20,-5 20,15 0,25 -20,15" fill="#ff8a65"/><polygon points="-20,-5 0,-15 0,0 -20,10" fill="#ffab91"/></g></svg>
+      <div class="num">428</div>
+      <div class="lbl">建筑模型</div>
+    </div>
+    <div class="city-stat">
+      <svg class="stat-icon" viewBox="0 0 60 60"><g transform="translate(30,35)"><polygon points="-22,-8 0,-20 22,-8 22,18 0,30 -22,18" fill="#64b5f6"/><polygon points="0,-20 22,-8 0,4" fill="#1976d2" opacity="0.5"/></g></svg>
+      <div class="num">15K</div>
+      <div class="lbl">城市作品</div>
+    </div>
+    <div class="city-stat">
+      <svg class="stat-icon" viewBox="0 0 60 60"><g transform="translate(30,35)"><circle cx="0" cy="0" r="18" fill="#c8e6c9"/><circle cx="-6" cy="-5" r="8" fill="#66bb6a"/><circle cx="7" cy="-8" r="7" fill="#81c784"/></g></svg>
+      <div class="num">92%</div>
+      <div class="lbl">绿化率</div>
+    </div>
+    <div class="city-stat">
+      <svg class="stat-icon" viewBox="0 0 60 60"><g transform="translate(30,35)"><polygon points="-20,10 -15,-15 15,-15 20,10 0,20" fill="#ba68c8"/><polygon points="-15,-15 15,-15 0,-25" fill="#ce93d8"/></g></svg>
+      <div class="num">3.6M</div>
+      <div class="lbl">模拟市民</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="section-header">
+    <h2>开发路线图</h2>
+    <p>我们正在持续扩充功能，每个季度都会有全新的建筑主题包</p>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item left">
+      <div class="tl-content">
+        <h4>Q1 - 基础建造系统</h4>
+        <p>发布200个基础建筑、地形编辑工具、多人协作Alpha版。已完成！</p>
+      </div>
+      <div class="tl-dot">✓</div>
+    </div>
+    <div class="timeline-item right">
+      <div class="tl-dot">2</div>
+      <div class="tl-content">
+        <h4>Q2 - 交通与经济模拟</h4>
+        <p>道路系统、地铁线路、公交网络、税收系统、市民幸福感指标。</p>
+      </div>
+    </div>
+    <div class="timeline-item left">
+      <div class="tl-content">
+        <h4>Q3 - 主题扩展包</h4>
+        <p>中世纪城堡、赛博朋克霓虹、日式庭院、太空殖民地四种风格DLC。</p>
+      </div>
+      <div class="tl-dot">3</div>
+    </div>
+    <div class="timeline-item right">
+      <div class="tl-dot">4</div>
+      <div class="tl-content">
+        <h4>Q4 - 社区与VR</h4>
+        <p>建筑创意工坊、城市分享平台、Oculus VR沉浸式游览体验。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-links">
+    <a href="#">关于我们</a>
+    <a href="#">帮助文档</a>
+    <a href="#">开发者API</a>
+    <a href="#">隐私政策</a>
+    <a href="#">联系邮箱</a>
+  </div>
+  <p class="copyright">© 2026 Isometric City Planner · 用方块构建无限可能</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.building-card').forEach((card,i) => {
+    card.style.animationDelay = (i*0.1)+'s';
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) entry.target.style.opacity = '1';
+    });
+  }, {threshold:0.1});
+
+  document.querySelectorAll('.building-card, .city-stat, .timeline-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    el.style.transform = 'translateY(20px)';
+    observer.observe(el);
+    setTimeout(() => { el.style.opacity = '1'; el.style.transform = ''; }, 100);
+  });
+
+  document.querySelectorAll('.hero-btn, .nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.animate([
+        { boxShadow: btn.classList.contains('btn-primary-iso') ? '0 5px 0 #1976d2' : (btn.classList.contains('nav-btn') ? '0 4px 0 #e64a19' : '0 5px 0 #b0bec5') },
+        { boxShadow: '0 0 0 transparent' }
+      ], { duration: 150, easing: 'ease-out' });
+    });
+  });
+</script>
+</body>
+</html>

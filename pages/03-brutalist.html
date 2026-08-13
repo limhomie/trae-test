@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CONCRETE -- 混凝土设计工作室</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    background: #ffffff;
+    color: #000000;
+    font-family: 'Courier New', Courier, 'MS Gothic', monospace;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: normal;
+  }
+  body {
+    border: 6px solid #000;
+    min-height: 100vh;
+  }
+  header {
+    border-bottom: 6px solid #000;
+    padding: 20px;
+    background: #ffff00;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .brand {
+    font-size: 48px;
+    font-weight: bold;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 6px;
+  }
+  .tagline-box {
+    border: 3px solid #000;
+    padding: 10px 14px;
+    background: #fff;
+    max-width: 320px;
+  }
+  .tagline-box p {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  nav {
+    border-bottom: 6px solid #000;
+    background: #000;
+  }
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+  }
+  nav li {
+    border-right: 3px solid #fff;
+    border-bottom: 3px solid #000;
+  }
+  nav a {
+    display: block;
+    padding: 14px 22px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 14px;
+  }
+  nav a:hover {
+    background: #ff0000;
+    color: #fff;
+  }
+  .hero-banner {
+    border-bottom: 6px solid #000;
+    padding: 60px 30px;
+    background: #000;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-banner h1 {
+    font-size: clamp(40px, 9vw, 120px);
+    font-weight: bold;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -3px;
+    max-width: 1100px;
+  }
+  .hero-banner h1 span {
+    background: #ffff00;
+    color: #000;
+    padding: 0 8px;
+  }
+  .marquee-strip {
+    border-bottom: 6px solid #000;
+    background: #ff0000;
+    color: #fff;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-strip p {
+    display: inline-block;
+    padding: 10px 0;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: marquee 20s linear infinite;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .services-section {
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 6px solid #000;
+  }
+  .service-box {
+    border-right: 6px solid #000;
+    padding: 40px 30px;
+    min-height: 280px;
+  }
+  .service-box:last-child { border-right: none; }
+  .service-box:nth-child(1) { background: #fff; }
+  .service-box:nth-child(2) { background: #000; color: #fff; }
+  .service-box:nth-child(3) { background: #ffff00; }
+  .service-num {
+    font-size: 56px;
+    font-weight: bold;
+    line-height: 1;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .service-box h2 {
+    font-size: 24px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 5px;
+  }
+  .service-box p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .about-section {
+    border-bottom: 6px solid #000;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .about-left {
+    padding: 60px 40px;
+    border-right: 6px solid #000;
+    background: #fff;
+  }
+  .about-left h2 {
+    font-size: 36px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    text-decoration: line-through;
+    text-decoration-style: wavy;
+  }
+  .about-left p {
+    margin-bottom: 18px;
+    font-size: 15px;
+    max-width: 520px;
+  }
+  .about-right {
+    padding: 60px 40px;
+    background: #00ffff;
+  }
+  .stats-list {
+    list-style: none;
+  }
+  .stats-list li {
+    border-top: 3px solid #000;
+    padding: 16px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-weight: bold;
+  }
+  .stats-list li:last-child {
+    border-bottom: 3px solid #000;
+  }
+  .stats-list .label {
+    font-size: 14px;
+    text-transform: uppercase;
+  }
+  .stats-list .num {
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+  .work-section {
+    padding: 0;
+    border-bottom: 6px solid #000;
+  }
+  .work-header {
+    padding: 30px;
+    border-bottom: 6px solid #000;
+    background: #ffff00;
+  }
+  .work-header h2 {
+    font-size: 42px;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .work-item {
+    border-right: 6px solid #000;
+    border-bottom: 6px solid #000;
+    aspect-ratio: 1;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .work-item:nth-child(4n) { border-right: none; }
+  .work-item:nth-child(n+5) { border-bottom: none; }
+  .work-item:hover {
+    filter: invert(1);
+  }
+  .work-item .label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 10px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-top: 3px solid #000;
+    background: #fff;
+  }
+  .contact-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+  }
+  .contact-form {
+    padding: 50px 40px;
+    border-right: 6px solid #000;
+    background: #fff;
+  }
+  .contact-form h2 {
+    font-size: 32px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+  .form-row {
+    margin-bottom: 20px;
+  }
+  .form-row label {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .form-row input,
+  .form-row textarea {
+    width: 100%;
+    padding: 12px;
+    border: 3px solid #000;
+    background: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    border-radius: 0;
+    outline: none;
+  }
+  .form-row input:focus,
+  .form-row textarea:focus {
+    background: #ffff00;
+  }
+  .form-row textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+  .submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: #000;
+    color: #fff;
+    border: 3px solid #000;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    letter-spacing: 2px;
+  }
+  .submit-btn:hover {
+    background: #ff0000;
+  }
+  .contact-info {
+    padding: 50px 30px;
+    background: #ff0000;
+    color: #fff;
+  }
+  .contact-info h3 {
+    font-size: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    text-decoration: underline;
+  }
+  .contact-info ul {
+    list-style: none;
+    margin-bottom: 32px;
+  }
+  .contact-info li {
+    margin-bottom: 14px;
+    font-size: 14px;
+    word-break: break-all;
+  }
+  .contact-info li strong {
+    display: block;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+    opacity: 0.8;
+  }
+  footer {
+    padding: 24px;
+    background: #000;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 12px;
+  }
+  footer .big {
+    font-size: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+  .blink {
+    animation: blink 1s steps(2) infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+  @media (max-width: 800px) {
+    .services-section,
+    .about-section,
+    .contact-section,
+    .work-grid {
+      grid-template-columns: 1fr;
+    }
+    .service-box,
+    .about-left,
+    .contact-form,
+    .work-item {
+      border-right: none !important;
+      border-bottom: 6px solid #000 !important;
+    }
+    .about-right { border-bottom: 6px solid #000; }
+    .work-item:nth-child(n+5) { border-bottom: 6px solid #000 !important; }
+    .work-item:last-child { border-bottom: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-bar">
+    <div class="brand">CONCRETE<span class="blink">_</span></div>
+    <div class="tagline-box">
+      <p>设计工作室 成立于2014 上海/北京/成都 不做漂亮的东西，只做正确的东西。</p>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#home">首页 [01]</a></li>
+    <li><a href="#services">服务 [02]</a></li>
+    <li><a href="#work">作品 [03]</a></li>
+    <li><a href="#about">关于 [04]</a></li>
+    <li><a href="#process">流程 [05]</a></li>
+    <li><a href="#contact">联系 [06]</a></li>
+    <li><a href="/blog/">博客 [07]</a></li>
+  </ul>
+</nav>
+
+<section class="hero-banner" id="home">
+  <h1>
+    丑<br>
+    <span>但是诚实</span><br>
+    的设计<br>
+    比谎言美<br>
+    <span>一万倍</span>
+  </h1>
+</section>
+
+<div class="marquee-strip">
+  <p>
+    &nbsp;&nbsp;&nbsp;■■■ 正在接单：品牌系统 / 书籍装帧 / 展览视觉 / 网站开发 / 字体定制 ■■■ 拒绝模板 拒绝AI套娃 拒绝客户是上帝 作品入选 Tokyo TDC 2024 / D&AD Wood Pencil / GDC19 / Hiiibrand 2023 ■■■
+    &nbsp;&nbsp;&nbsp;■■■ 正在接单：品牌系统 / 书籍装帧 / 展览视觉 / 网站开发 / 字体定制 ■■■ 拒绝模板 拒绝AI套娃 拒绝客户是上帝 作品入选 Tokyo TDC 2024 / D&AD Wood Pencil / GDC19 / Hiiibrand 2023 ■■■
+  </p>
+</div>
+
+<section class="services-section" id="services">
+  <div class="service-box">
+    <span class="service-num">01</span>
+    <h2>品牌识别</h2>
+    <p>Logo / 视觉系统 / 命名 / 品牌策略。不提供三个方案让你选。我们只做一个，然后说服你它是对的。合作周期 6-12 周。</p>
+  </div>
+  <div class="service-box">
+    <span class="service-num">02</span>
+    <h2>出版设计</h2>
+    <p>书籍 / 杂志 / 画册 / 海报。从编辑策划到印刷跟单。热爱纸张，讨厌铜版纸光膜。合作过 47 家独立出版社。</p>
+  </div>
+  <div class="service-box">
+    <span class="service-num">03</span>
+    <h2>数字产品</h2>
+    <p>网站 / App / 交互设计。手写代码，不套模板，不用 Figma 社区组件库。响应式、无障碍、快。就这三个要求。</p>
+  </div>
+</section>
+
+<section class="about-section" id="about">
+  <div class="about-left">
+    <h2>关于我们 — 11 个人，3 条狗</h2>
+    <p>我们不是 4A，不提案比稿，不接比预算更大的项目，不跟同行抢客户。我们有两个平面设计师、三个品牌策略师、一个字体设计师、四个前端工程师、以及一个每天迟到的项目经理。</p>
+    <p>我们相信设计是解决问题的工具，不是装饰。如果你想要一个好看但没人用的网站，请找别人。如果你想要一个不那么好看但能用十年的东西，敲我们的门。</p>
+    <p>合作过的客户包括但不限于：单向空间、Postpost 咖啡馆、阿那亚戏剧节、五条人、人民文学出版社、以及我们楼下那家开了八年的拉面店。</p>
+  </div>
+  <div class="about-right">
+    <ul class="stats-list">
+      <li><span class="label">成立年份</span><span class="num">2014</span></li>
+      <li><span class="label">完成项目</span><span class="num">287</span></li>
+      <li><span class="label">拒绝项目</span><span class="num">412</span></li>
+      <li><span class="label">团队成员</span><span class="num">11</span></li>
+      <li><span class="label">获奖数量</span><span class="num">38</span></li>
+      <li><span class="label">工位多肉</span><span class="num">6</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="work-section" id="work">
+  <div class="work-header">
+    <h2>最新作品 / SELECTED WORKS '24-'25</h2>
+  </div>
+  <div class="work-grid">
+    <div class="work-item" style="background:#000;"><div class="label">01 — 单向空间品牌升级 / 2024</div></div>
+    <div class="work-item" style="background:#ff0000;"><div class="label">02 — 五条人巡演海报 / 2024</div></div>
+    <div class="work-item" style="background:#fff;"><div class="label">03 — Postpost 视觉系统 / 2024</div></div>
+    <div class="work-item" style="background:#00ffff;"><div class="label">04 — 阿那亚戏剧节 / 2025</div></div>
+    <div class="work-item" style="background:#ffff00;"><div class="label">05 — 新诗库书籍设计 / 2025</div></div>
+    <div class="work-item" style="background:#00ff00;"><div class="label">06 — 拉面店 VI / 2024</div></div>
+    <div class="work-item" style="background:#800080;"><div class="label">07 — GDC19 展览 / 2019</div></div>
+    <div class="work-item" style="background:#0000ff; color:#fff;"><div class="label" style="border-top-color:#000;">08 — 东京 TDC 参展 / 2024</div></div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="contact-form">
+    <h2>说点什么 / DROP US A LINE</h2>
+    <form onsubmit="event.preventDefault(); alert('已收到。我们会在 48 小时内回复。如果没回复，就是我们觉得不合适。见谅。');">
+      <div class="form-row">
+        <label>您的姓名 / NAME</label>
+        <input type="text" required>
+      </div>
+      <div class="form-row">
+        <label>邮箱 / EMAIL</label>
+        <input type="email" required>
+      </div>
+      <div class="form-row">
+        <label>项目类型 / PROJECT TYPE</label>
+        <input type="text" placeholder="例如：品牌识别 / 书籍 / 网站 ...">
+      </div>
+      <div class="form-row">
+        <label>预算范围 / BUDGET</label>
+        <input type="text" placeholder="例如：¥15万 - ¥20万">
+      </div>
+      <div class="form-row">
+        <label>简单描述 / TELL US MORE</label>
+        <textarea></textarea>
+      </div>
+      <button type="submit" class="submit-btn">发送信息 → SEND MESSAGE</button>
+    </form>
+  </div>
+  <div class="contact-info">
+    <h3>联系地址 / LOCATIONS</h3>
+    <ul>
+      <li><strong>上海 / SHANGHAI</strong>静安区陕西北路 688 号 2F</li>
+      <li><strong>北京 / BEIJING</strong>东城区美术馆后街 77 号 院内</li>
+      <li><strong>成都 / CHENGDU</strong>武侯区玉林西路 55 号 3F</li>
+    </ul>
+    <h3>邮箱 / EMAILS</h3>
+    <ul>
+      <li><strong>商务合作</strong>hello@concrete.design</li>
+      <li><strong>项目咨询</strong>studio@concrete.design</li>
+      <li><strong>应聘简历</strong>jobs@concrete.design</li>
+    </ul>
+    <h3>电话 / PHONE</h3>
+    <ul>
+      <li>+86 021 6288 0000</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="big">CONCRETE® 2014-2026</div>
+  <div>本页不使用任何 JS 框架 / CSS 框架 / Google Analytics / 广告追踪代码</div>
+  <div>沪ICP备 2014000000 号 · 本站内容 BY-NC-SA</div>
+</footer>
+
+</body>
+</html>

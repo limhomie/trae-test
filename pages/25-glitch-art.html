@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>故障美学研究所 · GLITCH_STUDIOS™</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&family=VT323&family=Major+Mono+Display&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    background: #0a0a0a;
+    color: #fff;
+    font-family: 'Space Grotesk', 'VT323', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,0.2) 3px, rgba(0,0,0,0) 4px);
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background:
+      radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.6) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.25 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+    opacity: 0.7;
+    animation: noise 0.15s steps(1) infinite;
+  }
+  @keyframes noise {
+    0% { background-position: 0 0, 0 0; }
+    20% { background-position: 20px -10px, -30px 20px; }
+    40% { background-position: -20px 10px, 30px -10px; }
+    60% { background-position: 30px 20px, -20px -20px; }
+    80% { background-position: -30px -10px, 10px 30px; }
+    100% { background-position: 10px 0, 0 -30px; }
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 22px;
+  }
+
+  .scanlines-fixed {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9997;
+    background: repeating-linear-gradient(180deg, transparent 0 3px, rgba(255,255,255,0.03) 3px 4px);
+  }
+
+  .vhs-header {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'VT323', monospace;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+    margin-bottom: 18px;
+    color: #aaa;
+    position: relative;
+    overflow: hidden;
+  }
+  .vhs-header::after {
+    content: '▌▌';
+    position: absolute;
+    top: -2px; left: -100%;
+    width: 60px; height: calc(100% + 4px);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    animation: sweep 6s linear infinite;
+  }
+  @keyframes sweep {
+    0% { left: -100px; }
+    100% { left: 100%; }
+  }
+  .vhs-header .rec { color: #ff2040; animation: blink 1.2s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0.2; } }
+  .vhs-header .ch { color: #00ff88; }
+  .vhs-header .time { color: #ffee00; font-family: 'Press Start 2P', monospace; font-size: 0.85rem; }
+
+  .glitch-hero {
+    position: relative;
+    min-height: 360px;
+    padding: 60px 24px;
+    text-align: center;
+    margin-bottom: 30px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    animation: border-shift 3s linear infinite;
+  }
+  @keyframes border-shift {
+    0%, 100% { border-color: #ff0040 transparent transparent #00e5ff; }
+    25% { border-color: transparent #ff00ff #00ff88 transparent; }
+    50% { border-color: #00ff88 #ffee00 transparent transparent; }
+    75% { border-color: transparent transparent #0040ff #ff0040; }
+  }
+  .glitch-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(110deg, transparent 30%, rgba(255,0,64,0.15) 50%, transparent 70%);
+    animation: tear 5s ease-in-out infinite;
+  }
+  @keyframes tear {
+    0%, 90%, 100% { transform: translateY(0) skewX(0); }
+    92% { transform: translateY(-10px) skewX(-4deg); background: linear-gradient(110deg, transparent 30%, rgba(0,229,255,0.2) 50%, transparent 70%); }
+    94% { transform: translateY(8px) skewX(3deg); }
+    96% { transform: translateY(-3px); }
+  }
+  .glitch-hero h1 {
+    font-family: 'Major Mono Display', monospace;
+    font-weight: 700;
+    font-size: clamp(2.4rem, 8vw, 5.6rem);
+    letter-spacing: 2px;
+    line-height: 1;
+    position: relative;
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #fff;
+  }
+  .glitch-hero h1::before,
+  .glitch-hero h1::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+  }
+  .glitch-hero h1::before {
+    color: #ff0040;
+    animation: glitch-top 2.4s infinite steps(2, end);
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+  }
+  .glitch-hero h1::after {
+    color: #00e5ff;
+    animation: glitch-bot 2.8s infinite steps(2, end);
+    clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+  }
+  @keyframes glitch-top {
+    0%, 85%, 100% { transform: translate(0); }
+    87% { transform: translate(-6px, -3px); }
+    89% { transform: translate(7px, 2px); }
+    91% { transform: translate(-4px, 1px); }
+    93% { transform: translate(3px, -2px); }
+  }
+  @keyframes glitch-bot {
+    0%, 85%, 100% { transform: translate(0); }
+    88% { transform: translate(5px, 3px); }
+    90% { transform: translate(-6px, -2px); }
+    92% { transform: translate(4px, 2px); }
+    94% { transform: translate(-3px, -1px); }
+  }
+  .subtitle-glitch {
+    font-family: 'VT323', monospace;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    color: #ccc;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .subtitle-glitch span {
+    display: inline-block;
+    animation: jitter 0.6s infinite;
+  }
+  .subtitle-glitch span:nth-child(2n) { animation-delay: 0.1s; color: #ffee00; }
+  .subtitle-glitch span:nth-child(3n) { animation-delay: 0.2s; color: #00ff88; }
+  @keyframes jitter {
+    0%, 80%, 100% { transform: translate(0,0); }
+    83% { transform: translate(-1px,1px); }
+    86% { transform: translate(1px,-1px); }
+    89% { transform: translate(0,1px); }
+  }
+  .hero-description {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: #bbb;
+    text-align: justify;
+    position: relative;
+  }
+  .hero-description::before {
+    content: '> ';
+    color: #00ff88;
+    font-family: 'VT323', monospace;
+    font-size: 1.4rem;
+  }
+
+  .nav-chunks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin: 30px 0 40px;
+    border: 1px solid #333;
+    background: linear-gradient(180deg, #141414, #0a0a0a);
+    position: relative;
+    overflow: hidden;
+  }
+  .nav-chunks::before {
+    content: '';
+    position: absolute;
+    top: 40%; left: -30px;
+    width: 140%; height: 12px;
+    background: linear-gradient(90deg, transparent, rgba(255,0,64,0.25), rgba(0,229,255,0.2), transparent);
+    transform: rotate(-1.5deg);
+    animation: slide-chunk 8s ease-in-out infinite;
+  }
+  @keyframes slide-chunk {
+    0%, 100% { left: -140%; }
+    50% { left: 100%; }
+  }
+  .nav-chunks a {
+    flex: 1;
+    min-width: 120px;
+    padding: 14px 10px;
+    text-align: center;
+    text-decoration: none;
+    font-family: 'Major Mono Display', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    color: #ddd;
+    position: relative;
+    transition: all 0.2s;
+    border-right: 1px solid #222;
+    z-index: 1;
+  }
+  .nav-chunks a:last-child { border-right: none; }
+  .nav-chunks a .n {
+    display: block;
+    color: #00e5ff;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.6rem;
+    margin-bottom: 4px;
+  }
+  .nav-chunks a:hover {
+    color: #ff0040;
+    background: rgba(255,0,64,0.08);
+  }
+  .nav-chunks a:nth-child(2n):hover { color: #00e5ff; background: rgba(0,229,255,0.08); }
+  .nav-chunks a:nth-child(3n):hover { color: #00ff88; background: rgba(0,255,136,0.08); }
+  .nav-chunks a:hover .n { color: inherit; }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 40px 0 20px;
+    position: relative;
+  }
+  .section-head h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #fff;
+    white-space: nowrap;
+    position: relative;
+  }
+  .section-head h2::before {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    color: #ff0040;
+    clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);
+    transform: translate(-2px, 0);
+    mix-blend-mode: screen;
+    opacity: 0.7;
+  }
+  .section-head h2::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    color: #00e5ff;
+    clip-path: polygon(0 50%, 100% 50%, 100% 100%, 0 100%);
+    transform: translate(2px, 0);
+    mix-blend-mode: screen;
+    opacity: 0.7;
+  }
+  .section-head .bar {
+    flex: 1;
+    height: 2px;
+    background:
+      repeating-linear-gradient(90deg,
+        rgba(255,0,64,0.6) 0 10px, transparent 10px 12px,
+        rgba(0,229,255,0.6) 12px 22px, transparent 22px 24px,
+        rgba(0,255,136,0.6) 24px 34px, transparent 34px 36px);
+  }
+  .section-head .code {
+    font-family: 'VT323', monospace;
+    color: #888;
+    letter-spacing: 2px;
+    font-size: 1.1rem;
+  }
+
+  .glitch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+    margin-bottom: 30px;
+  }
+  .g-card {
+    position: relative;
+    background: #121212;
+    padding: 0;
+    border: 1px solid #2a2a2a;
+    overflow: hidden;
+    transition: all 0.25s;
+  }
+  .g-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, transparent 40%, rgba(255,0,64,0.08) 50%, transparent 60%);
+    transform: translateX(-100%);
+    transition: transform 0.6s;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .g-card:hover::before { transform: translateX(100%); }
+  .g-card:hover {
+    transform: translate(1px, -1px);
+    border-color: #ff0040;
+    box-shadow:
+      -4px -4px 0 rgba(0,229,255,0.5),
+      4px 4px 0 rgba(255,0,64,0.5);
+  }
+
+  .g-art {
+    height: 180px;
+    position: relative;
+    overflow: hidden;
+    background: #000;
+  }
+  .g-art .art-layer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .g-art svg { width: 75%; height: 75%; }
+  .g-art svg.c1 { color: #fff; }
+  .g-art svg.c2 { color: #ff0040; transform: translate(-4px, -2px); mix-blend-mode: screen; opacity: 0.85; }
+  .g-art svg.c3 { color: #00e5ff; transform: translate(4px, 2px); mix-blend-mode: screen; opacity: 0.85; }
+  .g-art .tear-bar {
+    position: absolute;
+    top: 30%; left: -5%;
+    width: 110%; height: 18px;
+    background: linear-gradient(180deg, rgba(255,0,64,0.15), rgba(0,229,255,0.15));
+    transform: rotate(-1deg);
+    display: none;
+  }
+  .g-card:hover .tear-bar { display: block; animation: bar-flicker 1.2s ease-in-out infinite; }
+  @keyframes bar-flicker {
+    0%, 80%, 100% { top: 30%; opacity: 0.8; }
+    85% { top: 60%; opacity: 0.4; }
+    90% { top: 20%; opacity: 1; }
+    95% { top: 50%; opacity: 0.6; }
+  }
+  .g-art .pixel-corrupt {
+    position: absolute;
+    width: 100%; height: 100%;
+    background-image:
+      repeating-linear-gradient(90deg, transparent 0 4px, rgba(255,0,64,0.3) 4px 5px, transparent 5px 9px),
+      repeating-linear-gradient(0deg, transparent 0 6px, rgba(0,229,255,0.25) 6px 7px);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .g-card:hover .pixel-corrupt { opacity: 0.6; }
+
+  .g-body { padding: 18px 18px 22px; position: relative; z-index: 1; }
+  .g-body .id {
+    font-family: 'VT323', monospace;
+    color: #00ff88;
+    letter-spacing: 2px;
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+  }
+  .g-body h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    color: #fff;
+    font-size: 1.15rem;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .g-body p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #999;
+    margin-bottom: 14px;
+  }
+  .g-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px dashed #333;
+  }
+  .g-footer .stats {
+    font-family: 'VT323', monospace;
+    font-size: 1.1rem;
+    color: #aaa;
+  }
+  .g-footer .stats .v { color: #ffee00; }
+  .price-glitch {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.95rem;
+    color: #fff;
+    position: relative;
+  }
+  .price-glitch::before,
+  .price-glitch::after {
+    content: attr(data-p);
+    position: absolute;
+    top: 0; left: 0;
+  }
+  .price-glitch::before {
+    color: #ff0040;
+    transform: translate(-2px, -1px);
+    opacity: 0.7;
+    mix-blend-mode: screen;
+    animation: price-twitch 3s infinite;
+  }
+  .price-glitch::after {
+    color: #00e5ff;
+    transform: translate(2px, 1px);
+    opacity: 0.7;
+    mix-blend-mode: screen;
+    animation: price-twitch 3.2s infinite reverse;
+  }
+  @keyframes price-twitch {
+    0%, 95%, 100% { opacity: 0.5; }
+    97% { opacity: 0.9; }
+    99% { opacity: 0.3; }
+  }
+
+  .corrupt-block {
+    margin: 50px 0;
+    padding: 40px 30px;
+    background: #0d0d0d;
+    border: 2px solid #1a1a1a;
+    position: relative;
+    overflow: hidden;
+  }
+  .corrupt-block::before,
+  .corrupt-block::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .corrupt-block::before {
+    background:
+      repeating-linear-gradient(0deg,
+        transparent 0 14px,
+        rgba(255,0,64,0.12) 14px 15px,
+        transparent 15px 28px,
+        rgba(0,229,255,0.12) 28px 29px);
+  }
+  .corrupt-block::after {
+    background:
+      linear-gradient(100deg,
+        transparent 20%,
+        rgba(255,255,255,0.06) 30%,
+        rgba(0,229,255,0.15) 40%,
+        rgba(255,0,64,0.15) 50%,
+        transparent 60%);
+    transform: translateX(-60%);
+    animation: corrupt-sweep 4s ease-in-out infinite;
+  }
+  @keyframes corrupt-sweep {
+    0%, 100% { transform: translateX(-60%); }
+    50% { transform: translateX(60%); }
+  }
+  .corrupt-block h2 {
+    font-family: 'Major Mono Display', monospace;
+    text-align: center;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    color: #fff;
+    position: relative;
+    mix-blend-mode: difference;
+  }
+  .corrupt-block .text-block {
+    columns: 2;
+    column-gap: 30px;
+    column-rule: 1px dashed #333;
+    font-size: 1rem;
+    line-height: 1.9;
+    color: #bbb;
+    position: relative;
+    mix-blend-mode: normal;
+  }
+  .corrupt-block .text-block p { margin-bottom: 14px; }
+  .corrupt-block .text-block em {
+    font-style: normal;
+    background: linear-gradient(90deg, #ff0040, #ffee00, #00e5ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 700;
+  }
+  .corrupt-block .text-block::before {
+    content: '◆ ◆ ◆ ERROR: AESTHETIC_TRANSMISSION_LOST ◆ ◆ ◆';
+    position: absolute;
+    top: 40%; left: -10%;
+    width: 120%;
+    font-family: 'VT323', monospace;
+    color: rgba(255,0,64,0.1);
+    font-size: 1.3rem;
+    letter-spacing: 4px;
+    transform: rotate(-3deg);
+    white-space: nowrap;
+  }
+  @media (max-width: 640px) {
+    .corrupt-block .text-block { columns: 1; }
+  }
+
+  .vcr-display {
+    margin: 50px 0 30px;
+    border: 2px solid #222;
+    background: #000;
+    padding: 18px;
+    position: relative;
+  }
+  .vcr-display::before {
+    content: '● REC';
+    position: absolute;
+    top: 10px; right: 14px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.7rem;
+    color: #ff2040;
+    animation: blink 1.2s steps(2) infinite;
+    z-index: 2;
+  }
+  .vcr-display::after {
+    content: 'TRK 04 · SP';
+    position: absolute;
+    top: 10px; left: 14px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.65rem;
+    color: #00ff88;
+    z-index: 2;
+  }
+  .vcr-content {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 25px;
+    padding-top: 30px;
+  }
+  .vcr-tv {
+    aspect-ratio: 4/3;
+    background: #000;
+    border: 8px solid #222;
+    position: relative;
+    overflow: hidden;
+  }
+  .vcr-tv::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(180deg, transparent 0 4px, rgba(0,0,0,0.4) 4px 5px),
+      radial-gradient(ellipse at center, #0f2040 0%, #000 80%);
+  }
+  .vcr-tv::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.8 0 0 0 0 1 0 0 0 0.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.35;
+    animation: static 0.2s steps(2) infinite;
+  }
+  @keyframes static {
+    0% { transform: translate(0,0); }
+    50% { transform: translate(-3px, 2px); }
+    100% { transform: translate(2px, -2px); }
+  }
+  .vcr-tv .noise-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+  }
+  .vcr-tv .noise-content svg { width: 70%; height: 70%; filter: blur(0.3px); }
+  .vcr-text h3 {
+    font-family: 'VT323', monospace;
+    font-size: 1.7rem;
+    color: #ffee00;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .vcr-text h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #00e5ff;
+    letter-spacing: 2px;
+    font-size: 1rem;
+    margin-bottom: 15px;
+  }
+  .vcr-text ul {
+    list-style: none;
+    font-family: 'VT323', monospace;
+    font-size: 1.2rem;
+    line-height: 2;
+    color: #ccc;
+  }
+  .vcr-text ul li::before {
+    content: '▸ ';
+    color: #ff0040;
+  }
+
+  .end-footer {
+    margin-top: 60px;
+    padding: 30px 20px 20px;
+    border-top: 2px solid #1a1a1a;
+    text-align: center;
+    font-family: 'VT323', monospace;
+    color: #666;
+    letter-spacing: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+  .end-footer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, transparent 0 40px, rgba(255,0,64,0.03) 40px 41px, transparent 41px 80px, rgba(0,229,255,0.03) 80px 81px);
+    pointer-events: none;
+  }
+  .end-footer .brand {
+    font-family: 'Major Mono Display', monospace;
+    font-size: 1.6rem;
+    color: #fff;
+    letter-spacing: 5px;
+    margin-bottom: 8px;
+    position: relative;
+    display: inline-block;
+  }
+  .end-footer .brand::before,
+  .end-footer .brand::after {
+    content: attr(data-b);
+    position: absolute; top: 0; left: 0; width: 100%;
+  }
+  .end-footer .brand::before { color: #ff0040; transform: translate(-2px,0); opacity: 0.6; }
+  .end-footer .brand::after { color: #00e5ff; transform: translate(2px,0); opacity: 0.6; }
+  .end-footer small {
+    display: block;
+    margin-top: 14px;
+    color: #444;
+  }
+
+  @media (max-width: 768px) {
+    .vcr-content { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="scanlines-fixed"></div>
+
+<div class="page">
+  <div class="vhs-header">
+    <div><span class="rec">● REC</span> · SONY T-120 · HI-FI STEREO</div>
+    <div class="ch">CH-038 / PLAY</div>
+    <div class="time" id="tc">00:47:23:14</div>
+  </div>
+
+  <header class="glitch-hero">
+    <h1 data-text="GLITCH_STUDIOS™">GLITCH_STUDIOS™</h1>
+    <div class="subtitle-glitch">
+      <span>故</span><span>障</span><span>美</span><span>学</span><span>研</span><span>究</span><span>所</span>
+      <span>·</span>
+      <span>当</span><span>代</span><span>数</span><span>字</span><span>失</span><span>真</span><span>艺</span><span>术</span><span>出</span><span>品</span>
+    </div>
+    <p class="hero-description">
+      欢迎来到GLITCH_STUDIOS——一个由<em style="color:#ff0040;">数据腐化</em>、<em style="color:#00e5ff;">画面撕裂</em>与<em style="color:#00ff88;">VHS失真</em>组成的美学实验室。我们把信号崩溃、像素错位、RGB通道分离、磁带噪点等"错误"变成最有生命力的艺术。当数据在传输中迷路，那一瞬间的失真，恰恰是机器最诚实的心跳。
+    </p>
+  </header>
+
+  <nav class="nav-chunks">
+    <a href="#works"><span class="n">001</span>WORKS</a>
+    <a href="#service"><span class="n">002</span>SERVICE</a>
+    <a href="#workshop"><span class="n">003</span>WORKSHOP</a>
+    <a href="#zine"><span class="n">004</span>ZINE</a>
+    <a href="#exhibit"><span class="n">005</span>EXHIBIT</a>
+    <a href="#contact"><span class="n">006</span>CONTACT</a>
+  </nav>
+
+  <div class="section-head">
+    <h2 data-text="★ 当前故障艺术作品 ★">★ 当前故障艺术作品 ★</h2>
+    <span class="code">[ FILE: 04/12 · CRYSTAL_v4.dat ]</span>
+    <div class="bar"></div>
+  </div>
+
+  <div class="glitch-grid" id="works">
+    <div class="g-card">
+      <div class="g-art">
+        <div class="pixel-corrupt"></div>
+        <div class="tear-bar"></div>
+        <div class="art-layer"><svg class="c1" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="60" cy="60" r="40"/><circle cx="60" cy="60" r="25"/><circle cx="60" cy="60" r="10"/><line x1="20" y1="60" x2="100" y2="60"/><line x1="60" y1="20" x2="60" y2="100"/></g></svg></div>
+        <div class="art-layer"><svg class="c2" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="60" cy="60" r="40"/><circle cx="60" cy="60" r="25"/><circle cx="60" cy="60" r="10"/><line x1="20" y1="60" x2="100" y2="60"/><line x1="60" y1="20" x2="60" y2="100"/></g></svg></div>
+        <div class="art-layer"><svg class="c3" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="60" cy="60" r="40"/><circle cx="60" cy="60" r="25"/><circle cx="60" cy="60" r="10"/><line x1="20" y1="60" x2="100" y2="60"/><line x1="60" y1="20" x2="60" y2="100"/></g></svg></div>
+      </div>
+      <div class="g-body">
+        <div class="id">#GSM-0017 / 2026</div>
+        <h3>「传输中断：零号肖像」</h3>
+        <p>一次远程视频会议中，CEO的面孔在信号丢失瞬间被AI补完又崩塌的记录。共17帧静止画面，以纯数据打印在铝板上。</p>
+        <div class="g-footer">
+          <div class="stats">尺寸 <span class="v">120×80cm</span> · 编号 <span class="v">3/8</span></div>
+          <div class="price-glitch" data-p="¥6,800">¥6,800</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-card">
+      <div class="g-art">
+        <div class="pixel-corrupt"></div>
+        <div class="tear-bar"></div>
+        <div class="art-layer"><svg class="c1" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="20" y="20" width="80" height="80"/><rect x="30" y="30" width="60" height="60"/><rect x="40" y="40" width="40" height="40"/><path d="M20 60 L100 60 M60 20 L60 100"/></g></svg></div>
+        <div class="art-layer"><svg class="c2" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="20" y="20" width="80" height="80"/><rect x="30" y="30" width="60" height="60"/><rect x="40" y="40" width="40" height="40"/><path d="M20 60 L100 60 M60 20 L60 100"/></g></svg></div>
+        <div class="art-layer"><svg class="c3" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="20" y="20" width="80" height="80"/><rect x="30" y="30" width="60" height="60"/><rect x="40" y="40" width="40" height="40"/><path d="M20 60 L100 60 M60 20 L60 100"/></g></svg></div>
+      </div>
+      <div class="g-body">
+        <div class="id">#GSM-0029 / 2026</div>
+        <h3>「赛博建筑：崩塌的城市」</h3>
+        <p>利用城市天际线照片反复压缩解压缩237次后得到的残余画面，建筑像被病毒啃食过的骨骼，只剩霓虹轮廓。</p>
+        <div class="g-footer">
+          <div class="stats">尺寸 <span class="v">150×100cm</span> · 编号 <span class="v">1/5</span></div>
+          <div class="price-glitch" data-p="¥8,500">¥8,500</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-card">
+      <div class="g-art">
+        <div class="pixel-corrupt"></div>
+        <div class="tear-bar"></div>
+        <div class="art-layer"><svg class="c1" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M20 80 Q40 30 60 80 T100 80"/><path d="M20 60 Q40 20 60 60 T100 60"/><circle cx="60" cy="50" r="8"/><path d="M20 100 L100 100"/></g></svg></div>
+        <div class="art-layer"><svg class="c2" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M20 80 Q40 30 60 80 T100 80"/><path d="M20 60 Q40 20 60 60 T100 60"/><circle cx="60" cy="50" r="8"/><path d="M20 100 L100 100"/></g></svg></div>
+        <div class="art-layer"><svg class="c3" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M20 80 Q40 30 60 80 T100 80"/><path d="M20 60 Q40 20 60 60 T100 60"/><circle cx="60" cy="50" r="8"/><path d="M20 100 L100 100"/></g></svg></div>
+      </div>
+      <div class="g-body">
+        <div class="id">#GSM-0033 / 2026</div>
+        <h3>「波形可视化：沉默的频率」</h3>
+        <p>录制一段10秒的安静房间声音，故意损坏音频头文件再重新转码，得到这段不属于真实世界的声波图案。</p>
+        <div class="g-footer">
+          <div class="stats">尺寸 <span class="v">90×60cm</span> · 编号 <span class="v">7/12</span></div>
+          <div class="price-glitch" data-p="¥4,200">¥4,200</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-card">
+      <div class="g-art">
+        <div class="pixel-corrupt"></div>
+        <div class="tear-bar"></div>
+        <div class="art-layer"><svg class="c1" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2"><polygon points="60,15 95,40 95,80 60,105 25,80 25,40"/><polygon points="60,30 82,45 82,75 60,90 38,75 38,45"/><circle cx="60" cy="60" r="8"/></g></svg></div>
+        <div class="art-layer"><svg class="c2" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2"><polygon points="60,15 95,40 95,80 60,105 25,80 25,40"/><polygon points="60,30 82,45 82,75 60,90 38,75 38,45"/><circle cx="60" cy="60" r="8"/></g></svg></div>
+        <div class="art-layer"><svg class="c3" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2"><polygon points="60,15 95,40 95,80 60,105 25,80 25,40"/><polygon points="60,30 82,45 82,75 60,90 38,75 38,45"/><circle cx="60" cy="60" r="8"/></g></svg></div>
+      </div>
+      <div class="g-body">
+        <div class="id">#GSM-0041 / 2026</div>
+        <h3>「镜像解构：蜂巢」</h3>
+        <p>把六边几何图形输入自制Datamosh脚本，强行与一段蜜蜂飞舞视频合成——稳定的几何突然长出翅膀。</p>
+        <div class="g-footer">
+          <div class="stats">尺寸 <span class="v">100×100cm</span> · 编号 <span class="v">2/6</span></div>
+          <div class="price-glitch" data-p="¥5,600">¥5,600</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="corrupt-block" id="service">
+    <h2>//_DATA_//_CORRUPTION_//_MANIFESTO_//</h2>
+    <div class="text-block">
+      <p>我们相信，<em>完美并非数字时代的终极形态</em>。那看似光鲜无损的4K图像、那经过降噪算法处理过的声音、那被美颜相机磨平的脸庞——它们不过是一种被算法篡改过的虚假。只有当画面在<em>抖动、撕裂、分离、错配</em>的时候，我们才真正触碰了媒介本身的灵魂。</p>
+      <p>GLITCH_STUDIOS™提供的<em>定制故障服务</em>，专为品牌、音乐人、出版机构、独立艺术家和<em>热爱不完美的人类</em>打造：专辑封面的VHS复古化、品牌海报的Datamosh处理、展览空间的实时故障装置、海报与包装的<em>信号衰减</em>美学、甚至是婚礼影像的"意外失真"——我们不修补错误，我们<em>生产错误</em>。</p>
+      <p>迄今为止，我们已为<em>13支独立乐队</em>做过专辑封面故障处理，为<em>27位艺术家</em>打造过个展视觉，为<em>4部独立电影</em>做过片头片尾的失真动画。每一次信号坍塌都独一无二，正如没有两片雪花拥有同样的晶型。</p>
+      <p>如果你在寻找<em>干净、规整、无瑕疵</em>的设计——请立刻关闭本页。如果你已经厌倦了那些过度完美的画面，那就让我们一起，把系统搞坏一点点。</p>
+    </div>
+  </div>
+
+  <div class="vcr-display" id="workshop">
+    <div class="vcr-content">
+      <div class="vcr-tv">
+        <div class="noise-content">
+          <svg viewBox="0 0 200 150" fill="none" opacity="0.8">
+            <g stroke="#fff" stroke-width="1.5" fill="none">
+              <rect x="20" y="20" width="160" height="110"/>
+              <line x1="20" y1="50" x2="180" y2="50" stroke="#00e5ff"/>
+              <line x1="20" y1="90" x2="180" y2="90" stroke="#ff0040"/>
+              <path d="M30 70 L50 60 L70 75 L90 55 L110 80 L130 65 L150 72 L170 60" stroke="#ffee00"/>
+              <rect x="40" y="100" width="20" height="20" fill="#00ff88" opacity="0.5"/>
+              <rect x="70" y="100" width="20" height="20" fill="#ff0040" opacity="0.5"/>
+              <rect x="100" y="100" width="20" height="20" fill="#00e5ff" opacity="0.5"/>
+              <rect x="130" y="100" width="20" height="20" fill="#ffee00" opacity="0.5"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="vcr-text">
+        <h3>◆ INTRO TO GLITCH ◆</h3>
+        <h4>WORKSHOP 2026 Q4 · 线下故障入门课</h4>
+        <ul>
+          <li>课程：4周 · 每周六下午 14:00–17:00</li>
+          <li>地点：上海·M50艺术园区 · 7-B栋 B2</li>
+          <li>限招：12 人 · 零基础友好</li>
+          <li>内容：Audacity音画损坏 + Datamoshing + SVG + 自制短路硬件</li>
+          <li>结业：每位学员产出 3 件原创故障作品</li>
+          <li>早鸟价：¥1,480 / 原价 ¥1,880</li>
+          <li style="color:#ffee00;">◉ 9月15日截止报名！</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer class="end-footer">
+    <div class="brand" data-b="GLITCH_STUDIOS™">GLITCH_STUDIOS™</div>
+    <div>✦ SHANGHAI · BERLIN · KYOTO · INTERNET ✦</div>
+    <small>© 2026 GLITCH_STUDIOS · 本页故意包含5处数据损坏，找到它们你会得到一枚数字勋章</small><br>
+    <small style="margin-top:5px;">E-MAIL: hello@glitchstudios.fail · 暗号: "SEND_MORE_ERRORS"</small>
+  </footer>
+</div>
+
+<script>
+  function pad(n){return String(n).padStart(2,'0');}
+  let tc = {h:0,m:47,s:23,f:14};
+  const tcel = document.getElementById('tc');
+  setInterval(()=>{
+    tc.f++;
+    if (tc.f>=24){tc.f=0;tc.s++;}
+    if (tc.s>=60){tc.s=0;tc.m++;}
+    if (tc.m>=60){tc.m=0;tc.h++;}
+    if (tc.h>=99){tc.h=0;}
+    if (tcel) tcel.textContent = `${pad(tc.h)}:${pad(tc.m)}:${pad(tc.s)}:${pad(tc.f)}`;
+  }, 1000/24);
+
+  const hero = document.querySelector('.glitch-hero');
+  if (hero) {
+    setInterval(()=>{
+      if (Math.random()<0.15) {
+        hero.style.transform = `translate(${(Math.random()*8-4)|0}px, 0) skewX(${(Math.random()*2-1)|0}deg)`;
+        setTimeout(()=>{ hero.style.transform=''; }, 80);
+      }
+    }, 800);
+  }
+
+  document.querySelectorAll('.price-glitch').forEach(el=>{
+    el.addEventListener('mouseenter', ()=>{
+      const orig = el.dataset.p;
+      let t=0;
+      const intr = setInterval(()=>{
+        el.textContent = orig.split('').map(c=>(/\d/.test(c) && Math.random()<0.4) ? (Math.random()*10|0) : c).join('');
+        t++;
+        if (t>8){ clearInterval(intr); el.textContent = orig; }
+      }, 60);
+    });
+  });
+</script>
+</body>
+</html>

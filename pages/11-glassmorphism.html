@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>极光工作室 | 玻璃拟态</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    overflow-x: hidden;
+    padding: 2rem 1rem;
+    position: relative;
+  }
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 20% 80%, rgba(255,100,200,0.4) 0%, transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(100,200,255,0.4) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(200,100,255,0.3) 0%, transparent 50%);
+    animation: floatOrbs 20s ease-in-out infinite;
+    z-index: 0;
+    pointer-events: none;
+  }
+  @keyframes floatOrbs {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(2%, -3%) scale(1.1); }
+    66% { transform: translate(-3%, 2%) scale(0.95); }
+  }
+  .container { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+  header {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+    margin-bottom: 2rem;
+  }
+  .logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: white;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .logo-mark {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.4), rgba(255,255,255,0.1));
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+  }
+  nav { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  nav a {
+    color: white;
+    text-decoration: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    background: rgba(255,255,255,0);
+  }
+  nav a:hover, nav a.active {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.25);
+    transform: translateY(-2px);
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    align-items: center;
+  }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+  .hero-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 28px;
+    padding: 3rem;
+    box-shadow: 0 12px 48px rgba(31, 38, 135, 0.2);
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    color: white;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+  .hero p {
+    color: rgba(255,255,255,0.85);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+  .cta-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    padding: 0.9rem 1.8rem;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: none;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, rgba(255,255,255,0.35), rgba(255,255,255,0.15));
+    backdrop-filter: blur(10px);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+  .btn-secondary {
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+  .stats-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 40px rgba(31, 38, 135, 0.15);
+  }
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-label { color: rgba(255,255,255,0.7); font-size: 0.85rem; font-weight: 500; }
+  .stat-value { color: white; font-weight: 700; font-size: 1.3rem; }
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .feature-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 22px;
+    padding: 2rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .feature-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(31, 38, 135, 0.3);
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .feature-icon {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.08));
+    border: 1px solid rgba(255,255,255,0.3);
+    display: grid;
+    place-items: center;
+    font-size: 1.6rem;
+    margin-bottom: 1.25rem;
+  }
+  .feature-card h3 {
+    color: white;
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+  }
+  .feature-card p {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    font-weight: 300;
+  }
+  .pricing {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 28px;
+    padding: 3rem;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .pricing h2 {
+    color: white;
+    font-size: 2.2rem;
+    margin-bottom: 0.75rem;
+  }
+  .pricing-subtitle { color: rgba(255,255,255,0.75); margin-bottom: 2.5rem; }
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .plan {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    transition: all 0.3s ease;
+  }
+  .plan.featured {
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.08));
+    border-color: rgba(255,255,255,0.4);
+    transform: scale(1.03);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+  .plan:hover { transform: translateY(-4px); }
+  .plan.featured:hover { transform: translateY(-4px) scale(1.03); }
+  .plan-name {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.75rem;
+  }
+  .plan-price {
+    color: white;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .plan-price span { font-size: 1rem; font-weight: 400; color: rgba(255,255,255,0.6); }
+  .plan-desc { color: rgba(255,255,255,0.7); font-size: 0.88rem; margin-bottom: 1.5rem; }
+  .plan ul { list-style: none; margin-bottom: 1.5rem; text-align: left; }
+  .plan li {
+    color: rgba(255,255,255,0.85);
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .plan li::before { content: '✓'; color: rgba(255,255,255,0.9); font-weight: 700; }
+  .plan-btn {
+    width: 100%;
+    padding: 0.85rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+  }
+  .plan-btn:hover { background: rgba(255,255,255,0.2); }
+  .plan.featured .plan-btn {
+    background: white;
+    color: #764ba2;
+    border-color: white;
+  }
+  footer {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 18px;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.88rem;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">
+      <div class="logo-mark">✦</div>
+      极光工作室 Aurora
+    </div>
+    <nav>
+      <a href="#" class="active">首页</a>
+      <a href="#">产品</a>
+      <a href="#">案例</a>
+      <a href="#">定价</a>
+      <a href="#">关于</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <span class="badge">✨ 全新 2026 版本已发布</span>
+      <h1>让创意如极光般<br>穿透数字边界</h1>
+      <p>我们是一支专注于沉浸式数字体验的设计团队，将艺术灵感与前沿技术完美融合，为您打造令人屏息的品牌故事与产品交互。</p>
+      <div class="cta-group">
+        <a href="#" class="btn btn-primary">开始探索 →</a>
+        <a href="#" class="btn btn-secondary">观看演示</a>
+      </div>
+    </div>
+    <div class="stats-card">
+      <div class="stat-row">
+        <span class="stat-label">服务客户数</span>
+        <span class="stat-value">280+</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">完成项目数</span>
+        <span class="stat-value">650+</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">设计奖项</span>
+        <span class="stat-value">42</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">客户满意度</span>
+        <span class="stat-value">99.2%</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature-card">
+      <div class="feature-icon">🎨</div>
+      <h3>品牌视觉设计</h3>
+      <p>从Logo到完整视觉系统，我们提炼品牌灵魂，构建独一无二的视觉语言体系。</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💎</div>
+      <h3>高端网站开发</h3>
+      <p>响应式架构与流畅动效结合，每一次点击都是愉悦的感官体验。</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📱</div>
+      <h3>移动端应用</h3>
+      <p>原生级流畅的App界面设计与开发，让用户在指尖感受品牌温度。</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🚀</div>
+      <h3>数字营销策略</h3>
+      <p>数据驱动的增长方案，精准触达目标人群，实现可衡量的商业转化。</p>
+    </div>
+  </section>
+
+  <section class="pricing">
+    <h2>选择您的专属方案</h2>
+    <p class="pricing-subtitle">灵活定价，随业务成长升级</p>
+    <div class="plans">
+      <div class="plan">
+        <div class="plan-name">初创版</div>
+        <div class="plan-price">¥2,999<span>/月</span></div>
+        <p class="plan-desc">适合小型团队起步</p>
+        <ul>
+          <li>品牌基础设计</li>
+          <li>单页官网搭建</li>
+          <li>3次修改机会</li>
+          <li>邮件技术支持</li>
+        </ul>
+        <button class="plan-btn">立即选择</button>
+      </div>
+      <div class="plan featured">
+        <div class="plan-name">🔥 专业版</div>
+        <div class="plan-price">¥8,999<span>/月</span></div>
+        <p class="plan-desc">最受欢迎的成长方案</p>
+        <ul>
+          <li>完整品牌VI系统</li>
+          <li>多页面响应式网站</li>
+          <li>不限次数修改</li>
+          <li>7x24专属客服</li>
+          <li>季度策略咨询</li>
+        </ul>
+        <button class="plan-btn">立即选择</button>
+      </div>
+      <div class="plan">
+        <div class="plan-name">旗舰版</div>
+        <div class="plan-price">¥28,888<span>/月</span></div>
+        <p class="plan-desc">大企业定制化方案</p>
+        <ul>
+          <li>全渠道视觉体系</li>
+          <li>App+Web+小程序</li>
+          <li>专属设计团队</li>
+          <li>月度战略会议</li>
+          <li>优先响应特权</li>
+        </ul>
+        <button class="plan-btn">联系销售</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 极光工作室 Aurora Studio · 用心点亮每一个创意
+  </footer>
+</div>
+
+<script>
+  document.querySelectorAll('.feature-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = (y - centerY) / 20;
+      const rotateY = (centerX - x) / 20;
+      card.style.transform = `translateY(-8px) scale(1.02) perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Papercraft & Co. - 纸艺手作工坊</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lora:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Lora', 'Playfair Display', serif;
+    background: #fdf6ec;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(255,200,150,0.15) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(200,220,255,0.2) 0%, transparent 40%);
+    color: #3d2c1e;
+    min-height: 100vh;
+  }
+  .paper-header {
+    position: relative;
+    padding: 40px 40px 60px;
+    text-align: center;
+  }
+  .paper-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 10px;
+    background: repeating-linear-gradient(90deg, #e57373 0, #e57373 20px, #ffb74d 20px, #ffb74d 40px, #81c784 40px, #81c784 60px, #64b5f6 60px, #64b5f6 80px, #ba68c8 80px, #ba68c8 100px);
+  }
+  .logo-paper {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.8rem;
+    color: #3d2c1e;
+    margin-bottom: 12px;
+  }
+  .logo-scissors {
+    width: 48px;
+    height: 48px;
+    filter: drop-shadow(2px 3px 0 rgba(0,0,0,0.08));
+  }
+  .tagline {
+    color: #8d6e63;
+    font-style: italic;
+    font-size: 1.1rem;
+  }
+
+  .hero-paper {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto 80px;
+    padding: 40px;
+  }
+  .hero-stack {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    height: 500px;
+  }
+  .paper-layer {
+    position: absolute;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .layer-1 {
+    top: 40px; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, #ffe0b2 0%, #ffccbc 100%);
+    box-shadow: 8px 10px 0 rgba(61,44,30,0.06), 15px 20px 30px rgba(61,44,30,0.1);
+    transform: rotate(-1.5deg);
+  }
+  .layer-2 {
+    top: 20px; left: 40px; right: 40px; bottom: 20px;
+    background: linear-gradient(135deg, #c8e6c9 0%, #b2dfdb 100%);
+    box-shadow: 6px 8px 0 rgba(61,44,30,0.05), 10px 15px 25px rgba(61,44,30,0.08);
+    transform: rotate(1deg);
+  }
+  .layer-3 {
+    top: 0; left: 80px; right: 80px; bottom: 40px;
+    background: linear-gradient(135deg, #fff 0%, #fce4ec 100%);
+    box-shadow: 5px 6px 0 rgba(61,44,30,0.04), 8px 12px 20px rgba(61,44,30,0.07);
+    padding: 60px;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    transform: rotate(-0.5deg);
+  }
+  .hero-paper-text { flex: 1; }
+  .hero-paper-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    color: #3d2c1e;
+  }
+  .hero-paper-text h1 .accent {
+    background: #fff9c4;
+    padding: 2px 10px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    border-bottom: 3px solid #ffb74d;
+  }
+  .hero-paper-text p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #5d4037;
+    margin-bottom: 25px;
+  }
+  .hero-art {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-art svg {
+    width: 100%;
+    max-width: 320px;
+    filter: drop-shadow(4px 5px 0 rgba(0,0,0,0.08));
+  }
+  .cta-paper {
+    display: inline-flex;
+    gap: 12px;
+  }
+  .paper-btn {
+    padding: 14px 32px;
+    border: none;
+    font-weight: 700;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 2px;
+    position: relative;
+    transition: all 0.2s;
+  }
+  .paper-btn-primary {
+    background: #e57373;
+    color: #fff;
+    box-shadow: 4px 4px 0 #c62828, 0 0 0 1px rgba(61,44,30,0.1) inset;
+  }
+  .paper-btn-secondary {
+    background: #fff;
+    color: #3d2c1e;
+    box-shadow: 4px 4px 0 #8d6e63, 0 0 0 1px rgba(61,44,30,0.1) inset;
+  }
+  .paper-btn:hover { transform: translate(-2px, -2px); }
+  .paper-btn-primary:hover { box-shadow: 6px 6px 0 #c62828; }
+  .paper-btn-secondary:hover { box-shadow: 6px 6px 0 #8d6e63; }
+  .paper-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 currentColor; }
+
+  .section-paper {
+    padding: 60px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .section-title-paper {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .section-title-paper h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 900;
+    padding: 15px 50px;
+    background: #fff3e0;
+    position: relative;
+    box-shadow: 4px 4px 0 rgba(61,44,30,0.1);
+  }
+  .section-title-paper::before, .section-title-paper::after {
+    content: '';
+    position: absolute;
+    width: 28px; height: 28px;
+    background: #ffccbc;
+    top: 50%;
+    transform: translateY(-50%);
+    clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+  }
+  .section-title-paper::before { left: -10px; }
+  .section-title-paper::after { right: -10px; }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 35px;
+    position: relative;
+  }
+  .product-card {
+    position: relative;
+    background: #fff;
+    padding: 25px;
+    border-radius: 3px;
+    box-shadow: 5px 5px 0 rgba(61,44,30,0.08), 10px 12px 25px rgba(61,44,30,0.06);
+    transition: all 0.3s;
+    border: 1px solid rgba(61,44,30,0.05);
+  }
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: -10px; right: 25px;
+    width: 70px; height: 22px;
+    background: rgba(255,243,224,0.85);
+    box-shadow: 1px 2px 3px rgba(0,0,0,0.1);
+    transform: rotate(3deg);
+  }
+  .product-card:nth-child(2) { transform: rotate(-1deg); margin-top: 15px; }
+  .product-card:nth-child(3) { transform: rotate(0.8deg); }
+  .product-card:nth-child(4) { transform: rotate(-0.6deg); margin-top: 20px; }
+  .product-card:hover { transform: translateY(-8px) rotate(0deg) !important; box-shadow: 8px 10px 0 rgba(61,44,30,0.08), 15px 20px 35px rgba(61,44,30,0.1); }
+
+  .product-art {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pa1 { background: linear-gradient(135deg, #ffe0b2, #ffccbc); }
+  .pa2 { background: linear-gradient(135deg, #c5cae9, #f8bbd0); }
+  .pa3 { background: linear-gradient(135deg, #c8e6c9, #b2ebf2); }
+  .pa4 { background: linear-gradient(135deg, #fff9c4, #ffe0b2); }
+  .product-art svg { width: 75%; height: 75%; filter: drop-shadow(2px 3px 0 rgba(0,0,0,0.08)); }
+
+  .product-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .product-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dashed rgba(61,44,30,0.15);
+  }
+  .difficulty {
+    display: inline-flex;
+    gap: 3px;
+  }
+  .diff-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #ddd;
+  }
+  .diff-dot.on { background: #ffb74d; }
+  .price {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.3rem;
+    color: #c62828;
+  }
+
+  .story-section {
+    margin: 80px auto;
+    max-width: 1100px;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 50px;
+    align-items: center;
+  }
+  .story-paper {
+    background: #fff;
+    padding: 45px;
+    border-radius: 3px;
+    box-shadow: 6px 6px 0 rgba(61,44,30,0.08), 12px 14px 30px rgba(61,44,30,0.08);
+    position: relative;
+    transform: rotate(-0.8deg);
+  }
+  .story-paper::after {
+    content: '';
+    position: absolute;
+    top: -12px; left: 30px;
+    width: 80px; height: 26px;
+    background: rgba(200,230,201,0.9);
+    box-shadow: 1px 2px 3px rgba(0,0,0,0.1);
+    transform: rotate(-4deg);
+  }
+  .story-paper h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 18px;
+  }
+  .story-paper p {
+    line-height: 1.9;
+    color: #5d4037;
+    margin-bottom: 15px;
+  }
+  .signature {
+    margin-top: 20px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #8d6e63;
+    border-left: 3px solid #ffb74d;
+    padding-left: 15px;
+  }
+  .story-art {
+    display: flex;
+    justify-content: center;
+  }
+  .story-art svg {
+    width: 100%;
+    max-width: 420px;
+    filter: drop-shadow(5px 7px 0 rgba(0,0,0,0.07));
+  }
+
+  .workshop-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin: 50px 0;
+  }
+  .detail-card {
+    padding: 30px 25px;
+    border-radius: 3px;
+    position: relative;
+    text-align: center;
+  }
+  .dc-red { background: #ffebee; box-shadow: 4px 4px 0 #ef5350; }
+  .dc-yellow { background: #fff8e1; box-shadow: 4px 4px 0 #ffca28; transform: translateY(10px); }
+  .dc-green { background: #e8f5e9; box-shadow: 4px 4px 0 #66bb6a; }
+  .dc-blue { background: #e3f2fd; box-shadow: 4px 4px 0 #42a5f5; transform: translateY(8px); }
+  .detail-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+  .dc-red .num { color: #c62828; }
+  .dc-yellow .num { color: #f57f17; }
+  .dc-green .num { color: #2e7d32; }
+  .dc-blue .num { color: #1565c0; }
+  .detail-card .lbl {
+    color: #5d4037;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  footer {
+    background: #3d2c1e;
+    color: #fdf6ec;
+    padding: 50px 40px 30px;
+    position: relative;
+    margin-top: 80px;
+  }
+  footer::before {
+    content: '';
+    position: absolute;
+    top: -14px; left: 0; right: 0; height: 14px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14' viewBox='0 0 40 14'%3E%3Cpath d='M0,14 L0,7 L5,0 L10,7 L15,0 L20,7 L25,0 L30,7 L35,0 L40,7 L40,14 Z' fill='%233d2c1e'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+  }
+  .footer-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px dashed rgba(253,246,236,0.2);
+  }
+  .footer-grid h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    color: #ffb74d;
+  }
+  .footer-grid ul { list-style: none; }
+  .footer-grid li { margin-bottom: 8px; }
+  .footer-grid a {
+    color: rgba(253,246,236,0.7);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-grid a:hover { color: #ffb74d; }
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 25px auto 0;
+    text-align: center;
+    color: rgba(253,246,236,0.4);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 900px) {
+    .layer-3 { flex-direction: column; padding: 30px; text-align: center; }
+    .hero-stack { height: auto; min-height: 620px; }
+    .layer-1, .layer-2, .layer-3 { position: relative; inset: auto; margin: 0 auto; }
+    .layer-1 { transform: rotate(-1deg); margin: 20px 0; padding: 20px; }
+    .layer-2 { transform: rotate(1deg); padding: 18px; }
+    .layer-3 { transform: rotate(-0.3deg); padding: 25px; }
+    .story-section { grid-template-columns: 1fr; }
+    .story-paper { transform: rotate(0); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .paper-header { padding: 30px 20px 40px; }
+    .hero-paper, .section-paper, .story-section { padding: 40px 20px; }
+    .product-card:nth-child(2), .product-card:nth-child(4) { margin-top: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="paper-header">
+  <div class="logo-paper">
+    <svg class="logo-scissors" viewBox="0 0 48 48">
+      <circle cx="12" cy="32" r="8" fill="none" stroke="#c62828" stroke-width="3"/>
+      <circle cx="36" cy="32" r="8" fill="none" stroke="#1565c0" stroke-width="3"/>
+      <line x1="15" y1="28" x2="30" y2="10" stroke="#455a64" stroke-width="4" stroke-linecap="round"/>
+      <line x1="33" y1="28" x2="18" y2="10" stroke="#455a64" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="24" cy="14" r="4" fill="#ffb74d"/>
+    </svg>
+    Papercraft & Co.
+  </div>
+  <div class="tagline">~ 用一把剪刀，折出一整个春天 ~</div>
+</header>
+
+<section class="hero-paper">
+  <div class="hero-stack">
+    <div class="paper-layer layer-1"></div>
+    <div class="paper-layer layer-2"></div>
+    <div class="paper-layer layer-3">
+      <div class="hero-paper-text">
+        <h1>手工剪出来的<br><span class="accent">小小世界</span></h1>
+        <p>我们相信最好的艺术来自耐心与指尖。每一张色彩纸的背后，都藏着被遗忘的时光与温度。在这里，和我们一起用剪纸记录生活的美好瞬间。</p>
+        <div class="cta-paper">
+          <button class="paper-btn paper-btn-primary">浏览纸艺作品</button>
+          <button class="paper-btn paper-btn-secondary">预约体验课</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 320 320">
+          <circle cx="160" cy="160" r="140" fill="#fff8e1" opacity="0.5"/>
+          <circle cx="160" cy="160" r="110" fill="#fffde7"/>
+          <g transform="translate(160,175)">
+            <path d="M0,-90 L25,-45 L20,-30 L35,-10 L25,10 L0,30 L-25,10 L-35,-10 L-20,-30 L-25,-45 Z" fill="#66bb6a"/>
+            <path d="M0,-90 L25,-45 L15,-40 L0,-70" fill="#81c784"/>
+            <path d="M0,-90 L-25,-45 L-15,-40 L0,-70" fill="#43a047"/>
+            <rect x="-5" y="10" width="10" height="35" fill="#8d6e63"/>
+            <ellipse cx="-30" cy="-20" rx="15" ry="10" fill="#ef5350" transform="rotate(-30 -30 -20)"/>
+            <ellipse cx="28" cy="-35" rx="14" ry="9" fill="#e91e63" transform="rotate(25 28 -35)"/>
+            <ellipse cx="-10" cy="-65" rx="12" ry="8" fill="#ff9800" transform="rotate(-15 -10 -65)"/>
+            <circle cx="-28" cy="-20" r="3" fill="#fff9c4"/>
+            <circle cx="30" cy="-36" r="3" fill="#fff9c4"/>
+            <circle cx="-8" cy="-65" r="3" fill="#fff9c4"/>
+            <path d="M-60,30 Q-30,50 0,30 Q30,50 60,30 Q50,60 0,65 Q-50,60 -60,30 Z" fill="#aed581"/>
+            <path d="M-60,30 Q-30,50 0,30 Q-20,45 0,50 Q-40,48 -60,30 Z" fill="#8bc34a" opacity="0.5"/>
+            <ellipse cx="-45" cy="40" rx="5" ry="7" fill="#fff"/>
+            <ellipse cx="35" cy="42" rx="5" ry="7" fill="#fff"/>
+            <circle cx="-45" cy="40" r="2" fill="#ffeb3b"/>
+            <circle cx="35" cy="42" r="2" fill="#ffeb3b"/>
+            <g transform="translate(-80,10)">
+              <polygon points="0,-15 4,-5 14,-3 6,3 9,13 0,7 -9,13 -6,3 -14,-3 -4,-5" fill="#ffb74d"/>
+              <circle cx="0" cy="0" r="2" fill="#fff"/>
+            </g>
+            <g transform="translate(75,-5)">
+              <polygon points="0,-12 3,-4 12,-2 5,2 7,11 0,6 -7,11 -5,2 -12,-2 -3,-4" fill="#f06292"/>
+              <circle cx="0" cy="0" r="2" fill="#fff"/>
+            </g>
+            <g transform="translate(40,45)">
+              <ellipse cx="0" cy="0" rx="10" ry="6" fill="#e57373"/>
+              <ellipse cx="0" cy="0" rx="4" ry="6" fill="#c62828" opacity="0.6"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-paper">
+  <div class="section-title-paper">
+    <h2>✂️ 本月纸艺精选 ✂️</h2>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-art pa1">
+        <svg viewBox="0 0 200 180">
+          <g transform="translate(100,100)">
+            <circle cx="0" cy="0" r="70" fill="#fff3e0"/>
+            <polygon points="0,-60 20,-20 -20,-20" fill="#ef5350"/>
+            <polygon points="0,-60 20,-20 0,-30" fill="#f48fb1"/>
+            <polygon points="0,-60 -20,-20 0,-30" fill="#c62828" opacity="0.7"/>
+            <polygon points="-35,-15 -15,-35 5,-15 -15,5" fill="#ffb74d"/>
+            <polygon points="35,-15 15,-35 -5,-15 15,5" fill="#ffca28"/>
+            <polygon points="-35,15 -15,-5 5,15 -15,35" fill="#66bb6a"/>
+            <polygon points="35,15 15,-5 -5,15 15,35" fill="#42a5f5"/>
+            <polygon points="0,35 -25,20 -25,45 0,55 25,45 25,20" fill="#ab47bc"/>
+            <polygon points="0,35 -25,20 0,30 25,20" fill="#ce93d8"/>
+            <circle cx="0" cy="0" r="10" fill="#fff59d"/>
+          </g>
+        </svg>
+      </div>
+      <h3>立体花卉贺卡套装</h3>
+      <p style="color:#8d6e63;font-size:0.95rem;line-height:1.7">含6款不同季节花朵，翻开即弹出3D花朵，每张都可手写寄语。</p>
+      <div class="product-meta">
+        <div class="difficulty">
+          <span class="diff-dot on"></span>
+          <span class="diff-dot on"></span>
+          <span class="diff-dot"></span>
+          <span class="diff-dot"></span>
+          <span style="font-size:0.8rem;color:#8d6e63;margin-left:6px">入门</span>
+        </div>
+        <div class="price">¥68</div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-art pa2">
+        <svg viewBox="0 0 200 180">
+          <g transform="translate(100,95)">
+            <rect x="-60" y="0" width="120" height="80" rx="2" fill="#9575cd"/>
+            <rect x="-60" y="0" width="120" height="15" rx="2" fill="#7e57c2"/>
+            <rect x="-55" y="20" width="35" height="25" rx="2" fill="#fff"/>
+            <rect x="15" y="20" width="35" height="25" rx="2" fill="#fff"/>
+            <rect x="-55" y="50" width="105" height="20" rx="2" fill="#fff"/>
+            <line x1="-55" y1="58" x2="50" y2="58" stroke="#e0e0e0" stroke-width="1"/>
+            <line x1="-55" y1="64" x2="40" y2="64" stroke="#e0e0e0" stroke-width="1"/>
+            <g transform="translate(-35,-10)">
+              <rect x="-6" y="-10" width="12" height="30" fill="#fff176"/>
+              <polygon points="6,-10 6,20 20,10 20,-20" fill="#e57373"/>
+              <polygon points="-6,-10 -6,20 -20,10 -20,-20" fill="#f06292"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <h3>童话镇纸雕夜灯</h3>
+      <p style="color:#8d6e63;font-size:0.95rem;line-height:1.7">8层纸雕组合成小镇夜景，底座配暖光LED，USB可充电。</p>
+      <div class="product-meta">
+        <div class="difficulty">
+          <span class="diff-dot on"></span>
+          <span class="diff-dot on"></span>
+          <span class="diff-dot on"></span>
+          <span class="diff-dot on"></span>
+          <span style="font-size:0.8rem;color:#8d6e63;margin-left:6px">进阶</span>
+        </div>
+        <div class="price">¥158</div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-art pa3">
+        <svg viewBox="0 0 200 180">
+          <g transform="translate(100,95)">
+            <path d="M-70,50 L-70,10 L-45,-20 L0,-50 L45,-20 L70,10 L70,50 Z" fill="#b39ddb"/>
+            <path d="M-70,50 L-70,10 L-45,-20 L-45,50 Z" fill="#9575cd"/>
+            <path d="M45,-20 L70,10 L70,50 L45,50 Z" fill="#7e57c2" opacity="0.9"/>
+            <polygon points="0,-50 -45,-20 0,0 45,-20" fill="#fff59d"/>
+            <polygon points="0,-50 -45,-20 0,-25" fill="#fff9c4"/>
+            <polygon points="0,-50 45,-20 0,-25" fill="#ffee58" opacity="0.8"/>
+            <rect x="-15" y="0" width="30" height="50" fill="#8d6e63"/>
+            <circle cx="8" cy="25" r="2" fill="#ffd54f"/>
+            <rect x="-50" y="-5" width="15" height="25" fill="#bbdefb"/>
+            <rect x="-50" y="-5" width="15" height="10" fill="#90caf9"/>
+            <rect x="35" y="-5" width="15" height="25" fill="#bbdefb"/>
+            <rect x="35" y="-5" width="15" height="10" fill="#90caf9"/>
+          </g>
+        </svg>
+      </div>
+      <h3>城堡镂空立体书</h3>
+      <p style="color:#8d6e63;font-size:0.95rem;line-height:1.7">展开即现完整欧洲古堡，含骑士、巨龙等10+隐藏机关。</p>
+      <div class="product-meta">
+        <div class="difficulty">
+          <span class="diff-dot on"></span>
+          <span class="diff-dot on"></span>
+          <span class="diff-dot on"></span>
+          <span class="diff-dot on"></span>
+          <span style="font-size:0.8rem;color:#8d6e63;margin-left:6px">高级</span>
+        </div>
+        <div class="price">¥228</div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-art pa4">
+        <svg viewBox="0 0 200 180">
+          <g transform="translate(100,95)">
+            <ellipse cx="0" cy="40" rx="70" ry="20" fill="#a5d6a7" opacity="0.6"/>
+            <ellipse cx="-10" cy="0" rx="40" ry="35" fill="#fff"/>
+            <ellipse cx="-28" cy="-25" rx="22" ry="18" fill="#fff"/>
+            <ellipse cx="15" cy="-30" rx="18" ry="15" fill="#fff"/>
+            <ellipse cx="5" cy="-55" rx="12" ry="10" fill="#fff"/>
+            <g fill="#ff8a80">
+              <circle cx="-18" cy="-10" r="2"/>
+              <circle cx="-5" cy="-20" r="2"/>
+              <circle cx="8" cy="-5" r="2"/>
+              <circle cx="-30" cy="-28" r="1.5"/>
+              <circle cx="-10" cy="-40" r="1.5"/>
+              <circle cx="15" cy="-50" r="1.5"/>
+            </g>
+            <path d="M-30,25 Q-20,10 -15,25 Q-10,15 0,25 Q10,15 20,25" fill="none" stroke="#66bb6a" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+      <h3>云朵风铃挂饰</h3>
+      <p style="color:#8d6e63;font-size:0.95rem;line-height:1.7">渐变云彩+花瓣造型，微风轻响似银铃声，适合客厅与卧室悬挂。</p>
+      <div class="product-meta">
+        <div class="difficulty">
+          <span class="diff-dot on"></span>
+          <span class="diff-dot on"></span>
+          <span class="diff-dot on"></span>
+          <span class="diff-dot"></span>
+          <span style="font-size:0.8rem;color:#8d6e63;margin-left:6px">中级</span>
+        </div>
+        <div class="price">¥88</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story-section">
+  <div class="story-art">
+    <svg viewBox="0 0 400 420">
+      <rect x="20" y="20" width="360" height="380" rx="4" fill="#fffde7" transform="rotate(-3 200 210)"/>
+      <rect x="35" y="35" width="330" height="350" rx="3" fill="#fff8e1" transform="rotate(1.5 200 210)"/>
+      <g transform="translate(200,220)">
+        <ellipse cx="0" cy="100" rx="130" ry="25" fill="#c5e1a5"/>
+        <path d="M-100,90 Q-80,60 -60,90 Q-40,55 -20,90 Q0,50 20,90 Q40,55 60,90 Q80,60 100,90" fill="#aed581"/>
+        <rect x="-10" y="-10" width="20" height="100" fill="#8d6e63"/>
+        <circle cx="-70" cy="30" r="50" fill="#81c784"/>
+        <circle cx="-95" cy="15" r="32" fill="#66bb6a"/>
+        <circle cx="-45" cy="10" r="35" fill="#a5d6a7"/>
+        <circle cx="60" cy="20" r="45" fill="#66bb6a"/>
+        <circle cx="85" cy="5" r="28" fill="#81c784"/>
+        <circle cx="35" cy="0" r="32" fill="#a5d6a7"/>
+        <polygon points="-80,-110 -70,-120 -55,-112 -50,-128 -40,-115 -25,-125 -20,-108 -30,-98 -50,-90 -70,-95" fill="#fff9c4"/>
+        <polygon points="30,-125 40,-138 55,-128 65,-142 75,-125 85,-135 90,-118 70,-110 50,-108 35,-115" fill="#fffde7"/>
+        <circle cx="-80" cy="-105" r="5" fill="#ffe082"/>
+        <circle cx="-55" cy="-115" r="4" fill="#ffd54f"/>
+        <circle cx="50" cy="-122" r="4" fill="#ffd54f"/>
+        <circle cx="75" cy="-130" r="5" fill="#ffe082"/>
+        <ellipse cx="-45" cy="-60" rx="25" ry="15" fill="#ef9a9a" opacity="0.9" transform="rotate(-25 -45 -60)"/>
+        <ellipse cx="55" cy="-70" rx="22" ry="13" fill="#ef9a9a" opacity="0.9" transform="rotate(20 55 -70)"/>
+        <ellipse cx="-45" cy="-60" rx="8" ry="15" fill="#c62828" opacity="0.8"/>
+        <ellipse cx="55" cy="-70" rx="7" ry="13" fill="#c62828" opacity="0.8"/>
+      </g>
+    </svg>
+  </div>
+  <div class="story-paper">
+    <h2>我们的故事</h2>
+    <p>2018年的一个春日，奶奶的旧剪刀和一叠彩色宣纸，点亮了我们关于纸艺的一切想象。我们租下老巷中的一间小阁楼，开始了这场与纸张的慢对话。</p>
+    <p>七年来，我们与8位来自不同城市的手艺人相识，一起开发了300多款原创纸艺设计，服务了来自全国超过两万位热爱手工的朋友。</p>
+    <p>纸张很薄，但它承载的记忆很厚重。我们希望，每一个打开我们纸艺作品的人，都能在折叠与剪裁的瞬间，听见花开的声音。</p>
+    <div class="signature">—— 创始人 林小满 写于阁楼工作室</div>
+  </div>
+</section>
+
+<section class="section-paper" style="padding-top:0">
+  <div class="workshop-details">
+    <div class="detail-card dc-red">
+      <div class="num">7</div>
+      <div class="lbl">年专注纸艺</div>
+    </div>
+    <div class="detail-card dc-yellow">
+      <div class="num">326</div>
+      <div class="lbl">原创作品</div>
+    </div>
+    <div class="detail-card dc-green">
+      <div class="num">21K+</div>
+      <div class="lbl">学员与顾客</div>
+    </div>
+    <div class="detail-card dc-blue">
+      <div class="num">48</div>
+      <div class="lbl">合作城市</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4 style="color:#fff;font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900">Papercraft & Co.</h4>
+      <p style="line-height:1.8;opacity:0.7;font-size:0.95rem">每一张纸都值得被认真剪裁。<br>每周二至周日 10:00 - 19:00<br>杭州·上城区·老巷23号阁楼</p>
+    </div>
+    <div>
+      <h4>纸艺课程</h4>
+      <ul>
+        <li><a href="#">入门体验课</a></li>
+        <li><a href="#">立体贺卡班</a></li>
+        <li><a href="#">纸雕夜灯课</a></li>
+        <li><a href="#">企业团建定制</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>关于我们</h4>
+      <ul>
+        <li><a href="#">工坊简介</a></li>
+        <li><a href="#">手艺人团队</a></li>
+        <li><a href="#">媒体报道</a></li>
+        <li><a href="#">加入我们</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>联系</h4>
+      <ul>
+        <li><a href="#">客服微信</a></li>
+        <li><a href="#">小红书账号</a></li>
+        <li><a href="#">微博主页</a></li>
+        <li><a href="#">邮箱订阅</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="footer-bottom">© 2026 Papercraft & Co. 小满纸艺工作室 · 手工的温度，代代相传</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.paper-btn').forEach(btn => {
+    btn.addEventListener('mousedown', () => {
+      btn.style.transform = 'translate(3px, 3px)';
+    });
+    btn.addEventListener('mouseup', () => {
+      btn.style.transform = '';
+    });
+  });
+
+  const products = document.querySelectorAll('.product-card');
+  products.forEach((p, i) => {
+    const initialTransform = p.style.transform;
+    p.addEventListener('mouseenter', () => {
+      p.style.zIndex = 10;
+    });
+    p.addEventListener('mouseleave', () => {
+      p.style.zIndex = 1;
+    });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        entry.target.style.transform = (entry.target.classList.contains('story-paper') ? 'rotate(-0.8deg) ' : '') + 'translateY(0)';
+        entry.target.style.opacity = '1';
+      }
+    });
+  }, {threshold: 0.1});
+
+  document.querySelectorAll('.product-card, .story-paper, .detail-card').forEach(el => {
+    const origTransform = el.style.transform || '';
+    el.style.opacity = '0';
+    el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>

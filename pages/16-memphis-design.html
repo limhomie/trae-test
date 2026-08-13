@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POP! Studio — 孟菲斯创意设计事务所</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;700&family=Bungee&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: #FFE066;
+    color: #1A1A2E;
+    overflow-x: hidden;
+    position: relative;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      radial-gradient(circle, #FF6B6B 2px, transparent 2px),
+      radial-gradient(circle, #4ECDC4 2px, transparent 2px);
+    background-size: 40px 40px, 60px 60px;
+    background-position: 0 0, 20px 30px;
+    opacity: 0.15;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .container { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    position: relative;
+  }
+  .logo {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 2rem;
+    background: #FF6B6B;
+    color: white;
+    padding: 8px 24px;
+    transform: rotate(-2deg);
+    display: inline-block;
+    border: 4px solid #1A1A2E;
+    box-shadow: 6px 6px 0 #1A1A2E;
+  }
+  nav ul { list-style: none; display: flex; gap: 12px; flex-wrap: wrap; }
+  nav ul li a {
+    text-decoration: none;
+    color: #1A1A2E;
+    font-weight: 700;
+    padding: 10px 18px;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+  nav ul li:nth-child(1) a { background: #4ECDC4; border: 3px solid #1A1A2E; transform: rotate(1deg); }
+  nav ul li:nth-child(2) a { background: #FF6B6B; color: white; border: 3px solid #1A1A2E; transform: rotate(-1deg); }
+  nav ul li:nth-child(3) a { background: #A78BFA; border: 3px solid #1A1A2E; transform: rotate(2deg); }
+  nav ul li:nth-child(4) a { background: #F472B6; border: 3px solid #1A1A2E; transform: rotate(-0.5deg); }
+  nav ul li a:hover { transform: rotate(0deg) scale(1.1); box-shadow: 4px 4px 0 #1A1A2E; }
+
+  .hero {
+    padding: 80px 20px;
+    text-align: center;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Bungee', cursive;
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    line-height: 1;
+    position: relative;
+    display: inline-block;
+  }
+  .hero h1 span:nth-child(1) { color: #FF6B6B; display: block; transform: rotate(-3deg); }
+  .hero h1 span:nth-child(2) { color: #4ECDC4; display: block; transform: rotate(2deg) translateX(40px); }
+  .hero h1 span:nth-child(3) { color: #A78BFA; display: block; transform: rotate(-1deg) translateX(-20px); }
+
+  .squiggle {
+    width: 200px;
+    height: 30px;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 10px,
+      #F472B6 10px,
+      #F472B6 20px
+    );
+    border-radius: 50%;
+    margin: 30px auto;
+    transform: scaleY(0.3);
+  }
+
+  .hero p {
+    font-size: 1.3rem;
+    max-width: 600px;
+    margin: 30px auto;
+    background: white;
+    padding: 20px 30px;
+    border: 4px solid #1A1A2E;
+    box-shadow: 8px 8px 0 #1A1A2E;
+    transform: rotate(-0.5deg);
+  }
+
+  .cta-btn {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 1.2rem;
+    background: #FFE066;
+    color: #1A1A2E;
+    border: 5px solid #1A1A2E;
+    padding: 18px 40px;
+    cursor: pointer;
+    box-shadow: 8px 8px 0 #1A1A2E;
+    transform: rotate(-2deg);
+    transition: all 0.2s;
+  }
+  .cta-btn:hover {
+    transform: rotate(0deg) translate(-2px, -2px);
+    box-shadow: 12px 12px 0 #1A1A2E;
+  }
+  .cta-btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 2px 2px 0 #1A1A2E;
+  }
+
+  .shapes {
+    position: absolute;
+    pointer-events: none;
+  }
+  .shape-triangle {
+    width: 0; height: 0;
+    border-left: 40px solid transparent;
+    border-right: 40px solid transparent;
+    border-bottom: 70px solid #A78BFA;
+    top: 120px; right: 10%;
+    transform: rotate(20deg);
+  }
+  .shape-circle {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: #4ECDC4;
+    border: 4px solid #1A1A2E;
+    top: 200px; left: 5%;
+  }
+  .shape-zigzag {
+    top: 400px; right: 8%;
+    font-size: 60px;
+    color: #FF6B6B;
+    transform: rotate(45deg);
+  }
+
+  .services {
+    padding: 60px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+  }
+  .service-card {
+    padding: 30px;
+    border: 4px solid #1A1A2E;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .service-card:nth-child(1) { background: #4ECDC4; transform: rotate(-1.5deg); }
+  .service-card:nth-child(2) { background: #F472B6; transform: rotate(1deg); }
+  .service-card:nth-child(3) { background: #A78BFA; transform: rotate(-0.5deg); }
+  .service-card:hover {
+    transform: rotate(0deg) translateY(-8px);
+    box-shadow: 10px 10px 0 #1A1A2E;
+  }
+  .service-card h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+  }
+  .service-card .icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 20px;
+  }
+  .dots-pattern {
+    position: absolute;
+    top: 10px; right: 10px;
+    width: 50px; height: 50px;
+    background-image: radial-gradient(#1A1A2E 3px, transparent 3px);
+    background-size: 10px 10px;
+    opacity: 0.3;
+  }
+
+  .projects-title {
+    font-family: 'Bungee', cursive;
+    font-size: 3rem;
+    text-align: center;
+    margin: 80px 0 40px;
+    background: linear-gradient(90deg, #FF6B6B, #4ECDC4, #A78BFA, #F472B6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-bottom: 80px;
+  }
+  .project-card {
+    border: 4px solid #1A1A2E;
+    overflow: hidden;
+    background: white;
+    box-shadow: 6px 6px 0 #1A1A2E;
+  }
+  .project-img {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-img::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .project-card:nth-child(1) .project-img::before {
+    background: repeating-linear-gradient(45deg, #FF6B6B, #FF6B6B 20px, #FFE066 20px, #FFE066 40px);
+  }
+  .project-card:nth-child(2) .project-img::before {
+    background:
+      radial-gradient(circle at 30% 40%, #A78BFA 40%, transparent 40%),
+      radial-gradient(circle at 70% 60%, #4ECDC4 35%, transparent 35%),
+      #1A1A2E;
+  }
+  .project-card:nth-child(3) .project-img::before {
+    background: linear-gradient(135deg, #F472B6 25%, transparent 25%) -50px 0,
+                linear-gradient(225deg, #FF6B6B 25%, transparent 25%) -50px 0,
+                linear-gradient(315deg, #FFE066 25%, transparent 25%),
+                linear-gradient(45deg, #4ECDC4 25%, transparent 25%);
+    background-size: 100px 100px;
+  }
+  .project-card:nth-child(4) .project-img::before {
+    background: repeating-conic-gradient(#A78BFA 0% 25%, #FFE066 0% 50%);
+    background-size: 60px 60px;
+  }
+  .project-info { padding: 20px; }
+  .project-info h4 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: #FFE066;
+    border: 2px solid #1A1A2E;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-top: 10px;
+  }
+
+  footer {
+    background: #1A1A2E;
+    color: white;
+    padding: 60px 20px 30px;
+    position: relative;
+    margin-top: 60px;
+  }
+  footer::before {
+    content: '';
+    position: absolute;
+    top: -20px; left: 0; right: 0; height: 20px;
+    background:
+      linear-gradient(135deg, #FF6B6B 25%, transparent 25%) 0 50%,
+      linear-gradient(225deg, #4ECDC4 25%, transparent 25%) 0 50%,
+      linear-gradient(315deg, #FFE066 25%, transparent 25%),
+      linear-gradient(45deg, #A78BFA 25%, transparent 25%);
+    background-size: 30px 30px;
+  }
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+  }
+  .footer-content h5 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 1.1rem;
+    color: #FFE066;
+    margin-bottom: 15px;
+  }
+  .footer-content p, .footer-content a {
+    color: #ccc;
+    text-decoration: none;
+    line-height: 1.8;
+    display: block;
+  }
+  .footer-content a:hover { color: #F472B6; }
+
+  .copyright {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    padding-top: 20px;
+    border-top: 2px dashed #444;
+    text-align: center;
+    color: #888;
+  }
+
+  @media (max-width: 640px) {
+    nav { flex-direction: column; gap: 20px; }
+    .hero { padding: 40px 10px; }
+    .hero h1 span:nth-child(2) { transform: rotate(2deg); }
+    .hero h1 span:nth-child(3) { transform: rotate(-1deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <nav>
+    <div class="logo">POP!</div>
+    <ul>
+      <li><a href="#">作品</a></li>
+      <li><a href="#">服务</a></li>
+      <li><a href="#">团队</a></li>
+      <li><a href="#">联系</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <div class="shapes shape-triangle"></div>
+    <div class="shapes shape-circle"></div>
+    <div class="shapes shape-zigzag">〰️</div>
+
+    <h1>
+      <span>打破</span>
+      <span>常规</span>
+      <span>设计</span>
+    </h1>
+    <div class="squiggle"></div>
+    <p>POP! Studio 是一家叛逆的创意设计事务所。我们拒绝 boring 的黑白灰，相信色彩碰撞与不规则几何才是这个时代应有的视觉语言。</p>
+    <button class="cta-btn" onclick="startProject()">▶ 开始一个疯狂项目</button>
+  </div>
+
+  <div class="services">
+    <div class="service-card">
+      <div class="dots-pattern"></div>
+      <span class="icon">🎨</span>
+      <h3>品牌视觉</h3>
+      <p>Logo设计、VI系统、品牌手册。我们不做那种丢在文件夹里无人问津的方案——我们做的是让顾客过目不忘的视觉炸弹。</p>
+    </div>
+    <div class="service-card">
+      <div class="dots-pattern"></div>
+      <span class="icon">💥</span>
+      <h3>包装设计</h3>
+      <p>产品包装、礼盒设计、创意物料。让你的产品在货架上成为最耀眼的那颗星，哪怕旁边都是大牌竞品。</p>
+    </div>
+    <div class="service-card">
+      <div class="dots-pattern"></div>
+      <span class="icon">🪩</span>
+      <h3>空间视觉</h3>
+      <p>快闪店、展会、线下活动视觉呈现。我们把孟菲斯的派对精神装进空间，让每个打卡点都值得发小红书。</p>
+    </div>
+  </div>
+
+  <h2 class="projects-title">★ 精选案例 ★</h2>
+
+  <div class="projects">
+    <div class="project-card">
+      <div class="project-img"></div>
+      <div class="project-info">
+        <h4>「气泡实验室」精酿啤酒包装</h4>
+        <p>12款不同口味的啤酒罐设计，每一款都是独立的视觉宇宙。上市3个月销量翻5倍。</p>
+        <span class="tag">包装设计</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-img"></div>
+      <div class="project-info">
+        <h4>「甜甜圈星球」快闪店</h4>
+        <p>上海太古里限时两周的甜品快闪空间，排队日均4小时，小红书曝光5000万+。</p>
+        <span class="tag">空间设计</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-img"></div>
+      <div class="project-info">
+        <h4>「怪好看」家居品牌VI</h4>
+        <p>新锐家居品牌全套视觉系统，从logo到产品标签到门店导视，统一又各有惊喜。</p>
+        <span class="tag">品牌全案</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-img"></div>
+      <div class="project-info">
+        <h4>「彩虹节拍」音乐节主视觉</h4>
+        <p>杭州户外音乐节视觉系统，海报、门票、周边、现场导视全套设计。</p>
+        <span class="tag">活动视觉</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-content">
+    <div>
+      <h5>POP! Studio</h5>
+      <p>上海市静安区南京西路1788号<br>国际中心28楼2888室</p>
+    </div>
+    <div>
+      <h5>联系我们</h5>
+      <a href="mailto:hello@popstudio.design">hello@popstudio.design</a>
+      <a href="tel:+862166668888">+86 21 6666 8888</a>
+    </div>
+    <div>
+      <h5>社交账号</h5>
+      <a href="#">微博 @POP创意工作室</a>
+      <a href="#">小红书 POP! Studio</a>
+      <a href="#">Instagram @popstudio_cn</a>
+    </div>
+    <div>
+      <h5>工作时间</h5>
+      <p>周一至周五 10:00 - 20:00<br>（灵感爆发时24小时在线）</p>
+    </div>
+  </div>
+  <div class="copyright">
+    © 2026 POP! Studio. 设计就是要让世界更吵一点。
+  </div>
+</footer>
+
+<script>
+  function startProject() {
+    const colors = ['#FF6B6B', '#4ECDC4', '#A78BFA', '#F472B6', '#FFE066'];
+    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+    const btn = event.target;
+    btn.style.background = randomColor;
+    btn.style.transform = 'rotate(' + (Math.random() * 6 - 3) + 'deg) scale(1.05)';
+    setTimeout(() => {
+      alert('🎉 好！项目启动！\n\n发送邮件到 hello@popstudio.design\n告诉我们你最疯狂的想法！');
+      btn.style.background = '#FFE066';
+      btn.style.transform = 'rotate(-2deg)';
+    }, 300);
+  }
+
+  document.querySelectorAll('.service-card, .project-card').forEach(card => {
+    card.addEventListener('mouseenter', function() {
+      this.style.transition = 'all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+    });
+  });
+
+  const colors = ['#FF6B6B', '#FFE066', '#4ECDC4', '#A78BFA', '#F472B6'];
+  let colorIndex = 0;
+  setInterval(() => {
+    document.body.style.transition = 'background 1s ease';
+    colorIndex = (colorIndex + 1) % colors.length;
+  }, 5000);
+</script>
+
+</body>
+</html>

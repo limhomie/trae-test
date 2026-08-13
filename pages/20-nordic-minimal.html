@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMI — 北欧生活方式品牌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --white: #FFFFFF;
+    --cream: #F9F7F4;
+    --sand: #F2EDE4;
+    --ash: #E8E4DD;
+    --oak: #E3D5C1;
+    --oak-dark: #C9B497;
+    --sage: #BCC8BC;
+    --sage-deep: #8FA090;
+    --frost: #BCCAD4;
+    --frost-deep: #8A9FB0;
+    --charcoal: #2C2E33;
+    --graphite: #4A4D55;
+    --ink: #676B73;
+    --smoke: #8A8E95;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--white);
+    color: var(--graphite);
+    line-height: 1.7;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(242,237,228,0.4) 0%, transparent 50%),
+      linear-gradient(315deg, rgba(188,200,188,0.15) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .wrap { position: relative; z-index: 1; }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+
+  .announce {
+    background: var(--sage);
+    color: white;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    font-weight: 400;
+  }
+  .announce em {
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 1px;
+    margin: 0 4px;
+    font-size: 0.95rem;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 40px;
+    border-bottom: 1px solid var(--ash);
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    letter-spacing: 1px;
+  }
+  .logo em {
+    font-style: italic;
+    color: var(--sage-deep);
+    font-weight: 400;
+  }
+  nav ul { list-style: none; display: flex; gap: 44px; }
+  nav ul a {
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.88rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+    padding-bottom: 4px;
+    transition: color 0.3s;
+    position: relative;
+  }
+  nav ul a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 1px;
+    width: 0;
+    background: var(--sage-deep);
+    transition: width 0.4s ease;
+  }
+  nav ul a:hover { color: var(--charcoal); }
+  nav ul a:hover::after { width: 100%; }
+  .nav-icons { display: flex; gap: 24px; align-items: center; }
+  .nav-icons span {
+    color: var(--graphite);
+    cursor: pointer;
+    transition: color 0.3s;
+    font-size: 1.1rem;
+  }
+  .nav-icons span:hover { color: var(--sage-deep); }
+  .cart-count {
+    display: inline-block;
+    background: var(--sage-deep);
+    color: white;
+    border-radius: 50%;
+    width: 18px; height: 18px;
+    font-size: 0.65rem;
+    line-height: 18px;
+    text-align: center;
+    margin-left: 2px;
+    vertical-align: top;
+  }
+
+  .hero {
+    padding: 80px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 70px;
+    align-items: center;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .hero-text .label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--sage-deep);
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .hero-text .label::before {
+    content: '';
+    width: 36px; height: 1px;
+    background: var(--oak-dark);
+  }
+  .hero-text h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.6rem, 5.5vw, 4.8rem);
+    font-weight: 300;
+    line-height: 1.08;
+    color: var(--charcoal);
+    margin-bottom: 32px;
+    letter-spacing: -0.5px;
+  }
+  .hero-text h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--sage-deep);
+    font-family: 'DM Serif Display', serif;
+  }
+  .hero-text h1 .line-break { display: block; }
+  .hero-text p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--ink);
+    max-width: 480px;
+    margin-bottom: 42px;
+  }
+  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 16px 40px;
+    background: var(--charcoal);
+    color: white;
+    border: none;
+    font-family: inherit;
+    font-size: 0.88rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 400;
+  }
+  .btn-primary:hover {
+    background: var(--sage-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(143, 160, 144, 0.3);
+  }
+  .btn-ghost {
+    padding: 16px 40px;
+    background: transparent;
+    color: var(--charcoal);
+    border: 1px solid var(--ash);
+    font-family: inherit;
+    font-size: 0.88rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 400;
+  }
+  .btn-ghost:hover {
+    border-color: var(--oak-dark);
+    background: var(--cream);
+  }
+
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 5/6;
+    background: var(--sand);
+    overflow: hidden;
+  }
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.3) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 600'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23F2EDE4'/%3E%3Cstop offset='100%25' stop-color='%23E3D5C1'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0%25' y1='0%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%23C9B497'/%3E%3Cstop offset='50%25' stop-color='%23E3D5C1'/%3E%3Cstop offset='100%25' stop-color='%23B8A585'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='500' height='600' fill='url(%23g1)'/%3E%3Crect x='80' y='320' width='340' height='220' rx='4' fill='url(%23g2)'/%3E%3Crect x='100' y='340' width='300' height='180' rx='2' fill='%23F9F7F4' opacity='0.5'/%3E%3Crect x='80' y='295' width='340' height='25' fill='%238B7355' opacity='0.3'/%3E%3Crect x='300' y='80' width='140' height='190' fill='%23BCC8BC' opacity='0.5'/%3E%3Crect x='305' y='85' width='130' height='180' fill='%23FFFFFF' opacity='0.6'/%3E%3Cline x1='370' y1='85' x2='370' y2='265' stroke='%238FA090' stroke-width='1' opacity='0.4'/%3E%3Cpath d='M90 80 Q 92 100 85 130 Q 110 110 115 80 Q 118 110 135 125 Q 140 100 150 90' fill='%238FA090' opacity='0.55'/%3E%3Cpath d='M120 160 Q 135 150 150 165 Q 170 155 180 175 Q 165 185 145 175 Q 135 180 120 160Z' fill='%23BCC8BC' opacity='0.5'/%3E%3Cpath d='M100 250 L 100 295 L 104 295 L 104 250 Z' fill='%238B7355' opacity='0.25'/%3E%3Crect x='220' y='200' width='40' height='35' fill='%23C9B497' opacity='0.7'/%3E%3Crect x='228' y='210' width='24' height='20' fill='%23F9F7F4' opacity='0.8'/%3E%3Ccircle cx='240' cy='218' r='6' fill='%238FA090' opacity='0.5'/%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: center;
+  }
+  .hero-visual::after {
+    content: '';
+    position: absolute;
+    inset: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    pointer-events: none;
+  }
+  .hero-tag {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    background: white;
+    padding: 20px 26px;
+    max-width: 240px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+  }
+  .hero-tag strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    display: block;
+    line-height: 1;
+  }
+  .hero-tag small {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--smoke);
+    text-transform: uppercase;
+  }
+
+  .features {
+    background: var(--cream);
+    padding: 70px 40px;
+    margin: 60px 0;
+  }
+  .features-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    text-align: center;
+  }
+  .feat {
+    padding: 20px 10px;
+    border-right: 1px solid var(--ash);
+  }
+  .feat:last-child { border-right: none; }
+  .feat-icon {
+    font-size: 1.6rem;
+    margin-bottom: 16px;
+    opacity: 0.7;
+  }
+  .feat h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+  .feat p {
+    font-size: 0.85rem;
+    color: var(--smoke);
+    line-height: 1.7;
+  }
+
+  .section-head {
+    text-align: center;
+    padding: 80px 40px 50px;
+  }
+  .section-head .eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--sage-deep);
+    letter-spacing: 3px;
+    font-size: 1rem;
+    margin-bottom: 14px;
+  }
+  .section-head h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    color: var(--charcoal);
+    margin-bottom: 18px;
+  }
+  .section-head h2 em {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--frost-deep);
+  }
+  .section-head .divider {
+    width: 50px;
+    height: 1px;
+    background: var(--oak);
+    margin: 20px auto 0;
+  }
+
+  .products {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px 100px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+  }
+  .p-card {
+    background: var(--white);
+    border: 1px solid var(--ash);
+    transition: all 0.4s ease;
+    cursor: pointer;
+  }
+  .p-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(44, 46, 51, 0.06);
+    border-color: var(--oak);
+  }
+  .p-img {
+    aspect-ratio: 1;
+    position: relative;
+    overflow: hidden;
+    background: var(--sand);
+  }
+  .p-img::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-size: 75% 75%;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 0.6s ease;
+  }
+  .p-card:nth-child(1) .p-img::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect x='30' y='130' width='140' height='45' rx='6' fill='%23C9B497'/%3E%3Crect x='35' y='135' width='130' height='10' fill='%23B8A585' opacity='0.5'/%3E%3Cpath d='M50 130 Q 50 70 100 70 Q 150 70 150 130Z' fill='%23F9F7F4' stroke='%23C9B497' stroke-width='1'/%3E%3Cpath d='M60 130 Q 60 85 100 85 Q 140 85 140 130Z' fill='none' stroke='%23E3D5C1' stroke-width='0.5'/%3E%3Cpath d='M80 130 Q 80 100 100 100 Q 120 100 120 130Z' fill='%23BCC8BC' opacity='0.4'/%3E%3C/svg%3E");
+  }
+  .p-card:nth-child(2) .p-img::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect x='40' y='60' width='120' height='110' rx='3' fill='none' stroke='%23C9B497' stroke-width='2'/%3E%3Crect x='48' y='68' width='104' height='94' fill='%23F2EDE4'/%3E%3Crect x='55' y='75' width='90' height='6' fill='%23BCC8BC' opacity='0.6'/%3E%3Crect x='55' y='88' width='70' height='3' fill='%23E3D5C1'/%3E%3Crect x='55' y='97' width='60' height='3' fill='%23E3D5C1'/%3E%3Crect x='55' y='110' width='90' height='50' fill='%23FFFFFF'/%3E%3Crect x='90' y='172' width='20' height='10' fill='%23C9B497'/%3E%3C/svg%3E");
+  }
+  .p-card:nth-child(3) .p-img::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cellipse cx='100' cy='140' rx='60' ry='18' fill='none' stroke='%238A9FB0' stroke-width='1'/%3E%3Cpath d='M40 140 C 40 80 65 45 100 45 C 135 45 160 80 160 140Z' fill='%23BCCAD4' opacity='0.4' stroke='%238A9FB0' stroke-width='1' opacity='0.5'/%3E%3Cpath d='M60 140 C 60 95 78 65 100 65 C 122 65 140 95 140 140Z' fill='%23F9F7F4' opacity='0.5'/%3E%3Cpath d='M80 140 C 80 110 90 90 100 90 C 110 90 120 110 120 140Z' fill='%23FFFFFF' opacity='0.7'/%3E%3Cpath d='M90 70 Q 100 55 110 70' fill='none' stroke='%238FA090' stroke-width='1' opacity='0.5'/%3E%3C/svg%3E");
+  }
+  .p-card:nth-child(4) .p-img::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect x='50' y='50' width='100' height='130' fill='%23E3D5C1'/%3E%3Crect x='50' y='50' width='100' height='18' fill='%238FA090' opacity='0.8'/%3E%3Crect x='58' y='80' width='84' height='92' fill='%23F9F7F4'/%3E%3Cpath d='M70 100 Q 100 85 130 100 Q 100 115 70 100Z' fill='%23BCC8BC' opacity='0.4'/%3E%3Cpath d='M70 125 L 130 125' stroke='%23E3D5C1' stroke-width='0.5'/%3E%3Cpath d='M70 135 L 120 135' stroke='%23E3D5C1' stroke-width='0.5'/%3E%3Cpath d='M70 145 L 125 145' stroke='%23E3D5C1' stroke-width='0.5'/%3E%3C/svg%3E");
+  }
+  .p-card:hover .p-img::before { transform: scale(1.06); }
+  .p-img .tag-new {
+    position: absolute;
+    top: 14px; left: 14px;
+    background: var(--charcoal);
+    color: white;
+    padding: 5px 12px;
+    font-size: 0.68rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .p-img .tag-sage {
+    position: absolute;
+    top: 14px; left: 14px;
+    background: var(--sage-deep);
+    color: white;
+    padding: 5px 12px;
+    font-size: 0.68rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .p-body {
+    padding: 22px 20px 24px;
+  }
+  .p-cat {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--smoke);
+    margin-bottom: 8px;
+  }
+  .p-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--charcoal);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .p-sub {
+    font-size: 0.82rem;
+    color: var(--smoke);
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+  .p-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px solid var(--ash);
+  }
+  .p-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    color: var(--charcoal);
+    font-weight: 500;
+  }
+  .p-price small {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--smoke);
+  }
+  .p-btn {
+    width: 32px; height: 32px;
+    border: 1px solid var(--ash);
+    background: transparent;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+  }
+  .p-btn:hover {
+    background: var(--sage-deep);
+    border-color: var(--sage-deep);
+    color: white;
+  }
+
+  .editorial {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 1280px;
+    margin: 0 auto 100px;
+    gap: 0;
+    min-height: 520px;
+  }
+  .edi-img {
+    background:
+      linear-gradient(135deg, rgba(188,200,188,0.2) 0%, transparent 50%),
+      var(--oak);
+    position: relative;
+    overflow: hidden;
+  }
+  .edi-img::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 500'%3E%3Crect width='500' height='500' fill='%23E3D5C1'/%3E%3Crect x='50' y='100' width='200' height='320' fill='%23FFFFFF' opacity='0.6'/%3E%3Crect x='60' y='110' width='180' height='300' fill='none' stroke='%23C9B497' stroke-width='1' opacity='0.5'/%3E%3Crect x='290' y='140' width='160' height='130' fill='%238FA090' opacity='0.5'/%3E%3Crect x='300' y='150' width='140' height='110' fill='%23FFFFFF' opacity='0.7'/%3E%3Crect x='290' y='300' width='160' height='130' fill='%23BCCAD4' opacity='0.5'/%3E%3Crect x='300' y='310' width='140' height='110' fill='%23FFFFFF' opacity='0.8'/%3E%3Cpath d='M100 200 Q 150 160 200 200 Q 150 230 100 200Z' fill='%23BCC8BC' opacity='0.5'/%3E%3Cpath d='M120 240 L 180 240' stroke='%23C9B497' stroke-width='0.5' opacity='0.5'/%3E%3Cpath d='M120 255 L 170 255' stroke='%23C9B497' stroke-width='0.5' opacity='0.5'/%3E%3C/svg%3E") center/cover;
+  }
+  .edi-text {
+    background: var(--frost);
+    padding: 80px 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .edi-text .label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--frost-deep);
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+  }
+  .edi-text h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--charcoal);
+    margin-bottom: 24px;
+    max-width: 400px;
+  }
+  .edi-text h3 em {
+    font-style: italic;
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    color: var(--frost-deep);
+  }
+  .edi-text p {
+    color: var(--graphite);
+    line-height: 1.9;
+    margin-bottom: 30px;
+    max-width: 420px;
+    font-size: 0.98rem;
+  }
+  .read-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--charcoal);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 400;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--charcoal);
+    width: fit-content;
+    transition: gap 0.3s ease;
+  }
+  .read-link:hover { gap: 18px; }
+
+  .hygge {
+    background: var(--sand);
+    padding: 100px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hygge::before, .hygge::after {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.5) 0%, transparent 70%);
+  }
+  .hygge::before { top: -100px; left: -80px; }
+  .hygge::after { bottom: -120px; right: -60px; }
+  .hygge-inner {
+    max-width: 620px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hygge .tag {
+    font-size: 0.78rem;
+    letter-spacing: 4px;
+    color: var(--sage-deep);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hygge h2 {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+    color: var(--charcoal);
+    line-height: 1.25;
+    margin-bottom: 24px;
+  }
+  .hygge p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    line-height: 1.9;
+    color: var(--graphite);
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+  .hygge .btn-primary { background: var(--sage-deep); }
+  .hygge .btn-primary:hover { background: var(--charcoal); }
+
+  footer {
+    background: var(--charcoal);
+    color: rgba(255,255,255,0.75);
+    padding: 80px 40px 30px;
+  }
+  .foot-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+    gap: 50px;
+    padding-bottom: 50px;
+  }
+  .foot-brand .logo {
+    color: white;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .foot-brand .logo em { color: var(--sage); }
+  .foot-brand p {
+    font-size: 0.88rem;
+    line-height: 1.9;
+    margin-bottom: 24px;
+    max-width: 340px;
+  }
+  .foot-social { display: flex; gap: 10px; }
+  .foot-social a {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    transition: all 0.3s;
+  }
+  .foot-social a:hover {
+    background: var(--sage-deep);
+    border-color: var(--sage-deep);
+    color: white;
+  }
+  .foot-col h5 {
+    font-size: 0.8rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: white;
+    font-weight: 400;
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .foot-col a, .foot-col p {
+    display: block;
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    padding: 5px 0;
+    font-size: 0.86rem;
+    line-height: 1.9;
+    transition: color 0.3s;
+  }
+  .foot-col a:hover { color: white; }
+  .news-letter p {
+    margin-bottom: 16px;
+  }
+  .news-form {
+    display: flex;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 4px;
+  }
+  .news-form input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 8px 0;
+    font-family: inherit;
+    font-size: 0.88rem;
+    outline: none;
+  }
+  .news-form input::placeholder { color: rgba(255,255,255,0.35); }
+  .news-form button {
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    letter-spacing: 1.5px;
+    font-size: 0.8rem;
+    padding: 0 8px;
+    transition: color 0.3s;
+  }
+  .news-form button:hover { color: var(--sage); }
+  .foot-bottom {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 1024px) {
+    .products { grid-template-columns: repeat(2, 1fr); }
+    .features-inner { grid-template-columns: repeat(2, 1fr); gap: 40px 20px; }
+    .feat { border-right: none; border-bottom: 1px solid var(--ash); padding-bottom: 30px; }
+    .feat:nth-child(3), .feat:nth-child(4) { border-bottom: none; }
+  }
+  @media (max-width: 820px) {
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 50px 30px; }
+    .editorial { grid-template-columns: 1fr; }
+    .edi-text { padding: 50px 30px; }
+    .foot-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+  @media (max-width: 560px) {
+    nav { padding: 20px; }
+    .container { padding: 0 20px; }
+    .products { grid-template-columns: 1fr; padding: 0 20px 60px; }
+    .foot-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="announce">
+    <em>New Winter Collection</em> · 冬日羊绒系列现已上线 · 全场满 ¥800 享包邮 · 使用优惠码 <em>HYGGE20</em> 立减 20%
+  </div>
+
+  <nav>
+    <div class="logo">LUMI<em>.</em></div>
+    <ul>
+      <li><a href="#">家居</a></li>
+      <li><a href="#">纺织品</a></li>
+      <li><a href="#">灯具</a></li>
+      <li><a href="#">灵感集</a></li>
+      <li><a href="#">关于我们</a></li>
+    </ul>
+    <div class="nav-icons">
+      <span>🔍</span>
+      <span>👤</span>
+      <span>🛒<span class="cart-count">3</span></span>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-text">
+      <div class="label">New · 2026 秋冬系列</div>
+      <h1>
+        在平凡的日子里
+        <span class="line-break">创造<em>温暖</em>的仪式</span>
+      </h1>
+      <p>LUMI 源自芬兰语「光」。我们相信，家的美好不在于奢华，而在于那些柔软的毛毯、温暖的杯盏、与木质家具上夕阳投下的光影。每一件产品都经过芬兰设计师与工匠用心打磨，只为让你拥有一个更舒适的家。</p>
+      <div class="hero-cta">
+        <a href="#" class="btn-primary">探索新品系列</a>
+        <a href="#" class="btn-ghost">观看品牌短片</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-tag">
+        <small>客户满意度</small>
+        <strong>4.9 / 5</strong>
+        <small>来自 12,800+ 真实评价</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="features-inner">
+      <div class="feat">
+        <div class="feat-icon">🌿</div>
+        <h4>可持续材料</h4>
+        <p>FSC 认证原木，GOTS 有机棉，无任何有害化学物质，每一件都可回收。</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🚚</div>
+        <h4>全球碳补偿配送</h4>
+        <p>与 DHL GoGreen 合作，每一份包裹都会实现碳中和，让你安心购物。</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🛋️</div>
+        <h4>30 天无忧体验</h4>
+        <p>不满意？免费上门取件，全额退款。我们对产品有信心，所以敢承诺。</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">💫</div>
+        <h4>5 年质保</h4>
+        <p>手工打造，坚固耐用。如果有问题，免费维修，是产品，更是伙伴。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <div class="eyebrow">— Selected —</div>
+    <h2>本季精选 · <em>Living Essentials</em></h2>
+    <div class="divider"></div>
+  </div>
+
+  <section class="products">
+    <div class="p-card">
+      <div class="p-img">
+        <span class="tag-new">新品</span>
+      </div>
+      <div class="p-body">
+        <div class="p-cat">Serving · 餐具</div>
+        <div class="p-name">Aura 陶瓷沙拉碗</div>
+        <div class="p-sub">丹麦陶艺师手工拉坯<br>哑光釉面，白橡木底座</div>
+        <div class="p-foot">
+          <span class="p-price">¥ 588</span>
+          <button class="p-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="p-card">
+      <div class="p-img">
+        <span class="tag-sage">限量</span>
+      </div>
+      <div class="p-body">
+        <div class="p-cat">Decor · 装饰</div>
+        <div class="p-name">Nordic 实木相框组合</div>
+        <div class="p-sub">白橡木 + 白杨木<br>四件套 · 可自由悬挂</div>
+        <div class="p-foot">
+          <span class="p-price">¥ 428</span>
+          <button class="p-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="p-card">
+      <div class="p-img">
+      </div>
+      <div class="p-body">
+        <div class="p-cat">Lighting · 灯具</div>
+        <div class="p-name">Fjord 雾蓝玻璃花瓶</div>
+        <div class="p-sub">瑞典斯莫兰手工吹制<br>可做花器或装饰摆件</div>
+        <div class="p-foot">
+          <span class="p-price">¥ 348</span>
+          <button class="p-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="p-card">
+      <div class="p-img">
+        <span class="tag-new">新品</span>
+      </div>
+      <div class="p-body">
+        <div class="p-cat">Stationery · 文房</div>
+        <div class="p-name">Väder 皮革笔记本</div>
+        <div class="p-sub">瑞典植鞣牛皮封面<br>道林纸内页 192 页</div>
+        <div class="p-foot">
+          <span class="p-price">¥ 268</span>
+          <button class="p-btn">+</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial">
+    <div class="edi-img"></div>
+    <div class="edi-text">
+      <div class="label">· Journal 012 ·</div>
+      <h3>Hygge 的生活：<em>与所爱之物</em><br>一起慢慢变老</h3>
+      <p>丹麦语里有一个词叫 Hygge，大约翻译为「与亲密之人共度的舒适时光」。它不需要昂贵的东西——一盏暖色的灯，一杯热茶，一双柔软的羊毛袜，就能让冬夜变得温柔。本期我们采访了三位生活在赫尔辛基的 LUMI 用户，聊聊他们如何在 30 平米的公寓里，创造自己的 Hygge 角落。</p>
+      <a href="#" class="read-link">阅读全文 <span>→</span></a>
+    </div>
+  </section>
+
+  <section class="hygge">
+    <div class="hygge-inner">
+      <div class="tag">Newsletter · 灵感订阅</div>
+      <h2>让每一个清晨<br>都带着温柔的光</h2>
+      <p>订阅我们的双周通讯，你将收到新品预览、北欧室内设计灵感、慢生活指南。<br>我们承诺：不发广告，每一封都是我们精心写下的。</p>
+      <div style="max-width: 440px; margin: 0 auto; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+        <input type="email" placeholder="你的邮箱地址" style="flex: 1; min-width: 220px; padding: 15px 20px; border: 1px solid var(--ash); background: white; font-family: inherit; font-size: 0.9rem; outline: none; color: var(--graphite);">
+        <button class="btn-primary">订阅</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo">LUMI<em>.</em></div>
+        <p>一间以「光」命名的北欧生活方式店。我们把芬兰式的慢节奏、自然色系、与功能性设计，打包送到你家门口。</p>
+        <div class="foot-social">
+          <a href="#">IG</a>
+          <a href="#">PIN</a>
+          <a href="#">YT</a>
+          <a href="#">WB</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>产品分类</h5>
+        <a href="#">客厅家具</a>
+        <a href="#">卧室纺织</a>
+        <a href="#">厨房器皿</a>
+        <a href="#">灯具灯饰</a>
+        <a href="#">儿童房</a>
+      </div>
+      <div class="foot-col">
+        <h5>客户服务</h5>
+        <a href="#">配送与时效</a>
+        <a href="#">30天无忧退货</a>
+        <a href="#">组装与保养</a>
+        <a href="#">常问问题</a>
+        <a href="#">联系客服</a>
+      </div>
+      <div class="foot-col news-letter">
+        <h5>中国体验店</h5>
+        <p>上海市徐汇区安福路 201 号· 营业时间 10:00-22:00<br>北京市朝阳区三里屯太古里北区 · 营业时间 10:00-22:00</p>
+        <div class="news-form">
+          <input type="email" placeholder="邮件订阅">
+          <button>订阅 →</button>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 LUMI Living Oy. Designed in Helsinki · Made with care.</span>
+      <span style="display: flex; gap: 18px;">
+        <a href="#" style="color: inherit; text-decoration: none;">隐私政策</a>
+        <a href="#" style="color: inherit; text-decoration: none;">服务条款</a>
+        <a href="#" style="color: inherit; text-decoration: none;">沪ICP备20260000号</a>
+      </span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  document.querySelectorAll('.p-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      this.style.background = 'var(--sage-deep)';
+      this.style.color = 'white';
+      this.style.borderColor = 'var(--sage-deep)';
+      this.innerHTML = '✓';
+      const cartCount = document.querySelector('.cart-count');
+      if (cartCount) {
+        const n = parseInt(cartCount.textContent);
+        cartCount.textContent = n + 1;
+        cartCount.style.transform = 'scale(1.2)';
+        setTimeout(() => cartCount.style.transform = '', 300);
+      }
+      setTimeout(() => {
+        this.innerHTML = '+';
+        this.style.background = '';
+        this.style.color = '';
+        this.style.borderColor = '';
+      }, 1400);
+    });
+  });
+
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.p-card, .feat, .edi-text, .edi-img, .hygge-inner').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 1s cubic-bezier(.22,1,.36,1), transform 1s cubic-bezier(.22,1,.36,1)';
+    fadeObserver.observe(el);
+  });
+
+  document.querySelectorAll('.news-form button, .hygge .btn-primary').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const input = this.parentElement.querySelector('input') || this.previousElementSibling;
+      if (input && input.value && input.value.includes('@')) {
+        const originalText = this.textContent;
+        this.textContent = '✓ 订阅成功';
+        this.style.background = 'var(--sage-deep)';
+        if (input) input.value = '';
+        setTimeout(() => {
+          this.textContent = originalText;
+          this.style.background = '';
+        }, 2500);
+      } else if (input) {
+        input.style.borderColor = '#CC7A7A';
+        setTimeout(() => input.style.borderColor = '', 1500);
+      }
+    });
+  });
+
+  let lastScroll = 0;
+  const navEl = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y > lastScroll && y > 120) {
+      navEl.style.transform = 'translateY(-100%)';
+    } else {
+      navEl.style.transform = 'translateY(0)';
+    }
+    navEl.style.transition = 'transform 0.4s ease';
+    lastScroll = y;
+  });
+</script>
+
+</body>
+</html>

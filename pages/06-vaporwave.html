@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ＡＥＳＴＨＥＴＩＣ 唱片公司 | 蒸汽波音乐商店</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Monoton&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'VT323', monospace;
+    background: linear-gradient(180deg, #ff71ce 0%, #01cdfe 50%, #ff71ce 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #fff;
+  }
+  .sun {
+    position: fixed;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(180deg, #ffd319 0%, #ff2975 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 60px rgba(255, 41, 117, 0.6);
+    z-index: 0;
+  }
+  .sun::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 8px,
+      #1a0a2e 8px,
+      #1a0a2e 16px
+    );
+    border-radius: 0 0 150px 150px;
+  }
+  .grid-floor {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 45vh;
+    background-image:
+      linear-gradient(#05ffa1 2px, transparent 2px),
+      linear-gradient(90deg, #05ffa1 2px, transparent 2px);
+    background-size: 60px 60px;
+    transform: perspective(400px) rotateX(60deg);
+    transform-origin: top;
+    z-index: 0;
+    animation: gridMove 3s linear infinite;
+  }
+  @keyframes gridMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 60px; }
+  }
+  .content {
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  header {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+  }
+  header h1 {
+    font-family: 'Monoton', cursive;
+    font-size: clamp(2rem, 6vw, 5rem);
+    color: #fff;
+    text-shadow: 4px 4px 0 #ff2975, 8px 8px 0 #01cdfe;
+    letter-spacing: 6px;
+    animation: glitch 3s infinite;
+  }
+  @keyframes glitch {
+    0%, 90%, 100% { transform: translate(0); }
+    92% { transform: translate(-3px, 2px); }
+    94% { transform: translate(3px, -2px); }
+    96% { transform: translate(-2px, -1px); }
+  }
+  header p {
+    font-family: 'ZCOOL KuaiLe', sans-serif;
+    font-size: 1.5rem;
+    color: #fff;
+    text-shadow: 2px 2px 0 #05ffa1;
+    margin-top: 1rem;
+    letter-spacing: 4px;
+  }
+  .win95-window {
+    background: #c0c0c0;
+    border: 3px solid;
+    border-color: #fff #000 #000 #fff;
+    box-shadow: 6px 6px 0 rgba(0,0,0,0.3);
+    margin: 2rem auto;
+    max-width: 700px;
+  }
+  .win95-titlebar {
+    background: linear-gradient(90deg, #000080, #1084d0);
+    color: #fff;
+    padding: 4px 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.3rem;
+  }
+  .win95-buttons { display: flex; gap: 3px; }
+  .win95-btn {
+    width: 22px; height: 22px;
+    background: #c0c0c0;
+    border: 2px solid;
+    border-color: #fff #000 #000 #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #000;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .win95-body {
+    padding: 1.5rem;
+    color: #000;
+  }
+  .statue-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  .statue-card {
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid #05ffa1;
+    padding: 1.5rem;
+    width: 220px;
+    text-align: center;
+    backdrop-filter: blur(4px);
+    transition: transform 0.3s;
+  }
+  .statue-card:hover {
+    transform: translateY(-10px) scale(1.05);
+  }
+  .statue-emoji {
+    font-size: 5rem;
+    filter: drop-shadow(0 0 10px #ff2975);
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  .statue-card h3 {
+    font-size: 1.8rem;
+    margin: 0.8rem 0;
+    color: #ffd319;
+    text-shadow: 2px 2px 0 #ff2975;
+  }
+  .statue-card p { font-size: 1.2rem; color: #fff; line-height: 1.4; }
+  .statue-card .price {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.5rem 1.5rem;
+    background: #ff2975;
+    color: #fff;
+    font-size: 1.5rem;
+    text-shadow: 1px 1px 0 #000;
+  }
+  .product-section {
+    background: rgba(26, 10, 46, 0.7);
+    border: 3px dashed #05ffa1;
+    padding: 2rem;
+    margin: 2rem 0;
+  }
+  .product-section h2 {
+    font-family: 'Monoton', cursive;
+    font-size: 2.5rem;
+    text-align: center;
+    color: #ffd319;
+    text-shadow: 3px 3px 0 #ff2975;
+    margin-bottom: 1.5rem;
+  }
+  .album-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+  .album {
+    background: linear-gradient(135deg, #ff71ce, #01cdfe);
+    padding: 1.5rem;
+    border: 3px solid #fff;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .album:hover {
+    transform: rotate(-2deg) scale(1.03);
+    box-shadow: 0 10px 30px rgba(255, 41, 117, 0.5);
+  }
+  .album-cover {
+    width: 100%;
+    aspect-ratio: 1;
+    background: linear-gradient(45deg, #ff2975, #05ffa1, #ffd319);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    border: 2px solid #fff;
+  }
+  .album h4 { font-size: 1.6rem; color: #fff; text-shadow: 2px 2px 0 #000; }
+  .album h5 { font-size: 1.2rem; color: #ffd319; margin: 0.3rem 0; }
+  .album p { font-size: 1.1rem; color: #fff; }
+  footer {
+    text-align: center;
+    padding: 3rem 1rem;
+    font-size: 1.4rem;
+    color: #fff;
+    text-shadow: 2px 2px 0 #ff2975;
+  }
+  @media (max-width: 600px) {
+    .sun { width: 200px; height: 200px; }
+    .statue-card { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="sun"></div>
+<div class="grid-floor"></div>
+<div class="content">
+  <header>
+    <h1>ＡＥＳＴＨＥＴＩＣ</h1>
+    <p>♔ 蒸 汽 波 唱 片 公 司 ♔ 成 立 于 1 9 8 4 ♔</p>
+  </header>
+
+  <div class="win95-window">
+    <div class="win95-titlebar">
+      <span>📀 欢迎来到Aesthetic Records - 蒸汽波音乐天堂.exe</span>
+      <div class="win95-buttons">
+        <div class="win95-btn">_</div>
+        <div class="win95-btn">□</div>
+        <div class="win95-btn">✕</div>
+      </div>
+    </div>
+    <div class="win95-body">
+      <p style="font-size:1.4rem; line-height:1.6;">
+        ✨ 欢迎来到 <b>ＡＥＳＴＨＥＴＩＣ 唱片公司</b>！我们致力于挖掘80年代复古灵感，
+        用现代技术重塑那个黄金年代的声音。从日落地平线到霓虹都市，
+        每一张唱片都是一次穿越时空的旅行。<br><br>
+        🎵 当前促销：<span style="color:#ff0000; font-weight:bold;">全场黑胶唱片 8.4折</span>，
+        满300元包邮，赠送限量版荧光贴纸！
+      </p>
+    </div>
+  </div>
+
+  <div class="statue-container">
+    <div class="statue-card">
+      <div class="statue-emoji">🏛️</div>
+      <h3>大卫系列</h3>
+      <p>经典米开朗基罗雕塑灵感，粉紫色调重制，永恒的美学典范</p>
+      <span class="price">¥198</span>
+    </div>
+    <div class="statue-card">
+      <div class="statue-emoji" style="animation-delay:-1s;">🗿</div>
+      <h3>维纳斯系列</h3>
+      <p>爱与美的女神化身，赛博朋克配色，每一处细节都令人窒息</p>
+      <span class="price">¥258</span>
+    </div>
+    <div class="statue-card">
+      <div class="statue-emoji" style="animation-delay:-2s;">⚱️</div>
+      <h3>古董陶罐</h3>
+      <p>古希腊陶罐复刻，内置USB蓝牙音箱，艺术与科技的完美融合</p>
+      <span class="price">¥388</span>
+    </div>
+  </div>
+
+  <section class="product-section">
+    <h2>✦ 今 日 推 荐 唱 片 ✦</h2>
+    <div class="album-list">
+      <div class="album" onclick="playTrack('Sunset Boulevard')">
+        <div class="album-cover">🌅</div>
+        <h4>Sunset Boulevard</h4>
+        <h5>BY: ＤＪ ＰＡＣＩＦＩＣ</h5>
+        <p>12首加州日落慢歌 | 45分钟</p>
+      </div>
+      <div class="album" onclick="playTrack('Neon Dreams')">
+        <div class="album-cover">🌆</div>
+        <h4>Neon Dreams</h4>
+        <h5>BY: ＭＩＤＮＩＧＨＴ</h5>
+        <p>10首东京夜曲 | 38分钟</p>
+      </div>
+      <div class="album" onclick="playTrack('Plaza Nights')">
+        <div class="album-cover">🏙️</div>
+        <h4>Plaza Nights</h4>
+        <h5>BY: サンセット</h5>
+        <p>8首购物广场氛围 | 52分钟</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 1984-20XX ＡＥＳＴＨＥＴＩＣ ＲＥＣＯＲＤＳ ♔ 保留所有权利</p>
+    <p style="margin-top:1rem;">☎ 联系电话：010-8888-1984 &nbsp; ✉ 邮箱：vapor@aesthetic.moe</p>
+  </footer>
+</div>
+<script>
+  function playTrack(name) {
+    alert('🎵 正在播放：「' + name + '」\n\n请戴上耳机，享受蒸汽波之旅...');
+  }
+  document.querySelectorAll('.win95-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.textContent === '✕') alert('别关我呀~ 还有更多好音乐呢！');
+    });
+  });
+</script>
+</body>
+</html>

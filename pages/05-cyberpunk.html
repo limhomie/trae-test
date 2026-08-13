@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEON//SYNDROME — 2087 神经接入终端</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --neon-purple: #b829dd;
+    --neon-cyan: #00f0ff;
+    --neon-pink: #ff2a6d;
+    --neon-yellow: #faff00;
+    --dark-bg: #0a0a0f;
+    --darker-bg: #05050a;
+    --grid-color: rgba(0, 240, 255, 0.08);
+  }
+  html, body {
+    background: var(--dark-bg);
+    color: #e0e0ff;
+    font-family: 'Share Tech Mono', 'Consolas', monospace;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 240, 255, 0.03) 2px,
+        rgba(0, 240, 255, 0.03) 4px
+      );
+    pointer-events: none;
+    z-index: 9999;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.5) 100%);
+    pointer-events: none;
+    z-index: 9998;
+  }
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 40px 40px;
+    perspective: 600px;
+    z-index: -1;
+    animation: grid-move 12s linear infinite;
+  }
+  @keyframes grid-move {
+    0% { background-position: 0 0; }
+    100% { background-position: 40px 40px; }
+  }
+  .top-status-bar {
+    background: rgba(5, 5, 10, 0.95);
+    border-bottom: 1px solid var(--neon-cyan);
+    padding: 6px 20px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    position: relative;
+  }
+  .top-status-bar::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -1px; height: 1px;
+    background: var(--neon-cyan);
+    box-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+    animation: flicker-bar 4s infinite;
+  }
+  @keyframes flicker-bar {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+    20%, 24%, 55% { opacity: 0.3; }
+  }
+  .status-left span, .status-right span { margin-right: 18px; }
+  .status-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: #00ff88;
+    border-radius: 50%;
+    margin-right: 6px;
+    box-shadow: 0 0 8px #00ff88;
+    animation: pulse-dot 1.2s infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 10, 15, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(184, 41, 221, 0.5);
+    padding: 14px 30px;
+  }
+  .nav-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .brand {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 24px;
+    letter-spacing: 4px;
+    color: var(--neon-cyan);
+    text-shadow:
+      0 0 8px var(--neon-cyan),
+      0 0 16px var(--neon-cyan),
+      0 0 32px rgba(0, 240, 255, 0.5);
+  }
+  .brand span {
+    color: var(--neon-pink);
+    text-shadow:
+      0 0 8px var(--neon-pink),
+      0 0 16px var(--neon-pink);
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #bbb;
+    text-decoration: none;
+    text-transform: uppercase;
+    padding: 6px 4px;
+    border-bottom: 1px solid transparent;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .nav-links a:hover {
+    color: var(--neon-cyan);
+    border-color: var(--neon-cyan);
+    text-shadow: 0 0 8px var(--neon-cyan);
+  }
+  .hero {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 30px 120px;
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 20%; left: 10%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(184,41,221,0.4) 0%, transparent 70%);
+    filter: blur(60px);
+    z-index: -1;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 10%; right: 10%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,240,255,0.3) 0%, transparent 70%);
+    filter: blur(80px);
+    z-index: -1;
+  }
+  .hero-tag {
+    font-size: 13px;
+    letter-spacing: 6px;
+    color: var(--neon-pink);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    display: inline-block;
+    border-left: 3px solid var(--neon-pink);
+    padding-left: 14px;
+    text-shadow: 0 0 10px var(--neon-pink);
+  }
+  .hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(42px, 9vw, 110px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2px;
+    margin-bottom: 36px;
+    position: relative;
+  }
+  .glitch-text {
+    position: relative;
+    display: inline-block;
+    color: var(--neon-cyan);
+    text-shadow:
+      0 0 10px var(--neon-cyan),
+      0 0 20px var(--neon-cyan),
+      0 0 40px rgba(0,240,255,0.6);
+    animation: glitch 3s infinite;
+  }
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+  }
+  .glitch-text::before {
+    color: var(--neon-pink);
+    z-index: -1;
+    animation: glitch-top 2.5s infinite;
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+  }
+  .glitch-text::after {
+    color: var(--neon-yellow);
+    z-index: -2;
+    animation: glitch-bottom 2.8s infinite;
+    clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+  }
+  @keyframes glitch {
+    0%, 92%, 100% { transform: translate(0); }
+    94% { transform: translate(-2px, 1px); }
+    96% { transform: translate(2px, -1px); }
+    98% { transform: translate(-1px, 2px); }
+  }
+  @keyframes glitch-top {
+    0%, 94%, 100% { transform: translate(0); opacity: 0.8; }
+    95% { transform: translate(-4px, -2px); }
+    97% { transform: translate(4px, 2px); }
+  }
+  @keyframes glitch-bottom {
+    0%, 92%, 100% { transform: translate(0); opacity: 0.8; }
+    93% { transform: translate(3px, 2px); }
+    99% { transform: translate(-3px, -2px); }
+  }
+  .hero h1 .subtitle-line {
+    display: block;
+    font-size: 0.4em;
+    font-weight: 600;
+    letter-spacing: 10px;
+    margin-top: 20px;
+    color: #fff;
+    opacity: 0.9;
+  }
+  .hero-description {
+    font-size: 18px;
+    max-width: 640px;
+    margin-bottom: 44px;
+    color: #aac;
+    border-left: 2px solid var(--neon-purple);
+    padding-left: 20px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+  }
+  .neon-btn {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 3px;
+    padding: 16px 36px;
+    background: transparent;
+    color: var(--neon-cyan);
+    border: 2px solid var(--neon-cyan);
+    cursor: pointer;
+    position: relative;
+    text-decoration: none;
+    display: inline-block;
+    overflow: hidden;
+    transition: all 0.3s;
+    text-transform: uppercase;
+  }
+  .neon-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--neon-cyan);
+    transform: translateX(-101%);
+    transition: transform 0.3s;
+    z-index: -1;
+  }
+  .neon-btn:hover {
+    color: #000;
+    box-shadow:
+      0 0 16px var(--neon-cyan),
+      0 0 32px rgba(0, 240, 255, 0.5),
+      inset 0 0 16px rgba(0, 240, 255, 0.3);
+  }
+  .neon-btn:hover::before {
+    transform: translateX(0);
+  }
+  .neon-btn.pink {
+    color: var(--neon-pink);
+    border-color: var(--neon-pink);
+  }
+  .neon-btn.pink::before {
+    background: var(--neon-pink);
+  }
+  .neon-btn.pink:hover {
+    color: #fff;
+    box-shadow:
+      0 0 16px var(--neon-pink),
+      0 0 32px rgba(255, 42, 109, 0.5),
+      inset 0 0 16px rgba(255, 42, 109, 0.3);
+  }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2px;
+    max-width: 900px;
+    border: 1px solid rgba(0, 240, 255, 0.3);
+  }
+  .stat-box {
+    background: rgba(0, 240, 255, 0.05);
+    padding: 24px;
+    border-right: 1px solid rgba(0, 240, 255, 0.2);
+  }
+  .stat-box:last-child { border-right: none; }
+  .stat-number {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 32px;
+    color: var(--neon-yellow);
+    text-shadow: 0 0 12px rgba(250, 255, 0, 0.5);
+    letter-spacing: 1px;
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #88a;
+    margin-top: 6px;
+  }
+  .products-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 100px 30px;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+  .section-tag {
+    font-size: 12px;
+    letter-spacing: 6px;
+    color: var(--neon-purple);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    text-shadow: 0 0 8px var(--neon-purple);
+  }
+  .section-header h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(32px, 5vw, 56px);
+    color: #fff;
+    letter-spacing: 2px;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+  }
+  .product-card {
+    background: linear-gradient(145deg, rgba(20, 20, 40, 0.8), rgba(10, 10, 20, 0.9));
+    border: 1px solid rgba(184, 41, 221, 0.3);
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon-purple), var(--neon-cyan), transparent);
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--neon-cyan);
+    box-shadow:
+      0 10px 40px rgba(0, 240, 255, 0.15),
+      0 0 30px rgba(184, 41, 221, 0.1);
+  }
+  .product-code {
+    font-family: 'VT323', monospace;
+    font-size: 16px;
+    color: var(--neon-cyan);
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .product-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+  }
+  .product-card p {
+    color: #99a;
+    margin-bottom: 24px;
+    font-size: 14px;
+  }
+  .product-specs {
+    list-style: none;
+    margin-bottom: 24px;
+    padding-top: 20px;
+    border-top: 1px dashed rgba(255,255,255,0.1);
+  }
+  .product-specs li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    padding: 5px 0;
+  }
+  .product-specs li span:first-child {
+    color: #778;
+  }
+  .product-specs li span:last-child {
+    color: var(--neon-cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+  }
+  .product-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(184, 41, 221, 0.3);
+  }
+  .price {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    color: var(--neon-yellow);
+    text-shadow: 0 0 10px rgba(250, 255, 0, 0.4);
+  }
+  .buy-btn {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid var(--neon-pink);
+    color: var(--neon-pink);
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .buy-btn:hover {
+    background: var(--neon-pink);
+    color: #fff;
+    box-shadow: 0 0 16px var(--neon-pink);
+  }
+  .terminal-section {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 0 30px;
+  }
+  .terminal {
+    background: #000;
+    border: 1px solid var(--neon-green, #00ff88);
+    box-shadow: 0 0 30px rgba(0, 255, 136, 0.15);
+    overflow: hidden;
+  }
+  .terminal-header {
+    background: linear-gradient(90deg, rgba(0,255,136,0.15), transparent);
+    border-bottom: 1px solid rgba(0,255,136,0.3);
+    padding: 10px 18px;
+    font-size: 13px;
+    color: #00ff88;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .terminal-dots span {
+    display: inline-block;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    margin-left: 6px;
+  }
+  .terminal-dots span:nth-child(1) { background: #ff4444; }
+  .terminal-dots span:nth-child(2) { background: #ffaa00; }
+  .terminal-dots span:nth-child(3) { background: #00ff88; }
+  .terminal-body {
+    padding: 20px;
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    color: #00ff88;
+    min-height: 280px;
+    text-shadow: 0 0 6px rgba(0,255,136,0.4);
+  }
+  .cmd-line { margin-bottom: 6px; }
+  .prompt { color: var(--neon-pink); }
+  .cmd-output { color: #aaf; margin-left: 2px; }
+  .warning { color: var(--neon-yellow); }
+  .cursor {
+    display: inline-block;
+    width: 10px; height: 18px;
+    background: #00ff88;
+    vertical-align: text-bottom;
+    animation: blink-cursor 1s steps(2) infinite;
+  }
+  @keyframes blink-cursor {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  footer {
+    background: var(--darker-bg);
+    border-top: 1px solid rgba(184, 41, 221, 0.4);
+    padding: 60px 30px 30px;
+    margin-top: 100px;
+    position: relative;
+  }
+  footer::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon-purple), var(--neon-pink), var(--neon-cyan), transparent);
+  }
+  .footer-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+    margin-bottom: 50px;
+  }
+  .footer-col h5 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--neon-cyan);
+    margin-bottom: 20px;
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+  }
+  .footer-col p, .footer-col li {
+    color: #778;
+    font-size: 13px;
+    margin-bottom: 10px;
+    list-style: none;
+  }
+  .footer-col a {
+    color: #aac;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover {
+    color: var(--neon-pink);
+  }
+  .copyright-bar {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 24px;
+    border-top: 1px dashed rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: #556;
+    font-family: 'VT323', monospace;
+  }
+  @media (max-width: 768px) {
+    .top-status-bar { font-size: 10px; padding: 6px 12px; }
+    .top-status-bar span { margin-right: 8px; }
+    nav { padding: 12px 16px; }
+    .hero { padding: 50px 20px 80px; }
+    .products-section, .terminal-section { padding-left: 20px; padding-right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<div class="top-status-bar">
+  <div class="status-left">
+    <span><span class="status-dot"></span>NEURAL_LINK: STABLE</span>
+    <span>UPTIME: 142D 07H</span>
+    <span>NODES: 847,291</span>
+  </div>
+  <div class="status-right">
+    <span>USER_ID: #X-4729-K</span>
+    <span>CLEARANCE: LEVEL_3</span>
+    <span>LOCATION: NEO-SHANGHAI // SECTOR-7</span>
+    <span id="clock">2087.04.15 // 23:47:12</span>
+  </div>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">NEON<span>//</span>SYNDROME</div>
+    <ul class="nav-links">
+      <li><a href="#products">神经植入</a></li>
+      <li><a href="#products">义体升级</a></li>
+      <li><a href="#products">合成器官</a></li>
+      <li><a href="#terminal">系统终端</a></li>
+      <li><a href="#">黑市商城</a></li>
+      <li><a href="#">企业客户</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <span class="hero-tag">▌ 2087 Q2 新品发布 // RESTRICTED ACCESS</span>
+  <h1>
+    <span class="glitch-text" data-text="超越肉身。">超越肉身。</span><br>
+    <span class="glitch-text" data-text="重新定义。" style="animation-delay:0.2s;">重新定义。</span>
+    <span class="subtitle-line">HUMAN 2.0 — UPGRADE NOW</span>
+  </h1>
+  <p class="hero-description">
+    第七代神经接口已上线。2.4 毫秒反应延迟，1024 通道并发，兼容全部主流军用级义体。
+    从数据之海到现实战场，无缝切换。本周注册即享免费的人格备份服务。
+  </p>
+  <div class="hero-actions">
+    <a href="#products" class="neon-btn">立即接入 →</a>
+    <a href="#terminal" class="neon-btn pink">运行诊断</a>
+  </div>
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-number">28.4M</div>
+      <div class="stat-label">已接入用户</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">99.97%</div>
+      <div class="stat-label">神经同步率</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">2.4ms</div>
+      <div class="stat-label">反应延迟</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">0</div>
+      <div class="stat-label">记忆丢失事故</div>
+    </div>
+  </div>
+</section>
+
+<section class="products-section" id="products">
+  <div class="section-header">
+    <div class="section-tag">▌ PRODUCT CATALOG // 产品目录</div>
+    <h2>神经植入 · 义体 · 合成器官</h2>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-code">// NS-7X CHROMA</div>
+      <h3>七彩视觉增强模块</h3>
+      <p>红外线夜视 + 12 倍光学变焦 + 热成像 + AR 投影叠加。支持录制 4K 240fps 视觉记忆。</p>
+      <ul class="product-specs">
+        <li><span>接入端口</span><span>OCCIPITAL_L / R</span></li>
+        <li><span>延迟</span><span>1.8 ms</span></li>
+        <li><span>续航</span><span>72 小时</span></li>
+        <li><span>质保</span><span>24 个月</span></li>
+      </ul>
+      <div class="product-price">
+        <span class="price">¥ 48,800</span>
+        <button class="buy-btn" onclick="addToCart('NS-7X')">加入购物车</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-code">// NEURA-LINK CORE</div>
+      <h3>第七代神经核心</h3>
+      <p>1024 通道双向脑机接口。直接接入海马体，可扩展外部记忆库。支持人格云备份。</p>
+      <ul class="product-specs">
+        <li><span>接入端口</span><span>CORTEX_A1 - A8</span></li>
+        <li><span>带宽</span><span>4.2 Tbps</span></li>
+        <li><span>散热</span><span>主动液冷</span></li>
+        <li><span>兼容性</span><span>所有义体</span></li>
+      </ul>
+      <div class="product-price">
+        <span class="price">¥ 128,000</span>
+        <button class="buy-btn" onclick="addToCart('NEURA-7')">加入购物车</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-code">// KINETIC-ARM MK3</div>
+      <h3>军用级动力手臂</h3>
+      <p>液压驱动，最大举力 800kg。内置碳纤维刀刃与 EMP 脉冲发生器。夜城地下拳击赛标配。</p>
+      <ul class="product-specs">
+        <li><span>接入端口</span><span>SHOULDER_BRACHIAL</span></li>
+        <li><span>输出</span><span>12,000 PSI</span></li>
+        <li><span>质量</span><span>3.8 kg</span></li>
+        <li><span>材质</span><span>钛合金+碳纳米</span></li>
+      </ul>
+      <div class="product-price">
+        <span class="price">¥ 92,500</span>
+        <button class="buy-btn" onclick="addToCart('MK3-ARM')">加入购物车</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-code">// AURA-SOUND 5.1</div>
+      <h3>全频听觉增强</h3>
+      <p>次声波到超声波全覆盖。方向定位精度 ±1°。内置白噪音发生器与声波攻击防御。</p>
+      <ul class="product-specs">
+        <li><span>接入端口</span><span>COCHLEA_L / R</span></li>
+        <li><span>频率范围</span><span>2Hz - 120kHz</span></li>
+        <li><span>降噪</span><span>-52 dB</span></li>
+        <li><span>续航</span><span>2 周</span></li>
+      </ul>
+      <div class="product-price">
+        <span class="price">¥ 36,200</span>
+        <button class="buy-btn" onclick="addToCart('AURA-5')">加入购物车</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-code">// SYNTH-HEART PRO</div>
+      <h3>合成心脏 专业版</h3>
+      <p>三倍泵送能力。可承受血液中 30% 纳米机器人浓度。紧急模式下可临时超频至 400 BPM。</p>
+      <ul class="product-specs">
+        <li><span>接入端口</span><span>INTEGRATED</span></li>
+        <li><span>输出</span><span>3x 常人</span></li>
+        <li><span>质保</span><span>终身</span></li>
+        <li><span>认证</span><span>MIL-SPEC +</span></li>
+      </ul>
+      <div class="product-price">
+        <span class="price">¥ 256,000</span>
+        <button class="buy-btn" onclick="addToCart('HEART-PRO')">加入购物车</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-code">// GHOST-CLOAK</div>
+      <h3>光学隐身皮肤层</h3>
+      <p>自适应拟态变色，静态下 99.8% 视觉隐身。对红外与热成像同样有效。（限民用版本）</p>
+      <ul class="product-specs">
+        <li><span>覆盖面积</span><span>全身 95%</span></li>
+        <li><span>厚度</span><span>0.4 mm</span></li>
+        <li><span>能耗</span><span>极低</span></li>
+        <li><span>响应</span><span>0.1 ms</span></li>
+      </ul>
+      <div class="product-price">
+        <span class="price">¥ 388,000</span>
+        <button class="buy-btn" onclick="addToCart('CLOAK-G')">加入购物车</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="terminal-section" id="terminal">
+  <div class="terminal">
+    <div class="terminal-header">
+      <span>root@neon-syndrome:~ // 系统诊断终端 v7.2</span>
+      <div class="terminal-dots"><span></span><span></span><span></span></div>
+    </div>
+    <div class="terminal-body" id="term-body">
+      <div class="cmd-line"><span class="prompt">neon@Sector7:~$</span> run diagnostic --full</div>
+      <div class="cmd-output">Initializing NEURA-SCAN v7.2 ...</div>
+      <div class="cmd-output">Connecting to CORTEX_A1 ... <span style="color:#00ff88;">OK</span></div>
+      <div class="cmd-output">Checking neural integrity ... <span style="color:#00ff88;">98.7% STABLE</span></div>
+      <div class="cmd-output">Checking memory sectors (S1-S4096) ... <span style="color:#00ff88;">OK</span></div>
+      <div class="warning">⚠ WARNING: Sector 1847 corrupted fragment detected</div>
+      <div class="cmd-output">Attempting repair ... <span style="color:#00ff88;">SUCCESS</span></div>
+      <div class="cmd-output">Motor functions test ... <span style="color:#00ff88;">PASSED</span></div>
+      <div class="cmd-output">Optical feed (NS-7X) ... <span style="color:#00ff88;">LINK OK</span></div>
+      <div class="cmd-output">Auditory module (AURA-5.1) ... <span style="color:#00ff88;">LINK OK</span></div>
+      <div class="cmd-output">Synth-Heart blood oxygen ... <span style="color:#00ff88;">99% NOMINAL</span></div>
+      <div class="cmd-output" style="color:var(--neon-cyan);">==========================================</div>
+      <div class="cmd-output" style="color:var(--neon-yellow);">DIAGNOSTIC COMPLETE. STATUS: FULLY OPERATIONAL</div>
+      <div class="cmd-output" style="color:var(--neon-cyan);">==========================================</div>
+      <div class="cmd-line"><span class="prompt">neon@Sector7:~$</span> <span class="cursor"></span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h5>NEON//SYNDROME</h5>
+      <p>2077 年成立于新上海 Sector-7。</p>
+      <p>人类改造科技领域先行者。</p>
+      <p>口号：超越肉体，抵达无限。</p>
+    </div>
+    <div class="footer-col">
+      <h5>产品列表</h5>
+      <ul>
+        <li><a href="#">神经接口系列</a></li>
+        <li><a href="#">感官增强模块</a></li>
+        <li><a href="#">动力义体系列</a></li>
+        <li><a href="#">合成内脏器官</a></li>
+        <li><a href="#">外骨骼套装</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>企业合作</h5>
+      <ul>
+        <li><a href="#">荒阪工业（Tier-1 合约）</a></li>
+        <li><a href="#">军用技术出口许可</a></li>
+        <li><a href="#">安保承包商方案</a></li>
+        <li><a href="#">企业级人格备份</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>联系方式</h5>
+      <ul>
+        <li>📍 新上海 Sector-7 绯色塔 47F</li>
+        <li>📞 加密热线: +86-400-NEURAL-7</li>
+        <li>📡 卫星频段: 7.421 GHz</li>
+        <li>💬 黑市频道: DARKNET/#NS-7</li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright-bar">
+    <div>© 2077-2087 NEON//SYNDROME CORP. 保留所有改造权利。</div>
+    <div>WARNING: 神经植入可能导致人格分裂 / 记忆篡改 / 赛博精神病。请阅读风险告知书。</div>
+    <div>// LICENSE: CORP-TIER-3 // HASH: 0xA7B2F9...</div>
+  </div>
+</footer>
+
+<script>
+  function updateClock() {
+    const now = new Date();
+    const y = 2087;
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const ss = String(now.getSeconds()).padStart(2, '0');
+    document.getElementById('clock').textContent = `${y}.${m}.${d} // ${hh}:${mm}:${ss}`;
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  function addToCart(code) {
+    const term = document.getElementById('term-body');
+    const newLine = document.createElement('div');
+    newLine.className = 'cmd-output';
+    newLine.style.color = 'var(--neon-yellow)';
+    newLine.textContent = `🛒 PRODUCT [${code}] added to cart. Transaction secured with quantum-256 encryption.`;
+    term.insertBefore(newLine, term.lastElementChild);
+    setTimeout(() => {
+      alert(`【NEON//SYNDROME】\n产品 ${code} 已加入购物车。\n\n量子加密交易已生成。\n请在 24 小时内于黑市频道完成支付。\n\n⚠ 交易记录无法删除。`);
+    }, 300);
+  }
+
+  window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    document.querySelector('.grid-bg').style.transform = `translateY(${scrolled * 0.3}px)`;
+  });
+</script>
+
+</body>
+</html>

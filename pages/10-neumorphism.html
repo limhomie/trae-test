@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hygge Home · 北欧简约智能家居生活</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #e6e7ec;
+    --bg-dark: #d0d1d8;
+    --surface: #e6e7ec;
+    --shadow-dark: #b8b9c0;
+    --shadow-light: #ffffff;
+    --text-primary: #4a4b53;
+    --text-secondary: #7c7d85;
+    --text-muted: #a0a1a9;
+    --accent: #7c83a8;
+    --accent-light: #a8aec8;
+    --accent-warm: #c8a88a;
+    --accent-green: #8ab0a0;
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 32px;
+    --radius-xl: 40px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Montserrat', 'Noto Sans SC', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  .neu-raised {
+    background: var(--surface);
+    box-shadow:
+      10px 10px 24px var(--shadow-dark),
+      -10px -10px 24px var(--shadow-light);
+  }
+  .neu-inset {
+    background: var(--surface);
+    box-shadow:
+      inset 6px 6px 14px var(--shadow-dark),
+      inset -6px -6px 14px var(--shadow-light);
+  }
+  .neu-pressed {
+    background: var(--surface);
+    box-shadow:
+      inset 4px 4px 10px var(--shadow-dark),
+      inset -4px -4px 10px var(--shadow-light);
+  }
+  .neu-flat {
+    background: var(--surface);
+    box-shadow:
+      6px 6px 14px var(--shadow-dark),
+      -6px -6px 14px var(--shadow-light);
+    border-radius: var(--radius-md);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 1.5rem;
+    border-radius: var(--radius-lg);
+    margin-bottom: 3rem;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 600;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+  }
+  .logo-icon {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    transition: all 0.3s;
+  }
+  .logo-icon:hover {
+    transform: scale(0.95);
+  }
+  .nav-links {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    padding: 0.7rem 1.4rem;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.3s;
+  }
+  .nav-link:hover {
+    color: var(--text-primary);
+  }
+  .nav-link.active {
+    box-shadow:
+      inset 4px 4px 10px var(--shadow-dark),
+      inset -4px -4px 10px var(--shadow-light);
+    color: var(--accent);
+  }
+  .nav-icons {
+    display: flex;
+    gap: 0.8rem;
+  }
+  .icon-btn {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow:
+      6px 6px 12px var(--shadow-dark),
+      -6px -6px 12px var(--shadow-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    transition: all 0.25s;
+    border: none;
+    position: relative;
+  }
+  .icon-btn:hover {
+    color: var(--accent);
+  }
+  .icon-btn:active {
+    box-shadow:
+      inset 4px 4px 8px var(--shadow-dark),
+      inset -4px -4px 8px var(--shadow-light);
+  }
+  .cart-badge {
+    position: absolute;
+    top: -4px; right: -4px;
+    width: 20px; height: 20px;
+    background: var(--accent-warm);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.65rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(200, 168, 138, 0.5);
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    padding: 3rem;
+    border-radius: var(--radius-xl);
+    margin-bottom: 3.5rem;
+  }
+  @media (max-width: 850px) {
+    .hero { grid-template-columns: 1fr; padding: 2rem; }
+  }
+  .hero-content h1 {
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+    letter-spacing: -1px;
+  }
+  .hero-content h1 .bold {
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .hero-content h1 .warm {
+    font-weight: 600;
+    color: var(--accent-warm);
+  }
+  .hero-content p {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    margin-bottom: 2.5rem;
+    max-width: 440px;
+    line-height: 1.8;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .btn-primary {
+    padding: 1rem 2.2rem;
+    border-radius: var(--radius-md);
+    border: none;
+    background: var(--surface);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    box-shadow:
+      8px 8px 20px var(--shadow-dark),
+      -8px -8px 20px var(--shadow-light);
+    transition: all 0.25s;
+  }
+  .btn-primary:hover {
+    color: var(--accent-warm);
+  }
+  .btn-primary:active {
+    box-shadow:
+      inset 5px 5px 12px var(--shadow-dark),
+      inset -5px -5px 12px var(--shadow-light);
+  }
+  .btn-ghost {
+    padding: 1rem 2.2rem;
+    border-radius: var(--radius-md);
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .btn-ghost:hover {
+    color: var(--text-primary);
+  }
+  .stats-row {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .stat {
+    min-width: 100px;
+  }
+  .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+  }
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .hero-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .visual-main {
+    aspect-ratio: 1.1;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9rem;
+    position: relative;
+  }
+  .visual-small-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .visual-mini {
+    padding: 1.2rem;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .visual-emoji {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+  .vm-text h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+  }
+  .vm-text p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .section-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+  }
+  .section-title .sub {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+  }
+  .view-all {
+    padding: 0.8rem 1.5rem;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow:
+      4px 4px 10px var(--shadow-dark),
+      -4px -4px 10px var(--shadow-light);
+    transition: all 0.25s;
+    font-size: 0.9rem;
+  }
+  .view-all:hover { color: var(--accent); }
+  .view-all:active {
+    box-shadow:
+      inset 3px 3px 8px var(--shadow-dark),
+      inset -3px -3px 8px var(--shadow-light);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+  }
+  .product-card {
+    padding: 1.8rem 1.5rem;
+    border-radius: var(--radius-lg);
+    transition: transform 0.3s;
+  }
+  .product-card:hover {
+    transform: translateY(-5px);
+  }
+  .product-img {
+    aspect-ratio: 1;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .fav-btn {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--text-muted);
+    box-shadow:
+      4px 4px 10px var(--shadow-dark),
+      -4px -4px 10px var(--shadow-light);
+    transition: all 0.25s;
+  }
+  .fav-btn:hover { color: #e07a7a; }
+  .fav-btn:active {
+    box-shadow:
+      inset 3px 3px 7px var(--shadow-dark),
+      inset -3px -3px 7px var(--shadow-light);
+  }
+  .fav-btn.active {
+    color: #e07a7a;
+    box-shadow:
+      inset 3px 3px 7px var(--shadow-dark),
+      inset -3px -3px 7px var(--shadow-light);
+  }
+  .product-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .product-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.4rem;
+  }
+  .product-category {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+  .product-price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .rating-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+  }
+  .stars { color: var(--accent-warm); font-size: 0.9rem; letter-spacing: 1px; }
+  .review-count { font-size: 0.82rem; color: var(--text-muted); }
+  .add-to-cart {
+    width: 100%;
+    padding: 0.9rem;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow:
+      5px 5px 12px var(--shadow-dark),
+      -5px -5px 12px var(--shadow-light);
+    transition: all 0.25s;
+  }
+  .add-to-cart:hover {
+    color: var(--accent-green);
+  }
+  .add-to-cart:active {
+    box-shadow:
+      inset 3px 3px 8px var(--shadow-dark),
+      inset -3px -3px 8px var(--shadow-light);
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    padding: 2.5rem;
+    border-radius: var(--radius-xl);
+    margin-bottom: 4rem;
+  }
+  .feature-item {
+    text-align: center;
+    padding: 1rem;
+  }
+  .feature-icon {
+    width: 72px; height: 72px;
+    margin: 0 auto 1.2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+  }
+  .feature-item h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.6rem;
+  }
+  .feature-item p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .testimonial {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+    padding: 2.5rem;
+    border-radius: var(--radius-xl);
+    align-items: center;
+    margin-bottom: 4rem;
+  }
+  @media (max-width: 650px) {
+    .testimonial { grid-template-columns: 1fr; text-align: center; }
+  }
+  .avatar {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    margin: 0 auto;
+  }
+  .quote-text {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    line-height: 1.9;
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+  .quote-text::before { content: '❝'; color: var(--accent); font-size: 2rem; margin-right: 0.5rem; vertical-align: -0.4rem; }
+  .quote-author {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .quote-role {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .newsletter {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1.5rem;
+    padding: 2.5rem;
+    border-radius: var(--radius-xl);
+    align-items: center;
+    margin-bottom: 3rem;
+  }
+  @media (max-width: 700px) {
+    .newsletter { grid-template-columns: 1fr; }
+  }
+  .newsletter h3 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+  .newsletter p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 1rem;
+    padding: 0.6rem;
+    border-radius: var(--radius-md);
+    min-width: 360px;
+  }
+  @media (max-width: 500px) {
+    .newsletter-form { flex-direction: column; min-width: auto; }
+  }
+  .newsletter-input {
+    flex: 1;
+    padding: 0.9rem 1.2rem;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-family: inherit;
+    outline: none;
+  }
+  .newsletter-input::placeholder { color: var(--text-muted); }
+  .subscribe-btn {
+    padding: 0.9rem 1.8rem;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: var(--surface);
+    color: var(--accent);
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow:
+      5px 5px 12px var(--shadow-dark),
+      -5px -5px 12px var(--shadow-light);
+    transition: all 0.25s;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  .subscribe-btn:hover { color: var(--accent-green); }
+  .subscribe-btn:active {
+    box-shadow:
+      inset 3px 3px 8px var(--shadow-dark),
+      inset -3px -3px 8px var(--shadow-light);
+  }
+
+  footer {
+    padding: 3rem 0 2rem;
+    border-top: 2px solid transparent;
+    margin-top: 3rem;
+  }
+  .footer-content {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+  }
+  @media (max-width: 750px) {
+    .footer-content { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 500px) {
+    .footer-content { grid-template-columns: 1fr; }
+  }
+  .footer-brand h4 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .footer-brand p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+    max-width: 300px;
+  }
+  .social-links {
+    display: flex;
+    gap: 0.8rem;
+  }
+  .footer-col h5 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li {
+    padding: 0.35rem 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .footer-col li:hover { color: var(--accent); }
+  .copyright {
+    text-align: center;
+    padding-top: 2rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+  }
+
+  /* Color variants for emojis backgrounds */
+  .bg-warm { background: linear-gradient(135deg, #f5ead8, #e8d7b9); }
+  .bg-cool { background: linear-gradient(135deg, #dde5ef, #c5d2e3); }
+  .bg-green { background: linear-gradient(135deg, #e0ede6, #c8dcd0); }
+  .bg-lavender { background: linear-gradient(135deg, #e4e1ef, #cdc8e0); }
+  .bg-sand { background: linear-gradient(135deg, #f0e6d6, #e0cfb0); }
+  .bg-rose { background: linear-gradient(135deg, #f2e1e3, #e4cccf); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <nav class="neu-raised">
+    <div class="logo">
+      <div class="logo-icon neu-raised">🏡</div>
+      <span>Hygge Home</span>
+    </div>
+    <div class="nav-links">
+      <div class="nav-link active" onclick="navSwitch(this)">家居客厅</div>
+      <div class="nav-link" onclick="navSwitch(this)">卧室睡眠</div>
+      <div class="nav-link" onclick="navSwitch(this)">厨房餐厅</div>
+      <div class="nav-link" onclick="navSwitch(this)">书房办公</div>
+      <div class="nav-link" onclick="navSwitch(this)">灵感灵感</div>
+    </div>
+    <div class="nav-icons">
+      <button class="icon-btn" onclick="showSearch()">🔍</button>
+      <button class="icon-btn" onclick="showFav()">❤️</button>
+      <button class="icon-btn" onclick="showCart()">
+        🛒
+        <div class="cart-badge" id="cartBadge">3</div>
+      </button>
+      <button class="icon-btn" onclick="showUser()">👤</button>
+    </div>
+  </nav>
+
+  <section class="hero neu-raised">
+    <div class="hero-content">
+      <h1>为你的家，找到<br><span class="bold">恰到好处</span>的<br><span class="warm">温柔质感</span></h1>
+      <p>
+        Hygge Home 精选来自丹麦、瑞典、日本的设计师家居系列。
+        我们相信，真正的家不在于奢华，而在于每一个细节都能让你感到舒适与安心。
+        北欧极简 × 日式侘寂，成就独一无二的生活美学。
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="explore()">浏览全部系列 →</button>
+        <button class="btn-ghost" onclick="playVideo()">
+          ▶ 观看品牌故事
+        </button>
+      </div>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-value">12k+</div>
+          <div class="stat-label">精选商品</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">98%</div>
+          <div class="stat-label">用户好评</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">48h</div>
+          <div class="stat-label">极速发货</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="visual-main neu-inset bg-cool">
+        <span>🛋️</span>
+      </div>
+      <div class="visual-small-row">
+        <div class="visual-mini neu-flat">
+          <div class="visual-emoji neu-raised bg-warm">☀️</div>
+          <div class="vm-text">
+            <h4>智能温控</h4>
+            <p>自动调节舒适温度</p>
+          </div>
+        </div>
+        <div class="visual-mini neu-flat">
+          <div class="visual-emoji neu-raised bg-green">🌱</div>
+          <div class="vm-text">
+            <h4>天然材质</h4>
+            <p>环保可持续材料</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-header">
+    <h2 class="section-title">
+      本月人气推荐
+      <span class="sub">Monthly Favorites · 2024.08</span>
+    </h2>
+    <button class="view-all" onclick="viewAll()">查看全部 →</button>
+  </div>
+
+  <div class="products-grid">
+    <div class="product-card neu-raised">
+      <div class="product-img neu-inset bg-warm">
+        <span>🕯️</span>
+        <button class="fav-btn" onclick="toggleFav(this)">♡</button>
+      </div>
+      <div class="product-info">
+        <div>
+          <h3 class="product-name">北欧香薰蜡烛</h3>
+          <p class="product-category">卧室系列 · 大豆蜡</p>
+        </div>
+        <div class="product-price">¥189</div>
+      </div>
+      <div class="rating-row">
+        <span class="stars">★★★★★</span>
+        <span class="review-count">(328 条评价)</span>
+      </div>
+      <button class="add-to-cart" onclick="addCart('北欧香薰蜡烛', 189)">
+        <span>🛒</span> 加入购物车
+      </button>
+    </div>
+
+    <div class="product-card neu-raised">
+      <div class="product-img neu-inset bg-cool">
+        <span>☕</span>
+        <button class="fav-btn active" onclick="toggleFav(this)">♥</button>
+      </div>
+      <div class="product-info">
+        <div>
+          <h3 class="product-name">手冲陶瓷咖啡杯套装</h3>
+          <p class="product-category">厨房系列 · 6件套</p>
+        </div>
+        <div class="product-price">¥368</div>
+      </div>
+      <div class="rating-row">
+        <span class="stars">★★★★★</span>
+        <span class="review-count">(512 条评价)</span>
+      </div>
+      <button class="add-to-cart" onclick="addCart('手冲陶瓷咖啡杯套装', 368)">
+        <span>🛒</span> 加入购物车
+      </button>
+    </div>
+
+    <div class="product-card neu-raised">
+      <div class="product-img neu-inset bg-lavender">
+        <span>🛏️</span>
+        <button class="fav-btn" onclick="toggleFav(this)">♡</button>
+      </div>
+      <div class="product-info">
+        <div>
+          <h3 class="product-name">长绒棉四件套床品</h3>
+          <p class="product-category">卧室系列 · 雾霭紫</p>
+        </div>
+        <div class="product-price">¥899</div>
+      </div>
+      <div class="rating-row">
+        <span class="stars">★★★★☆</span>
+        <span class="review-count">(204 条评价)</span>
+      </div>
+      <button class="add-to-cart" onclick="addCart('长绒棉四件套床品', 899)">
+        <span>🛒</span> 加入购物车
+      </button>
+    </div>
+
+    <div class="product-card neu-raised">
+      <div class="product-img neu-inset bg-green">
+        <span>🪴</span>
+        <button class="fav-btn" onclick="toggleFav(this)">♡</button>
+      </div>
+      <div class="product-info">
+        <div>
+          <h3 class="product-name">水泥花盆三件套</h3>
+          <p class="product-category">装饰系列 · 含植物</p>
+        </div>
+        <div class="product-price">¥249</div>
+      </div>
+      <div class="rating-row">
+        <span class="stars">★★★★★</span>
+        <span class="review-count">(176 条评价)</span>
+      </div>
+      <button class="add-to-cart" onclick="addCart('水泥花盆三件套', 249)">
+        <span>🛒</span> 加入购物车
+      </button>
+    </div>
+  </div>
+
+  <section class="features neu-inset">
+    <div class="feature-item">
+      <div class="feature-icon neu-raised bg-warm">🚚</div>
+      <h3>免费配送</h3>
+      <p>订单满 ¥299 即可享受全国免运费服务，偏远地区同样覆盖。</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon neu-raised bg-cool">↩️</div>
+      <h3>30天无忧退换</h3>
+      <p>不满意？在签收后 30 天内可申请无理由退换，无需担心。</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon neu-raised bg-green">🌿</div>
+      <h3>环保可持续</h3>
+      <p>所有包装采用可回收材料，每件商品通过 FSC 森林认证。</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon neu-raised bg-lavender">💬</div>
+      <h3>一对一客服</h3>
+      <p>专业家居顾问 7×24h 在线，为你量身搭配最适合的方案。</p>
+    </div>
+  </section>
+
+  <section class="testimonial neu-raised">
+    <div class="avatar neu-inset bg-sand">👩</div>
+    <div>
+      <p class="quote-text">
+        从客厅沙发到卧室的香薰，我家几乎三分之一的物件都来自 Hygge Home。
+        最打动我的是他们对材质的坚持——每件东西拿到手里都能感受到用心。
+        推荐给了身边所有朋友，无一差评。
+      </p>
+      <div class="quote-author">林女士</div>
+      <div class="quote-role">室内设计师 · 上海</div>
+    </div>
+  </section>
+
+  <section class="newsletter neu-raised">
+    <div>
+      <h3>订阅我们的家居灵感信</h3>
+      <p>每周一封，精选搭配灵感、新品预告与会员专属优惠券</p>
+    </div>
+    <div class="newsletter-form neu-inset">
+      <input type="email" class="newsletter-input" placeholder="请输入你的邮箱地址" id="emailInput">
+      <button class="subscribe-btn" onclick="subscribe()">订阅 ✉️</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h4><span class="logo-icon neu-raised" style="width:36px;height:36px;font-size:1rem;">🏡</span> Hygge Home</h4>
+        <p>
+          2018年创立于哥本哈根，致力于为每一个家庭带来北欧式的舒适与幸福感。
+          目前已在全球 12 个国家开设 38 家品牌门店。
+        </p>
+        <div class="social-links">
+          <button class="icon-btn" onclick="social('微信')">💬</button>
+          <button class="icon-btn" onclick="social('微博')">📱</button>
+          <button class="icon-btn" onclick="social('小红书')">📖</button>
+          <button class="icon-btn" onclick="social('Instagram')">📷</button>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>产品分类</h5>
+        <ul>
+          <li onclick="cat('客厅')">客厅家具</li>
+          <li onclick="cat('卧室')">卧室床品</li>
+          <li onclick="cat('厨房')">厨房餐具</li>
+          <li onclick="cat('卫浴')">卫浴用品</li>
+          <li onclick="cat('装饰')">软装装饰</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>客户服务</h5>
+        <ul>
+          <li onclick="link('配送')">配送与时效</li>
+          <li onclick="link('退换')">退换货政策</li>
+          <li onclick="link('保养')">保养指南</li>
+          <li onclick="link('尺码')">尺码参考</li>
+          <li onclick="link('联系')">联系我们</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>关于我们</h5>
+        <ul>
+          <li onclick="link('品牌')">品牌故事</li>
+          <li onclick="link('门店')">全国门店</li>
+          <li onclick="link('合作')">商务合作</li>
+          <li onclick="link('招聘')">加入我们</li>
+          <li onclick="link('隐私')">隐私政策</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2018 - 2024 Hygge Home Co., Ltd. 版权所有 &nbsp;·&nbsp; 沪ICP备2024000000号
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  let cartCount = 3;
+
+  function navSwitch(el) {
+    document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+    el.classList.add('active');
+  }
+  function toggleFav(btn) {
+    if (btn.classList.contains('active')) {
+      btn.classList.remove('active');
+      btn.textContent = '♡';
+    } else {
+      btn.classList.add('active');
+      btn.textContent = '♥';
+    }
+  }
+  function addCart(name, price) {
+    cartCount++;
+    document.getElementById('cartBadge').textContent = cartCount;
+    console.log('✓ 已添加：' + name + ' (¥' + price + ')');
+  }
+  function explore() { alert('正在跳转至全部商品页面...'); }
+  function playVideo() { alert('🎬 播放品牌故事视频（演示版）'); }
+  function viewAll() { alert('📚 加载更多人气推荐商品...'); }
+  function showSearch() { alert('🔍 搜索功能即将上线！'); }
+  function showFav() { alert('❤️ 打开收藏夹'); }
+  function showCart() { alert('🛒 购物车共有 ' + cartCount + ' 件商品'); }
+  function showUser() { alert('👤 请登录或注册 Hygge Home 账号'); }
+  function subscribe() {
+    const email = document.getElementById('emailInput').value.trim();
+    if (!email || !email.includes('@')) {
+      alert('⚠️ 请输入有效的邮箱地址');
+      return;
+    }
+    alert('✅ 订阅成功！\n\n我们会将最新家居灵感发送到：\n' + email + '\n\n感谢你对 Hygge Home 的喜爱～');
+    document.getElementById('emailInput').value = '';
+  }
+  function social(name) { alert('📱 打开 ' + name + ' 官方账号'); }
+  function cat(name) { alert('🏷️ 切换到分类：' + name); }
+  function link(name) { alert('📄 访问页面：' + name); }
+</script>
+</body>
+</html>

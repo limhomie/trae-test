@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>老王杂货铺 · 纸板粗野主义</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Shadows+Into+Light&family=ZCOOL+KuaiLe&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'ZCOOL KuaiLe', 'Ma Shan Zheng', cursive, sans-serif;
+    min-height: 100vh;
+    background-color: #d4b896;
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        rgba(139, 105, 60, 0.15) 0px,
+        rgba(139, 105, 60, 0.15) 1px,
+        transparent 1px,
+        transparent 6px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(160, 120, 70, 0.08) 0px,
+        rgba(160, 120, 70, 0.08) 1px,
+        transparent 1px,
+        transparent 4px
+      ),
+      radial-gradient(ellipse at 20% 30%, rgba(120, 80, 40, 0.2) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, rgba(100, 70, 35, 0.18) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(140, 100, 60, 0.1) 0%, transparent 60%);
+    background-size: 7px 100%, 100% 5px, 100% 100%, 100% 100%, 100% 100%;
+    position: relative;
+    color: #2b1a0a;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 10% 10%, rgba(0,0,0,0.05) 0%, transparent 15%),
+      radial-gradient(circle at 90% 85%, rgba(0,0,0,0.07) 0%, transparent 20%),
+      radial-gradient(circle at 50% 20%, rgba(255,255,255,0.03) 0%, transparent 30%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .container { max-width: 1180px; margin: 0 auto; padding: 2.5rem 1.2rem; position: relative; z-index: 2; }
+  .cardboard {
+    background-color: #e8d5b3;
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        rgba(150, 110, 60, 0.12) 0px,
+        rgba(150, 110, 60, 0.12) 1px,
+        transparent 1px,
+        transparent 5px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(150, 110, 60, 0.08) 0px,
+        rgba(150, 110, 60, 0.08) 2px,
+        transparent 2px,
+        transparent 30px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(150, 110, 60, 0.06) 0px,
+        rgba(150, 110, 60, 0.06) 1px,
+        transparent 1px,
+        transparent 8px
+      );
+    border: 3px solid #5a3a1a;
+    box-shadow:
+      6px 6px 0 #3a2410,
+      inset 0 0 40px rgba(120, 80, 40, 0.12);
+    position: relative;
+  }
+  .cardboard.torn-top {
+    --teeth: 18;
+    clip-path: polygon(
+      0 3%, 3% 0%, 6% 3%, 9% 0%, 12% 4%, 15% 1%, 18% 3%, 21% 0%, 24% 3%, 27% 1%,
+      30% 4%, 33% 0%, 36% 2%, 39% 0%, 42% 4%, 45% 1%, 48% 3%, 51% 0%, 54% 3%, 57% 1%,
+      60% 4%, 63% 0%, 66% 3%, 69% 1%, 72% 3%, 75% 0%, 78% 4%, 81% 1%, 84% 3%, 87% 0%,
+      90% 2%, 93% 0%, 96% 4%, 100% 2%, 100% 100%, 0% 100%
+    );
+    padding-top: calc(3% + 1rem);
+  }
+  .cardboard.torn-bottom {
+    clip-path: polygon(
+      0 0, 100% 0, 100% 97%, 97% 100%, 94% 97%, 91% 100%, 88% 96%, 85% 99%, 82% 97%,
+      79% 100%, 76% 97%, 73% 99%, 70% 96%, 67% 100%, 64% 98%, 61% 100%, 58% 96%, 55% 99%,
+      52% 97%, 49% 100%, 46% 97%, 43% 99%, 40% 96%, 37% 100%, 34% 98%, 31% 100%, 28% 96%,
+      25% 99%, 22% 97%, 19% 100%, 16% 97%, 13% 99%, 10% 96%, 7% 100%, 4% 97%, 0 100%
+    );
+    padding-bottom: calc(3% + 1rem);
+  }
+  .tape {
+    position: absolute;
+    background: rgba(255, 240, 150, 0.75);
+    background-image:
+      repeating-linear-gradient(90deg, transparent 0 8px, rgba(200,170,80,0.1) 8px 10px),
+      linear-gradient(180deg, rgba(255,255,255,0.3), transparent 40%, rgba(0,0,0,0.05));
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    transform-origin: center;
+    backdrop-filter: blur(0.5px);
+  }
+  .tape-h { height: 32px; }
+  .tape-v { width: 32px; }
+  .stamp {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border: 3px double #8b0000;
+    color: #8b0000;
+    font-family: 'Permanent Marker', cursive;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transform: rotate(-6deg);
+    background: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+  }
+  .marker-red { color: #d63031; }
+  .marker-blue { color: #0984e3; }
+  .marker-black { color: #2b1a0a; }
+  .marker-green { color: #00701a; }
+  .scribble-underline {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12'><path d='M2 8 Q 50 2 100 7 T 198 6' stroke='%23d63031' stroke-width='3' fill='none' stroke-linecap='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: bottom left;
+    background-size: 100% 10px;
+    padding-bottom: 10px;
+  }
+  header.top {
+    padding: 1.2rem 2.5rem 1.2rem 2.5rem;
+    margin-bottom: 2.5rem;
+    clip-path: polygon(
+      0 2%, 3% 0%, 6% 2%, 9% 0%, 12% 3%, 15% 0%, 18% 2%, 21% 0%, 24% 3%, 27% 0%,
+      30% 2%, 33% 0%, 36% 3%, 39% 0%, 42% 2%, 45% 0%, 48% 3%, 51% 0%, 54% 2%, 57% 0%,
+      60% 3%, 63% 0%, 66% 2%, 69% 0%, 72% 3%, 75% 0%, 78% 2%, 81% 0%, 84% 3%, 87% 0%,
+      90% 2%, 93% 0%, 96% 3%, 100% 1%, 100% 98%, 97% 100%, 94% 97%, 91% 100%, 88% 98%, 85% 100%, 82% 97%,
+      79% 100%, 76% 98%, 73% 100%, 70% 97%, 67% 100%, 64% 98%, 61% 100%, 58% 97%, 55% 100%, 52% 98%,
+      49% 100%, 46% 97%, 43% 100%, 40% 98%, 37% 100%, 34% 97%, 31% 100%, 28% 98%, 25% 100%, 22% 97%,
+      19% 100%, 16% 98%, 13% 100%, 10% 97%, 7% 100%, 4% 98%, 0 100%
+    );
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+  .tape.tape-h.tape-tl { top: -10px; left: 8%; width: 120px; transform: rotate(-4deg); }
+  .tape.tape-h.tape-tr { top: -8px; right: 6%; width: 140px; transform: rotate(5deg); }
+  .tape.tape-v.tape-lm { left: -10px; top: 30%; height: 100px; transform: rotate(2deg); }
+  .nav-wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+  .brand-wrap { display: flex; align-items: center; gap: 1rem; transform: rotate(-2deg); }
+  .brand-logo {
+    width: 64px; height: 64px;
+    background: #d63031;
+    border: 3px solid #2b1a0a;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 2rem;
+    font-family: 'Permanent Marker', cursive;
+    box-shadow: 4px 4px 0 #2b1a0a;
+    transform: rotate(4deg);
+  }
+  .brand-name {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 2.2rem;
+    color: #2b1a0a;
+    text-shadow: 2px 2px 0 rgba(180,140,80,0.4);
+    line-height: 1;
+  }
+  .brand-sub {
+    font-family: 'Shadows Into Light', cursive;
+    font-size: 1rem;
+    color: #5a3a1a;
+    margin-top: 0.3rem;
+  }
+  nav.nav-links { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+  nav.nav-links a {
+    display: inline-block;
+    padding: 0.6rem 1.1rem;
+    font-family: 'ZCOOL KuaiLe', cursive;
+    font-size: 1rem;
+    color: #2b1a0a;
+    text-decoration: none;
+    background: #fff8e0;
+    border: 2.5px solid #2b1a0a;
+    box-shadow: 3px 3px 0 #2b1a0a;
+    transition: all 0.12s ease;
+    position: relative;
+  }
+  nav.nav-links a:nth-child(1) { transform: rotate(-1.5deg); }
+  nav.nav-links a:nth-child(2) { transform: rotate(1deg); }
+  nav.nav-links a:nth-child(3) { transform: rotate(-0.8deg); }
+  nav.nav-links a:nth-child(4) { transform: rotate(1.8deg); }
+  nav.nav-links a:nth-child(5) { transform: rotate(-1.2deg); }
+  nav.nav-links a:hover, nav.nav-links a.active {
+    background: #ffd966;
+    transform: translate(2px, 2px) rotate(0deg);
+    box-shadow: 1px 1px 0 #2b1a0a;
+  }
+  .hero-section {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    align-items: stretch;
+  }
+  @media (max-width: 880px) { .hero-section { grid-template-columns: 1fr; } }
+  .hero-main {
+    padding: 3rem 2.8rem;
+    position: relative;
+  }
+  .hero-main .tape.tape-h.tape-tl { top: -12px; left: 10%; width: 150px; transform: rotate(-3deg); }
+  .hero-main .tape.tape-h.tape-br { bottom: -10px; right: 8%; width: 130px; transform: rotate(3.5deg); }
+  .hero-tag-row { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.5rem; align-items: center; }
+  .hero-tag-row .stamp { font-size: 0.85rem; }
+  .date-stamp {
+    display: inline-block;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.85rem;
+    color: #5a3a1a;
+    background: rgba(255,255,255,0.4);
+    padding: 0.25rem 0.8rem;
+    border: 2px dashed #5a3a1a;
+    transform: rotate(2deg);
+  }
+  .hero-main h1 {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: #2b1a0a;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .hero-main h1 .highlight {
+    color: #d63031;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.85em;
+    display: inline-block;
+    transform: rotate(-2deg);
+  }
+  .hero-main p.lead {
+    font-family: 'ZCOOL KuaiLe', cursive;
+    font-size: 1.1rem;
+    line-height: 1.85;
+    color: #3a2410;
+    margin-bottom: 2rem;
+    padding: 1rem 1.2rem;
+    background: rgba(255,248,224,0.5);
+    border-left: 6px solid #d63031;
+    transform: rotate(-0.5deg);
+  }
+  .cta-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-big {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1rem 1.8rem;
+    font-family: 'ZCOOL KuaiLe', cursive;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 3px solid #2b1a0a;
+    box-shadow: 5px 5px 0 #2b1a0a;
+    text-decoration: none;
+    transition: all 0.12s ease;
+  }
+  .btn-buy {
+    background: #d63031;
+    color: #fff8e0;
+    transform: rotate(-1.5deg);
+  }
+  .btn-buy:hover {
+    background: #b02728;
+    transform: translate(3px, 3px) rotate(-1.5deg);
+    box-shadow: 2px 2px 0 #2b1a0a;
+  }
+  .btn-cat {
+    background: #2d5a27;
+    color: #fff8e0;
+    transform: rotate(1deg);
+  }
+  .btn-cat:hover {
+    transform: translate(3px, 3px) rotate(1deg);
+    box-shadow: 2px 2px 0 #2b1a0a;
+  }
+  .hero-side {
+    padding: 2.2rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .hero-side .tape.tape-v.tape-tr { top: 5%; right: -10px; height: 110px; transform: rotate(-2deg); }
+  .hero-side .tape.tape-h.tape-bl { bottom: -10px; left: 12%; width: 120px; transform: rotate(-2.5deg); }
+  .post-it {
+    background: #fff39a;
+    padding: 1.2rem 1.3rem 2rem 1.3rem;
+    box-shadow: 3px 5px 12px rgba(0,0,0,0.18);
+    position: relative;
+    transform: rotate(-2deg);
+    font-family: 'Shadows Into Light', 'Ma Shan Zheng', cursive;
+    color: #2b1a0a;
+  }
+  .post-it::before {
+    content: '';
+    position: absolute;
+    top: -14px; left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 70px; height: 24px;
+    background: rgba(255,255,255,0.5);
+    border: 1px solid rgba(200,200,200,0.3);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+  .post-it:nth-of-type(2) {
+    background: #ffb3b3;
+    transform: rotate(2deg);
+    margin-top: -0.5rem;
+  }
+  .post-it:nth-of-type(2)::before { transform: translateX(-50%) rotate(3deg); }
+  .post-it h5 {
+    font-family: 'Permanent Marker', 'Ma Shan Zheng', cursive;
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+  }
+  .post-it ul { list-style: none; font-size: 1rem; line-height: 1.7; }
+  .post-it li::before { content: '✓  '; color: #2d5a27; font-weight: 700; }
+  .post-it:nth-of-type(2) li::before { content: '★  '; color: #d63031; }
+  .sticker {
+    display: inline-block;
+    position: absolute;
+    font-size: 2.5rem;
+    filter: drop-shadow(2px 3px 2px rgba(0,0,0,0.2));
+  }
+  .sticker.s1 { top: -20px; right: 30px; transform: rotate(15deg); }
+  .sticker.s2 { bottom: -15px; left: 20px; transform: rotate(-12deg); }
+  .products-section {
+    padding: 3rem 2.5rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+  .products-section .tape.tape-h.tape-tl { top: -10px; left: 5%; width: 160px; transform: rotate(-5deg); }
+  .products-section .tape.tape-h.tape-tr { top: -8px; right: 10%; width: 130px; transform: rotate(4deg); }
+  .section-head {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+  .section-head h2 {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    color: #2b1a0a;
+    display: inline-block;
+    position: relative;
+  }
+  .section-head .decor-left, .section-head .decor-right {
+    display: inline-block;
+    font-family: 'Permanent Marker', cursive;
+    color: #d63031;
+    font-size: 1.5rem;
+    margin: 0 1rem;
+  }
+  .section-head p {
+    font-family: 'Shadows Into Light', 'Ma Shan Zheng', cursive;
+    font-size: 1.2rem;
+    color: #5a3a1a;
+    margin-top: 0.8rem;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem 1.8rem;
+  }
+  .product-card {
+    background: #f5e6c8;
+    border: 3px solid #2b1a0a;
+    box-shadow: 6px 6px 0 #2b1a0a;
+    padding: 1.2rem;
+    position: relative;
+    transition: all 0.15s ease;
+  }
+  .product-card:nth-child(odd) { transform: rotate(-1deg); }
+  .product-card:nth-child(even) { transform: rotate(0.8deg); }
+  .product-card:nth-child(3n) { transform: rotate(1.5deg); }
+  .product-card:hover {
+    transform: rotate(0deg) translate(3px, 3px);
+    box-shadow: 3px 3px 0 #2b1a0a;
+  }
+  .product-thumb {
+    aspect-ratio: 1 / 1;
+    background: #fff8e0;
+    border: 2.5px solid #2b1a0a;
+    margin-bottom: 1rem;
+    display: grid;
+    place-items: center;
+    font-size: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-tag {
+    position: absolute;
+    top: 8px; right: 8px;
+    background: #d63031;
+    color: white;
+    font-family: 'Permanent Marker', cursive;
+    padding: 0.2rem 0.6rem;
+    border: 2px solid #2b1a0a;
+    font-size: 0.8rem;
+    transform: rotate(6deg);
+  }
+  .product-tag.sale { background: #2d5a27; transform: rotate(-5deg); }
+  .product-card h4 {
+    font-family: 'ZCOOL KuaiLe', cursive;
+    font-size: 1.15rem;
+    margin-bottom: 0.4rem;
+    color: #2b1a0a;
+  }
+  .product-desc {
+    font-family: 'Shadows Into Light', 'Ma Shan Zheng', cursive;
+    font-size: 0.95rem;
+    color: #5a3a1a;
+    line-height: 1.5;
+    margin-bottom: 0.8rem;
+  }
+  .product-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.6rem;
+    border-top: 2px dashed #8b6a40;
+  }
+  .product-price {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.5rem;
+    color: #d63031;
+  }
+  .product-price small {
+    font-size: 0.8rem;
+    color: #8b6a40;
+    text-decoration: line-through;
+    margin-left: 0.3rem;
+    font-weight: 400;
+  }
+  .btn-add {
+    padding: 0.4rem 0.9rem;
+    background: #0984e3;
+    color: white;
+    font-family: 'ZCOOL KuaiLe', cursive;
+    font-size: 0.85rem;
+    border: 2.5px solid #2b1a0a;
+    box-shadow: 3px 3px 0 #2b1a0a;
+    cursor: pointer;
+    transform: rotate(-1deg);
+    transition: all 0.12s;
+  }
+  .btn-add:hover {
+    transform: translate(2px, 2px) rotate(0deg);
+    box-shadow: 1px 1px 0 #2b1a0a;
+  }
+  .promise {
+    padding: 2.5rem 2.5rem 3rem 2.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+  .promise-inner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  .promise-card {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    background: rgba(255, 248, 224, 0.5);
+    border: 2px dashed #5a3a1a;
+    position: relative;
+  }
+  .promise-card:nth-child(1) { transform: rotate(-1.5deg); }
+  .promise-card:nth-child(2) { transform: rotate(1deg); }
+  .promise-card:nth-child(3) { transform: rotate(-0.8deg); }
+  .promise-card:nth-child(4) { transform: rotate(1.8deg); }
+  .promise-card .icon {
+    width: 72px; height: 72px;
+    margin: 0 auto 0.8rem auto;
+    border: 3px solid #2b1a0a;
+    display: grid;
+    place-items: center;
+    font-size: 2.2rem;
+    background: #fff8e0;
+    box-shadow: 3px 3px 0 #2b1a0a;
+  }
+  .promise-card h4 {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 1.2rem;
+    color: #d63031;
+    margin-bottom: 0.4rem;
+  }
+  .promise-card p {
+    font-family: 'Shadows Into Light', 'Ma Shan Zheng', cursive;
+    font-size: 0.95rem;
+    color: #3a2410;
+    line-height: 1.5;
+  }
+  footer.page-foot {
+    padding: 1.8rem 2rem;
+    text-align: center;
+    font-family: 'Shadows Into Light', 'Ma Shan Zheng', cursive;
+    color: #3a2410;
+    font-size: 1rem;
+    clip-path: polygon(
+      0 0, 100% 0, 100% 97%, 97% 100%, 94% 97%, 91% 100%, 88% 98%, 85% 100%, 82% 97%,
+      79% 100%, 76% 98%, 73% 100%, 70% 97%, 67% 100%, 64% 98%, 61% 100%, 58% 97%, 55% 100%,
+      52% 98%, 49% 100%, 46% 97%, 43% 100%, 40% 98%, 37% 100%, 34% 97%, 31% 100%, 28% 98%,
+      25% 100%, 22% 97%, 19% 100%, 16% 98%, 13% 100%, 10% 97%, 7% 100%, 4% 98%, 0 100%
+    );
+    padding-bottom: calc(3% + 1rem);
+    position: relative;
+  }
+  .page-foot .tape.tape-h.tape-bl { bottom: 6%; left: 6%; width: 110px; transform: rotate(-3deg); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="cardboard top">
+    <span class="tape tape-h tape-tl"></span>
+    <span class="tape tape-h tape-tr"></span>
+    <span class="tape tape-v tape-lm"></span>
+    <div class="nav-wrap">
+      <div class="brand-wrap">
+        <div class="brand-logo">王</div>
+        <div>
+          <div class="brand-name">老王杂货铺</div>
+          <div class="brand-sub">~ LAO WANG'S GENERAL STORE ~ EST. 1988 ~</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#" class="active">首页</a>
+        <a href="#">南北干货</a>
+        <a href="#">手作零嘴</a>
+        <a href="#">每日特价</a>
+        <a href="#">关于老王</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-section">
+    <div class="cardboard hero-main">
+      <span class="tape tape-h tape-tl"></span>
+      <span class="tape tape-h tape-br"></span>
+      <span class="sticker s1">🏷️</span>
+      <span class="sticker s2">🎁</span>
+      <div class="hero-tag-row">
+        <span class="stamp">★ 开业38周年 ★</span>
+        <span class="date-stamp">📅 2026年8月12日 星期三</span>
+      </div>
+      <h1>巷子里的老味道<br><span class="highlight scribble-underline">三十年如一日</span>的良心铺子</h1>
+      <p class="lead">
+        打从1988年开了这扇门，老王我就认准一个理儿——东西要好，价钱要公道。
+        从街口张大妈爱嗑的五香瓜子，到李叔下酒的酱牛肉，再到孩子们放学围过来抢的糖画儿，
+        每一样都是我亲自跑货源、挑质量，绝不含糊半分！
+      </p>
+      <div class="cta-row">
+        <a href="#" class="btn-big btn-buy">🛒 马上抢购今日鲜货</a>
+        <a href="#" class="btn-big btn-cat">📋 查看完整货单</a>
+      </div>
+    </div>
+    <aside class="cardboard hero-side">
+      <span class="tape tape-v tape-tr"></span>
+      <span class="tape tape-h tape-bl"></span>
+      <div class="post-it">
+        <h5>📢 老王今日推荐</h5>
+        <ul>
+          <li>新晒的桂圆干 肉厚核小</li>
+          <li>手工麦芽糖 现做现卖</li>
+          <li>云南纸皮核桃 限时8折</li>
+          <li>自制辣椒酱 辣得过瘾</li>
+        </ul>
+      </div>
+      <div class="post-it">
+        <h5>⏰ 温馨提示</h5>
+        <ul>
+          <li>营业时间：早7点 - 晚9点</li>
+          <li>逢农历初八、十八、廿八会员日88折</li>
+          <li>买满88元送货上门（3公里内）</li>
+          <li>支持微信 / 支付宝 / 现金</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+  <section class="cardboard products-section">
+    <span class="tape tape-h tape-tl"></span>
+    <span class="tape tape-h tape-tr"></span>
+    <div class="section-head">
+      <span class="decor-left">✦</span>
+      <h2 class="scribble-underline">本月热销好货</h2>
+      <span class="decor-right">✦</span>
+      <p>街坊邻居们用脚投票挑出来的宝贝 ~</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-thumb">
+          🍯
+          <span class="product-tag sale">8折</span>
+        </div>
+        <h4>深山土蜂蜜 500g</h4>
+        <div class="product-desc">秦岭深山蜂农家直采，纯天然百花蜜，琥珀色拉丝，甜而不齁。</div>
+        <div class="product-foot">
+          <span class="product-price">¥68 <small>¥85</small></span>
+          <button class="btn-add">+ 加入购物篮</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-thumb">
+          🥜
+          <span class="product-tag">TOP1</span>
+        </div>
+        <h4>老王秘制五香瓜子</h4>
+        <div class="product-desc">祖传秘方老汤煮制，柴火慢烘8小时，壳薄仁大，一嗑就停不下来。</div>
+        <div class="product-foot">
+          <span class="product-price">¥22</span>
+          <button class="btn-add">+ 加入购物篮</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-thumb">
+          🍵
+          <span class="product-tag sale">新品</span>
+        </div>
+        <h4>明前西湖龙井 100g</h4>
+        <div class="product-desc">杭州梅家坞直供，清明前采摘嫩芽，豆香馥郁，汤色清透，回味甘醇。</div>
+        <div class="product-foot">
+          <span class="product-price">¥168 <small>¥198</small></span>
+          <button class="btn-add">+ 加入购物篮</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-thumb">
+          🌰
+        </div>
+        <h4>迁西糖炒板栗</h4>
+        <div class="product-desc">正宗迁西板栗，现炒现卖，颗颗饱满油亮，香甜粉糯，暖手暖胃。</div>
+        <div class="product-foot">
+          <span class="product-price">¥28/斤</span>
+          <button class="btn-add">+ 加入购物篮</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-thumb">
+          🍶
+          <span class="product-tag">限量</span>
+        </div>
+        <h4>绍兴花雕酒 10年陈</h4>
+        <div class="product-desc">古越龙山手工冬酿，十年陶坛窖藏，醇厚甘鲜，温饮更佳。</div>
+        <div class="product-foot">
+          <span class="product-price">¥258</span>
+          <button class="btn-add">+ 加入购物篮</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-thumb">
+          🌶️
+          <span class="product-tag sale">7折</span>
+        </div>
+        <h4>自制香辣牛肉酱</h4>
+        <div class="product-desc">老王媳妇儿亲手熬的，大块黄牛肉配四川二荆条，拌面拌饭绝了。</div>
+        <div class="product-foot">
+          <span class="product-price">¥35 <small>¥48</small></span>
+          <button class="btn-add">+ 加入购物篮</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-thumb">
+          🥮
+        </div>
+        <h4>苏式鲜肉月饼</h4>
+        <div class="product-desc">酥皮层层叠叠，咬开汁水四溢，每日现烤限购200只，趁早来！</div>
+        <div class="product-foot">
+          <span class="product-price">¥8/只</span>
+          <button class="btn-add">+ 加入购物篮</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-thumb">
+          🍄
+          <span class="product-tag">新货</span>
+        </div>
+        <h4>云南野生菌菇礼盒</h4>
+        <div class="product-desc">松茸 / 牛肝菌 / 鸡枞 / 羊肚菌四味拼，送礼煲鸡汤都体面。</div>
+        <div class="product-foot">
+          <span class="product-price">¥298</span>
+          <button class="btn-add">+ 加入购物篮</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cardboard promise">
+    <div class="section-head">
+      <span class="decor-left">♦</span>
+      <h2 class="scribble-underline">老王的四条承诺</h2>
+      <span class="decor-right">♦</span>
+    </div>
+    <div class="promise-inner">
+      <div class="promise-card">
+        <div class="icon">✅</div>
+        <h4>假一赔十</h4>
+        <p>货真价实，绝不掺假，<br>发现假货赔您十倍价钱！</p>
+      </div>
+      <div class="promise-card">
+        <div class="icon">↩️</div>
+        <h4>不满意就退</h4>
+        <p>三天之内，只要没拆封，<br>拿回来二话不说全额退款。</p>
+      </div>
+      <div class="promise-card">
+        <div class="icon">🚚</div>
+        <h4>3公里免配送</h4>
+        <p>满88元自行车蹬到您家，<br>风雨无阻，过年也不打烊。</p>
+      </div>
+      <div class="promise-card">
+        <div class="icon">💯</div>
+        <h4>老街坊价</h4>
+        <p>新老顾客一视同仁，<br>童叟无欺，价钱公道三十年。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="cardboard page-foot">
+    <span class="tape tape-h tape-bl"></span>
+    <div style="font-family: 'Ma Shan Zheng', cursive; font-size: 1.3rem; margin-bottom: 0.5rem;">老王杂货铺 · 守着巷口等着您</div>
+    <div>📍 地址：幸福路88号 · 📞 电话：0571-8888-8888 · 📱 微信：laowang888</div>
+    <div style="margin-top: 0.6rem; font-size: 0.9rem;">© 2026 老王杂货铺 LAO WANG'S GENERAL STORE · 三代人的坚守，一辈子的良心</div>
+  </footer>
+</div>
+</body>
+</html>

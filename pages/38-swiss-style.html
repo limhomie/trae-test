@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Typografisches Archiv / 瑞士字体排印档案馆 · 苏黎世</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#000000;
+  --red:#E4002B;
+  --white:#FFFFFF;
+  --gray-900:#111111;
+  --gray-700:#333333;
+  --gray-500:#777777;
+  --gray-300:#CCCCCC;
+  --gray-100:#F2F2F2;
+  --unit:8px;
+}
+html{font-size:16px}
+body{
+  font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;
+  background:var(--white);
+  color:var(--black);
+  line-height:1.5;
+  font-feature-settings:"ss01","cv11";
+  -webkit-font-smoothing:antialiased;
+}
+.container{
+  max-width:1440px;
+  margin:0 auto;
+  padding:0 calc(var(--unit)*4);
+}
+.grid-markers{
+  position:fixed;inset:0;pointer-events:none;z-index:9999;
+  opacity:.04;
+  background-image:
+    linear-gradient(to right,var(--black) 1px,transparent 1px);
+  background-size:calc(100% / 12) 100%;
+}
+.site-header{
+  padding:calc(var(--unit)*3) 0;
+  border-bottom:1px solid var(--black);
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:saturate(180%) blur(8px);
+}
+.header-grid{
+  display:grid;
+  grid-template-columns:2fr 5fr 2fr;
+  align-items:end;
+  gap:calc(var(--unit)*3);
+}
+.brand{
+  display:flex;align-items:baseline;gap:calc(var(--unit)*2);
+}
+.brand-mark{
+  font-weight:900;font-size:1.5rem;line-height:1;
+  letter-spacing:-.02em;
+}
+.brand-mark::after{
+  content:"";display:inline-block;
+  width:10px;height:10px;background:var(--red);
+  margin-left:4px;vertical-align:2px;
+}
+.brand-sub{
+  font-family:'Roboto Mono',monospace;
+  font-size:.6875rem;text-transform:uppercase;
+  letter-spacing:.12em;color:var(--gray-700);
+  border-top:1px solid var(--black);
+  padding-top:2px;
+}
+.main-nav ul{
+  display:flex;list-style:none;gap:calc(var(--unit)*4);
+  justify-content:flex-start;
+}
+.main-nav a{
+  font-size:.75rem;font-weight:500;
+  text-transform:uppercase;letter-spacing:.1em;
+  color:var(--black);text-decoration:none;
+  padding-bottom:2px;position:relative;
+}
+.main-nav a.active{border-bottom:2px solid var(--red)}
+.main-nav a:not(.active):hover{color:var(--red)}
+.meta{
+  text-align:right;
+  font-family:'Roboto Mono',monospace;
+  font-size:.6875rem;
+  color:var(--gray-700);
+  line-height:1.6;
+}
+.meta .date{color:var(--black);font-weight:500}
+.hero{
+  padding:calc(var(--unit)*12) 0 calc(var(--unit)*16);
+  border-bottom:1px solid var(--black);
+  position:relative;
+}
+.hero-number{
+  font-family:'Roboto Mono',monospace;
+  font-size:.75rem;text-transform:uppercase;
+  letter-spacing:.2em;color:var(--gray-500);
+  margin-bottom:calc(var(--unit)*6);
+}
+.hero-number::before{
+  content:"№ ";
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:calc(var(--unit)*3);
+}
+.hero-title-block{grid-column:1/span 8}
+.hero-title{
+  font-size:clamp(2.75rem,8vw,6.5rem);
+  font-weight:800;line-height:.92;
+  letter-spacing:-.03em;
+}
+.hero-title em{
+  font-style:italic;font-weight:300;
+  color:var(--gray-700);
+}
+.hero-lead-block{
+  grid-column:9/span 4;
+  padding-top:calc(var(--unit)*2);
+  border-left:1px solid var(--black);
+  padding-left:calc(var(--unit)*3);
+}
+.hero-lead-label{
+  font-family:'Roboto Mono',monospace;
+  font-size:.6875rem;text-transform:uppercase;
+  letter-spacing:.15em;color:var(--red);
+  margin-bottom:calc(var(--unit)*2);
+  display:flex;align-items:center;gap:8px;
+}
+.hero-lead-label::before{
+  content:"";display:inline-block;
+  width:16px;height:2px;background:var(--red);
+}
+.hero-lead{
+  font-size:1rem;line-height:1.65;
+  color:var(--gray-700);
+  font-weight:400;
+}
+.hero-lead strong{
+  color:var(--black);font-weight:600;
+}
+.hero-meta-row{
+  margin-top:calc(var(--unit)*10);
+  padding-top:calc(var(--unit)*3);
+  border-top:1px solid var(--gray-300);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:calc(var(--unit)*3);
+}
+.meta-cell-label{
+  font-family:'Roboto Mono',monospace;
+  font-size:.625rem;text-transform:uppercase;
+  letter-spacing:.15em;color:var(--gray-500);
+  margin-bottom:calc(var(--unit));
+}
+.meta-cell-value{
+  font-size:.9375rem;font-weight:500;
+  color:var(--black);
+  line-height:1.4;
+}
+.meta-cell-value.small{
+  font-size:.8125rem;color:var(--gray-700);
+  font-weight:400;
+}
+.section{
+  padding:calc(var(--unit)*14) 0;
+  border-bottom:1px solid var(--black);
+}
+.section-head{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:calc(var(--unit)*3);
+  margin-bottom:calc(var(--unit)*10);
+  align-items:end;
+}
+.section-index{
+  grid-column:1/span 1;
+  font-family:'Roboto Mono',monospace;
+  font-size:.75rem;color:var(--gray-500);
+}
+.section-title{
+  grid-column:2/span 6;
+  font-size:clamp(1.75rem,3.5vw,2.75rem);
+  font-weight:700;line-height:1.1;
+  letter-spacing:-.02em;
+}
+.section-desc{
+  grid-column:9/span 4;
+  font-size:.9375rem;line-height:1.65;
+  color:var(--gray-700);
+  border-left:2px solid var(--red);
+  padding-left:calc(var(--unit)*2);
+}
+.collection-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:calc(var(--unit)*4) calc(var(--unit)*3);
+}
+.card{
+  grid-column:span 4;
+  border-top:2px solid var(--black);
+  padding-top:calc(var(--unit)*3);
+  transition:all .2s ease;
+}
+.card:hover{
+  border-top-color:var(--red);
+  transform:translateY(-2px);
+}
+.card-figure{
+  aspect-ratio:4/3;
+  background:var(--gray-100);
+  margin-bottom:calc(var(--unit)*3);
+  position:relative;
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.card-figure .specimen{
+  font-size:8rem;font-weight:800;line-height:1;
+  letter-spacing:-.05em;color:var(--black);
+}
+.card:nth-child(1) .card-figure{background:#F5E6D3}
+.card:nth-child(1) .specimen{color:#8B4513}
+.card:nth-child(2) .card-figure{background:#E8E8E8}
+.card:nth-child(2) .specimen{font-style:italic;font-weight:300;color:#222}
+.card:nth-child(3) .card-figure{background:#001F3F}
+.card:nth-child(3) .specimen{color:#FFF;font-weight:200}
+.card:nth-child(4) .card-figure{background:#FFE4E1}
+.card:nth-child(4) .specimen{color:#8B0000;font-family:'Times New Roman',serif}
+.card:nth-child(5) .card-figure{background:#E0FFE0}
+.card:nth-child(5) .specimen{color:#006400;letter-spacing:.1em;font-weight:600}
+.card:nth-child(6) .card-figure{background:#FFF8DC}
+.card:nth-child(6) .specimen{color:#B8860B;font-weight:900}
+.card-num{
+  font-family:'Roboto Mono',monospace;
+  font-size:.625rem;color:var(--gray-500);
+  margin-bottom:calc(var(--unit));
+  display:flex;justify-content:space-between;align-items:center;
+}
+.card-num .tag{
+  background:var(--black);color:var(--white);
+  font-size:.5625rem;padding:2px 6px;
+  letter-spacing:.1em;text-transform:uppercase;
+}
+.card-title{
+  font-size:1.125rem;font-weight:600;
+  line-height:1.3;margin-bottom:calc(var(--unit));
+}
+.card-meta{
+  font-size:.8125rem;color:var(--gray-700);
+  font-family:'Roboto Mono',monospace;
+  display:flex;justify-content:space-between;
+  margin-bottom:calc(var(--unit)*2);
+}
+.card-desc{
+  font-size:.875rem;line-height:1.6;
+  color:var(--gray-700);
+}
+.statement{
+  padding:calc(var(--unit)*16) 0;
+  background:var(--black);
+  color:var(--white);
+  position:relative;
+}
+.statement-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:calc(var(--unit)*3);
+}
+.statement-label{
+  grid-column:1/span 2;
+  font-family:'Roboto Mono',monospace;
+  font-size:.75rem;text-transform:uppercase;
+  letter-spacing:.2em;color:var(--red);
+}
+.statement-text{
+  grid-column:3/span 8;
+}
+.statement-quote{
+  font-size:clamp(1.75rem,4vw,3.25rem);
+  font-weight:300;line-height:1.25;
+  letter-spacing:-.01em;
+  margin-bottom:calc(var(--unit)*6);
+}
+.statement-quote em{
+  font-weight:600;font-style:normal;
+  color:var(--red);
+}
+.statement-cite{
+  font-size:.875rem;
+  padding-top:calc(var(--unit)*3);
+  border-top:1px solid rgba(255,255,255,.2);
+  display:flex;justify-content:space-between;
+  color:rgba(255,255,255,.6);
+  font-family:'Roboto Mono',monospace;
+}
+.events{
+  padding:calc(var(--unit)*14) 0;
+  border-bottom:1px solid var(--black);
+}
+.event-list{
+  border-top:1px solid var(--black);
+}
+.event-row{
+  display:grid;
+  grid-template-columns:120px repeat(6,1fr);
+  gap:calc(var(--unit)*3);
+  padding:calc(var(--unit)*4) 0;
+  border-bottom:1px solid var(--gray-300);
+  align-items:start;
+  transition:background .15s ease;
+}
+.event-row:hover{background:var(--gray-100);padding-left:8px;margin-left:-8px;padding-right:8px;margin-right:-8px}
+.event-date{
+  font-family:'Roboto Mono',monospace;
+  font-size:.875rem;font-weight:500;
+}
+.event-date .day{
+  display:block;font-size:1.75rem;font-weight:700;
+  line-height:1;color:var(--red);
+}
+.event-date .month{
+  text-transform:uppercase;letter-spacing:.1em;
+  font-size:.75rem;color:var(--gray-700);
+}
+.event-title{
+  grid-column:span 3;
+  font-size:1.125rem;font-weight:600;line-height:1.35;
+}
+.event-venue{
+  font-size:.875rem;color:var(--gray-700);
+  line-height:1.5;
+}
+.event-venue strong{
+  display:block;color:var(--black);font-weight:500;
+  margin-bottom:4px;
+}
+.event-type{
+  font-family:'Roboto Mono',monospace;
+  font-size:.6875rem;text-transform:uppercase;
+  letter-spacing:.1em;
+  border:1px solid var(--black);
+  display:inline-block;padding:4px 10px;
+  justify-self:end;
+  white-space:nowrap;
+}
+.event-row.sold-out{opacity:.45}
+.event-row.sold-out .event-type{background:var(--black);color:var(--white)}
+.site-footer{
+  padding:calc(var(--unit)*8) 0;
+}
+.footer-grid{
+  display:grid;grid-template-columns:repeat(12,1fr);gap:calc(var(--unit)*3);
+}
+.footer-brand{grid-column:1/span 4}
+.footer-brand h3{font-size:1.25rem;font-weight:800;margin-bottom:calc(var(--unit)*2)}
+.footer-brand p{font-size:.875rem;color:var(--gray-700);line-height:1.6;max-width:36ch}
+.footer-col{font-size:.8125rem}
+.footer-col h4{
+  font-family:'Roboto Mono',monospace;
+  font-size:.625rem;text-transform:uppercase;
+  letter-spacing:.15em;color:var(--gray-500);
+  margin-bottom:calc(var(--unit)*2);
+}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:calc(var(--unit)*1.5)}
+.footer-col a{color:var(--black);text-decoration:none}
+.footer-col a:hover{color:var(--red)}
+.footer-bottom{
+  margin-top:calc(var(--unit)*8);
+  padding-top:calc(var(--unit)*3);
+  border-top:1px solid var(--black);
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:'Roboto Mono',monospace;
+  font-size:.6875rem;color:var(--gray-500);
+}
+.footer-bottom .colophon{
+  display:flex;gap:calc(var(--unit)*4);
+}
+@media(max-width:900px){
+  .header-grid{grid-template-columns:1fr}
+  .main-nav ul{flex-wrap:wrap;gap:calc(var(--unit)*3)}
+  .meta{text-align:left}
+  .hero-title-block,.hero-lead-block,.section-title,.section-desc,.statement-text{grid-column:1/-1}
+  .hero-lead-block{border-left:none;padding-left:0;border-top:1px solid var(--black);padding-top:calc(var(--unit)*3);margin-top:calc(var(--unit)*4)}
+  .section-index{grid-column:1/-1;margin-bottom:calc(var(--unit)*2)}
+  .hero-meta-row,.card,.footer-brand{grid-column:span 6}
+  .event-row{grid-template-columns:80px 1fr auto;gap:calc(var(--unit)*2)}
+  .event-title,.event-venue{grid-column:2}
+  .event-venue{margin-top:calc(var(--unit)*1)}
+  .event-type{grid-column:3;justify-self:end;align-self:start}
+  .footer-col{grid-column:span 6}
+}
+@media(max-width:560px){
+  .hero-meta-row,.card,.footer-brand,.footer-col{grid-column:1/-1}
+  .footer-bottom{flex-direction:column;gap:calc(var(--unit)*2);align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<div class="grid-markers"></div>
+
+<header class="site-header">
+  <div class="container">
+    <div class="header-grid">
+      <div class="brand">
+        <div class="brand-mark">TYPO</div>
+        <div class="brand-sub">Typografisches Archiv<br>Zürich · Est. 1954</div>
+      </div>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#" class="active">Archiv</a></li>
+          <li><a href="#">Sammlung</a></li>
+          <li><a href="#">Ausstellungen</a></li>
+          <li><a href="#">Veranstaltungen</a></li>
+          <li><a href="#">Publikationen</a></li>
+          <li><a href="#">Besuch</a></li>
+        </ul>
+      </nav>
+      <div class="meta">
+        <div>Mittwoch — Samstag</div>
+        <div>10:00 — 18:00 Uhr</div>
+        <div class="date">12. Aug 2026</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-number">047 / 2026</div>
+    <div class="hero-grid">
+      <div class="hero-title-block">
+        <h1 class="hero-title">
+          Die Schrift<br>
+          ist die <em>Geometrie</em><br>
+          der <em>Seele.</em>
+        </h1>
+      </div>
+      <div class="hero-lead-block">
+        <div class="hero-lead-label">Vorwort / Director's Note</div>
+        <p class="hero-lead">
+          六十年来，我们致力于保存、研究与展示现代字体排印的视觉遗产。<strong>客观性是我们唯一的立场，网格是我们唯一的美学。</strong> 本期展览聚焦 1950–1975 年间瑞士平面设计的黄金年代，收录了来自 Müller-Brockmann、Hofmann、Neuburg 及 Ruder 的超过 320 件原作。
+        </p>
+      </div>
+    </div>
+    <div class="hero-meta-row">
+      <div>
+        <div class="meta-cell-label">Aktuelle Ausstellung</div>
+        <div class="meta-cell-value">Die Systeme<br>des Stils</div>
+      </div>
+      <div>
+        <div class="meta-cell-label">Dauer</div>
+        <div class="meta-cell-value">03. Juni —<br>27. Sep 2026</div>
+      </div>
+      <div>
+        <div class="meta-cell-label">Eintritt</div>
+        <div class="meta-cell-value">CHF 14 / 8<br>Mitglieder frei</div>
+      </div>
+      <div>
+        <div class="meta-cell-label">Katalog</div>
+        <div class="meta-cell-value small">216 Seiten<br>ISBN 978-3-9050-047-2</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-index">§ 01</div>
+      <h2 class="section-title">Schriftproben aus der Sammlung</h2>
+      <p class="section-desc">
+        从国际风格创立之初的无衬线试验，到70年代对网格系统的反思性突破。本馆收藏涵盖了瑞士字体排印史上每一个关键转折时期的代表作品。
+      </p>
+    </div>
+    <div class="collection-grid">
+
+      <article class="card">
+        <div class="card-num"><span>SP-1954-001</span><span class="tag">Sans Serif</span></div>
+        <div class="card-figure"><div class="specimen">Aa</div></div>
+        <h3 class="card-title">Helvetica (Neue Haas Grotesk)</h3>
+        <div class="card-meta"><span>Max Miedinger</span><span>1957 · Haas</span></div>
+        <p class="card-desc">现代无衬线字体的基准线。中性、客观、匿名，Hauptsatz 排版的默认之选，亦是瑞士风格最广为人知的视觉符号。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-num"><span>SP-1952-014</span><span class="tag">Serif</span></div>
+        <div class="card-figure"><div class="specimen">Bb</div></div>
+        <h3 class="card-title">Univers Light Italic</h3>
+        <div class="card-meta"><span>Adrian Frutiger</span><span>1957 · Deberny</span></div>
+        <p class="card-desc">首款以编号系统标注字重与字宽的家族字体。从 45 Light 到 87 Extra Black Condensed，21 款变体构成完整的层级体系。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-num"><span>SP-1962-033</span><span class="tag">Display</span></div>
+        <div class="card-figure"><div class="specimen">Cc</div></div>
+        <h3 class="card-title">Akzidenz Grotesk</h3>
+        <div class="card-meta"><span>Ferdinand Theinhardt</span><span>1898 · Berthold</span></div>
+        <p class="card-desc">一切现代无衬线字体的共同祖先。Swiss Style 的精神来源，Jan Tschichold 称其为"所有 Grotesk 的原型"。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-num"><span>SP-1968-007</span><span class="tag">Serif</span></div>
+        <div class="card-figure"><div class="specimen">Dd</div></div>
+        <h3 class="card-title">Times New Roman</h3>
+        <div class="card-meta"><span>Stanley Morison</span><span>1931 · Monotype</span></div>
+        <p class="card-desc">与瑞士精神看似相悖的选择。Hofmann 在若干展览海报中的反常规使用，恰恰证明了理性框架内古典字体的当代生命力。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-num"><span>SP-1965-021</span><span class="tag">Grotesk</span></div>
+        <div class="card-figure"><div class="specimen">Ee</div></div>
+        <h3 class="card-title">Unica77</h3>
+        <div class="card-meta"><span>Team'77</span><span>1977 · Haas</span></div>
+        <p class="card-desc">瑞士七人小组对 Helvetica 的回应之作。略微宽阔的字怀与舒展的间距，造就了一种更温暖、更具人文气息的"瑞士变体"。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-num"><span>SP-1971-046</span><span class="tag">Mono</span></div>
+        <div class="card-figure"><div class="specimen">Ff</div></div>
+        <h3 class="card-title">Univers Typewriter 67</h3>
+        <div class="card-meta"><span>Adrian Frutiger</span><span>1970 · IBM</span></div>
+        <p class="card-desc">等宽家族的黑色款。在 1970 年代的瑞士办公文书标准中占有一席之地，也是数据可视化与信息设计的早期得力工具。</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="container">
+    <div class="statement-grid">
+      <div class="statement-label">Credo · 档案信条</div>
+      <div class="statement-text">
+        <p class="statement-quote">
+          设计不是为了<em>表达</em>设计师，而是为了<em>传达</em>内容。<br>
+          字间距应当像呼吸一样被<em>感觉到</em>，而不是被<em>看到</em>。<br>
+          网格是自由的框架，不是<em>束缚</em>。
+        </p>
+        <div class="statement-cite">
+          <span>— Josef Müller-Brockmann, 1961</span>
+          <span>Gestaltungsprobleme des Grafikers</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="events">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-index">§ 02</div>
+      <h2 class="section-title">Veranstaltungen August / September</h2>
+      <p class="section-desc">
+        讲座、对谈、工作坊与开放日。我们相信字体排印不是纯粹的静观之物，而必须通过讨论、书写与亲手实践被理解。
+      </p>
+    </div>
+    <div class="event-list">
+      <div class="event-row">
+        <div class="event-date"><span class="day">15</span><span class="month">Aug</span></div>
+        <h3 class="event-title">Helvetias Erben — 无衬线字体的战后扩张</h3>
+        <div class="event-venue">
+          <strong>Vortragssaal A</strong>
+          Limmatstrasse 265, Zürich
+        </div>
+        <div class="event-venue">
+          <strong>Dr. Ludovic Balland</strong>
+          Basel Hochschule für Gestaltung
+        </div>
+        <div class="event-type">Vortrag · 19:00</div>
+      </div>
+      <div class="event-row">
+        <div class="event-date"><span class="day">22</span><span class="month">Aug</span></div>
+        <h3 class="event-title">Rastersysteme / 网格系统：从数学直觉到 CSS Grid</h3>
+        <div class="event-venue">
+          <strong>Workshopraum 2</strong>
+          Workshopraum 2, 3. OG
+        </div>
+        <div class="event-venue">
+          <strong>Norman B. Rüeger</strong>
+          12 Plätze · mit Material
+        </div>
+        <div class="event-type">Workshop · 10:00</div>
+      </div>
+      <div class="event-row">
+        <div class="event-date"><span class="day">05</span><span class="month">Sep</span></div>
+        <h3 class="event-title">Emil Ruder: Typografie als Handwerk</h3>
+        <div class="event-venue">
+          <strong>Ausstellungsrundgang</strong>
+          Halle 3, Ebene 2
+        </div>
+        <div class="event-venue">
+          <strong>Kuratorin Sarah Klein</strong>
+          Dauer: 90 Minuten
+        </div>
+        <div class="event-type">Führung · 14:00</div>
+      </div>
+      <div class="event-row">
+        <div class="event-date"><span class="day">12</span><span class="month">Sep</span></div>
+        <h3 class="event-title">Lettern aus Metall — 手动排字体验课（已满）</h3>
+        <div class="event-venue">
+          <strong>Druckwerkstatt</strong>
+          Sihlquai 131, Zürich
+        </div>
+        <div class="event-venue">
+          <strong>Meister Michael Hofmann</strong>
+          Warteliste offen
+        </div>
+        <div class="event-type">Sold out</div>
+      </div>
+      <div class="event-row sold-out">
+        <div class="event-date"><span class="day">24</span><span class="month">Sep</span></div>
+        <h3 class="event-title">平面设计史中的瑞士坐标：1950 – 1975（已满）</h3>
+        <div class="event-venue">
+          <strong>Auditorium Maximum</strong>
+          Universität Zürich
+        </div>
+        <div class="event-venue">
+          <strong>Prof. Dr. Henri Stern</strong>
+          250 Plätze · ausgebucht
+        </div>
+        <div class="event-type">Sold out</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Typografisches Archiv Zürich</h3>
+        <p>我们收集、保存并研究现代字体排印的物质与知识遗产，向任何对视觉传达抱有疑问的人开放。</p>
+      </div>
+      <div class="footer-col" style="grid-column:span 2">
+        <h4>Besuch</h4>
+        <ul>
+          <li>Limmatstrasse 265</li>
+          <li>8005 Zürich, Schweiz</li>
+          <li>+41 44 000 00 00</li>
+          <li>info@typoarchiv.ch</li>
+        </ul>
+      </div>
+      <div class="footer-col" style="grid-column:span 2">
+        <h4>Öffnungszeiten</h4>
+        <ul>
+          <li>Mi — Fr: 10 – 18 Uhr</li>
+          <li>Sa: 10 – 17 Uhr</li>
+          <li>So — Di: Geschlossen</li>
+          <li>Feiertage: geschlossen</li>
+        </ul>
+      </div>
+      <div class="footer-col" style="grid-column:span 2">
+        <h4>Informieren</h4>
+        <ul>
+          <li><a href="#">Newsletter</a></li>
+          <li><a href="#">Mitgliedschaft</a></li>
+          <li><a href="#">Presse</a></li>
+          <li><a href="#">Berufliche Bildung</a></li>
+        </ul>
+      </div>
+      <div class="footer-col" style="grid-column:span 2">
+        <h4>Folge uns</h4>
+        <ul>
+          <li><a href="#">Instagram / @typoarchivzh</a></li>
+          <li><a href="#">Are.na / typoarchiv</a></li>
+          <li><a href="#">RSS Feed</a></li>
+          <li><a href="#">Podcast · Typoton</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Typografisches Archiv Zürich / Alle Rechte vorbehalten</div>
+      <div class="colophon">
+        <span>Gesetzt in Inter &amp; Roboto Mono</span>
+        <span>12-Spalten Raster · 8px Baseline</span>
+        <span>Barrierefrei · WCAG 2.1 AA</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

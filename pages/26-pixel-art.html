@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>像素工坊 - 8-bit 复古游戏商店</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; image-rendering: pixelated; }
+  body {
+    font-family: 'Press Start 2P', cursive;
+    background: #1a1c2c;
+    color: #f4f4f4;
+    line-height: 1.8;
+    min-height: 100vh;
+    image-rendering: pixelated;
+    -ms-interpolation-mode: nearest-neighbor;
+  }
+  .pixel-border {
+    border: 4px solid #000;
+    box-shadow:
+      4px 0 0 0 #000,
+      -4px 0 0 0 #000,
+      0 4px 0 0 #000,
+      0 -4px 0 0 #000,
+      4px 4px 0 0 #000,
+      -4px 4px 0 0 #000,
+      4px -4px 0 0 #000,
+      -4px -4px 0 0 #000;
+  }
+  .pixel-box {
+    background: #41a6f6;
+    padding: 16px;
+    border-style: solid;
+    border-width: 4px;
+    border-color: #fff #7209b7 #7209b7 #fff;
+  }
+  .pixel-box-dark {
+    background: #29366f;
+    padding: 16px;
+    border-style: solid;
+    border-width: 4px;
+    border-color: #566c86 #1b263b #1b263b #566c86;
+  }
+  .pixel-btn {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    padding: 12px 20px;
+    background: #ffcd75;
+    color: #1a1c2c;
+    border: none;
+    cursor: pointer;
+    border-style: solid;
+    border-width: 4px;
+    border-color: #fff48f #a95e1c #a95e1c #fff48f;
+    transition: all 0.05s;
+  }
+  .pixel-btn:hover {
+    background: #fff48f;
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 #1a1c2c;
+  }
+  .pixel-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+    border-color: #a95e1c #fff48f #fff48f #a95e1c;
+  }
+  header {
+    background: #5d2e46;
+    padding: 24px 16px;
+    border-bottom: 8px solid #ef7d57;
+    text-align: center;
+  }
+  header h1 {
+    font-size: 18px;
+    color: #ffcd75;
+    text-shadow: 4px 4px 0 #7209b7;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  header .subtitle {
+    font-size: 8px;
+    color: #94b0c2;
+    letter-spacing: 1px;
+  }
+  nav {
+    background: #333c57;
+    padding: 0;
+    border-bottom: 4px solid #000;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0;
+  }
+  nav a {
+    font-size: 8px;
+    color: #f4f4f4;
+    text-decoration: none;
+    padding: 16px 14px;
+    display: inline-block;
+    border-right: 4px solid #1a1c2c;
+    transition: background 0.1s;
+  }
+  nav a:first-child { border-left: 4px solid #1a1c2c; }
+  nav a:hover { background: #ef7d57; color: #1a1c2c; }
+  nav a.active { background: #ffcd75; color: #1a1c2c; }
+  main {
+    max-width: 960px;
+    margin: 32px auto;
+    padding: 0 16px;
+  }
+  .hero {
+    margin-bottom: 32px;
+  }
+  .hero-display {
+    background: #566c86;
+    padding: 32px;
+    text-align: center;
+    border: 8px solid #1a1c2c;
+    position: relative;
+  }
+  .hero-display::before {
+    content: "";
+    position: absolute;
+    top: 8px; left: 8px; right: 8px; bottom: 8px;
+    border: 4px dashed #94b0c2;
+    pointer-events: none;
+  }
+  .hero-sprite {
+    font-size: 64px;
+    margin: 16px 0;
+    filter: drop-shadow(8px 8px 0 #1a1c2c);
+    animation: bounce 1s steps(2) infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .hero h2 {
+    font-size: 14px;
+    color: #ffcd75;
+    margin: 16px 0;
+    text-shadow: 3px 3px 0 #1a1c2c;
+  }
+  .hero p {
+    font-size: 8px;
+    color: #f4f4f4;
+    max-width: 600px;
+    margin: 0 auto 20px;
+  }
+  .section-title {
+    font-size: 12px;
+    color: #ffcd75;
+    padding: 12px;
+    background: #5d2e46;
+    margin-bottom: 20px;
+    border-left: 8px solid #ef7d57;
+  }
+  .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .product-card {
+    background: #29366f;
+    padding: 16px;
+    border-style: solid;
+    border-width: 4px;
+    border-color: #566c86 #1a1c2c #1a1c2c #566c86;
+    transition: transform 0.1s;
+  }
+  .product-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0 #1a1c2c;
+  }
+  .product-icon {
+    font-size: 48px;
+    text-align: center;
+    padding: 16px;
+    background: #41a6f6;
+    border: 4px solid #1a1c2c;
+    margin-bottom: 12px;
+  }
+  .product-name {
+    font-size: 9px;
+    color: #ffcd75;
+    margin-bottom: 8px;
+  }
+  .product-desc {
+    font-size: 7px;
+    color: #94b0c2;
+    margin-bottom: 12px;
+    min-height: 40px;
+  }
+  .product-price {
+    font-size: 11px;
+    color: #73eff7;
+    margin-bottom: 12px;
+  }
+  .stats-panel {
+    background: #29366f;
+    padding: 20px;
+    margin-bottom: 32px;
+    border: 4px solid #1a1c2c;
+  }
+  .stat-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 12px;
+  }
+  .stat-label {
+    font-size: 8px;
+    color: #ffcd75;
+    min-width: 120px;
+  }
+  .stat-bar {
+    flex: 1;
+    height: 20px;
+    background: #1a1c2c;
+    border: 2px solid #566c86;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-fill {
+    height: 100%;
+    transition: width 0.5s steps(10);
+  }
+  .stat-fill.hp { background: linear-gradient(90deg, #b13e53, #ef7d57); width: 78%; }
+  .stat-fill.mp { background: linear-gradient(90deg, #3b5dc9, #41a6f6); width: 55%; }
+  .stat-fill.xp { background: linear-gradient(90deg, #38b764, #73eff7); width: 42%; }
+  .stat-val {
+    font-size: 8px;
+    color: #f4f4f4;
+    min-width: 60px;
+    text-align: right;
+  }
+  .dialog-box {
+    background: #000;
+    color: #fff;
+    padding: 16px;
+    border: 4px solid #fff;
+    margin-bottom: 32px;
+    font-size: 9px;
+    position: relative;
+  }
+  .dialog-box::after {
+    content: "▼";
+    position: absolute;
+    right: 16px;
+    bottom: 12px;
+    color: #ffcd75;
+    animation: blink 0.8s steps(2) infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+  .inventory {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+    margin-bottom: 32px;
+  }
+  .inv-slot {
+    aspect-ratio: 1;
+    background: #29366f;
+    border: 3px solid #1a1c2c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background 0.1s;
+  }
+  .inv-slot.filled { background: #333c57; }
+  .inv-slot:hover { background: #ef7d57; }
+  footer {
+    background: #5d2e46;
+    padding: 24px 16px;
+    border-top: 8px solid #ef7d57;
+    text-align: center;
+  }
+  footer p {
+    font-size: 7px;
+    color: #94b0c2;
+    margin-bottom: 8px;
+  }
+  .coin-display {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #29366f;
+    padding: 8px 16px;
+    border: 4px solid #1a1c2c;
+    margin-bottom: 16px;
+  }
+  .coin-display .coin {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background: #ffcd75;
+    border-radius: 50%;
+    border: 2px solid #a95e1c;
+  }
+  .coin-display span { font-size: 10px; color: #ffcd75; }
+  @media (max-width: 600px) {
+    header h1 { font-size: 12px; }
+    .hero h2 { font-size: 10px; }
+    .hero-sprite { font-size: 48px; }
+    nav a { font-size: 6px; padding: 12px 8px; }
+    .inventory { grid-template-columns: repeat(4, 1fr); }
+    .stat-label { min-width: 80px; font-size: 7px; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>★ 像 素 工 坊 ★</h1>
+    <div class="subtitle">◆ 8-BIT RETRO GAME SHOP ◆ EST. 1985 ◆</div>
+  </header>
+
+  <nav>
+    <a href="#" class="active">首 页</a>
+    <a href="#">商 店</a>
+    <a href="#">装 备</a>
+    <a href="#">任 务</a>
+    <a href="#">公 会</a>
+    <a href="#">设 置</a>
+  </nav>
+
+  <main>
+    <div class="coin-display" style="text-align:center;margin:16px auto;display:flex;justify-content:center;width:fit-content;">
+      <span class="coin"></span>
+      <span id="coins">金 币: 8,642</span>
+    </div>
+
+    <section class="hero">
+      <div class="hero-display">
+        <div class="hero-sprite">🐉</div>
+        <h2>★ 神 秘 宝 箱 出 现 了 ★</h2>
+        <p>传说中的勇者啊！像素工坊新到了一批限定复古游戏卡带。现在购买可获得额外经验值和稀有装备！探索8-bit世界的无限可能。</p>
+        <button class="pixel-btn" onclick="openChest()">▶ 打 开 宝 箱</button>
+      </div>
+    </section>
+
+    <div class="dialog-box">
+      &gt; 欢迎来到像素工坊，冒险者！<br>
+      &gt; 今天有什么可以帮您的吗？<br>
+      &gt; 我们刚进了一批新的卡带，非常热销哦！
+    </div>
+
+    <h2 class="section-title">▶ 热 卖 商 品</h2>
+    <div class="products">
+      <div class="product-card">
+        <div class="product-icon">🎮</div>
+        <div class="product-name">复 古 掌 机 GBA</div>
+        <div class="product-desc">经典32位掌上游戏机，背光屏幕，可充电电池。</div>
+        <div class="product-price">¥ 498</div>
+        <button class="pixel-btn" style="width:100%;">购 买</button>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">💾</div>
+        <div class="product-name">FC 红 白 机 卡 带</div>
+        <div class="product-desc">400合1经典合集，魂斗罗+超级玛丽+双截龙。</div>
+        <div class="product-price">¥ 128</div>
+        <button class="pixel-btn" style="width:100%;">购 买</button>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🕹️</div>
+        <div class="product-name">街 机 摇 杆 控 制 器</div>
+        <div class="product-desc">三和按钮+进口摇杆，支持PC/PS/Switch多平台。</div>
+        <div class="product-price">¥ 688</div>
+        <button class="pixel-btn" style="width:100%;">购 买</button>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">📺</div>
+        <div class="product-name">CRT 彩 色 显 像 管</div>
+        <div class="product-desc">14寸专业游戏监视器，低延迟，RGB输入。</div>
+        <div class="product-price">¥ 1,288</div>
+        <button class="pixel-btn" style="width:100%;">购 买</button>
+      </div>
+    </div>
+
+    <h2 class="section-title">▶ 玩 家 属 性</h2>
+    <div class="stats-panel">
+      <div class="stat-row">
+        <span class="stat-label">HP 生 命 力</span>
+        <div class="stat-bar"><div class="stat-fill hp" id="hpBar"></div></div>
+        <span class="stat-val" id="hpVal">780/1000</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">MP 魔 法 力</span>
+        <div class="stat-bar"><div class="stat-fill mp" id="mpBar"></div></div>
+        <span class="stat-val" id="mpVal">275/500</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">XP 经 验 值</span>
+        <div class="stat-bar"><div class="stat-fill xp" id="xpBar"></div></div>
+        <span class="stat-val" id="xpVal">4,200/10,000</span>
+      </div>
+    </div>
+
+    <h2 class="section-title">▶ 物 品 栏</h2>
+    <div class="inventory" id="inventory"></div>
+  </main>
+
+  <footer>
+    <p>© 2024 PIXEL WORKSHOP - 像素工坊 版权所有</p>
+    <p>★ PRESS START TO CONTINUE ★</p>
+    <p style="margin-top:12px; color:#ffcd75;">联 系 我 们: 1-800-8BIT-GAME</p>
+  </footer>
+
+<script>
+  const items = ['⚔️','🛡️','🧪','💎','🔮','🗝️','📜','🪙','🎯','🧙','🍖','🏹','👑','💍','🔱',''];
+  const inv = document.getElementById('inventory');
+  items.forEach((item, i) => {
+    const slot = document.createElement('div');
+    slot.className = 'inv-slot' + (item ? ' filled' : '');
+    slot.textContent = item;
+    slot.title = item ? '物品 ' + (i+1) : '空槽位';
+    slot.addEventListener('click', () => {
+      if (item) {
+        slot.style.transform = 'scale(1.2)';
+        setTimeout(() => slot.style.transform = '', 150);
+      }
+    });
+    inv.appendChild(slot);
+  });
+
+  let coins = 8642;
+  function openChest() {
+    const rewards = [50, 100, 200, 500, 1000];
+    const reward = rewards[Math.floor(Math.random() * rewards.length)];
+    coins += reward;
+    document.getElementById('coins').textContent = '金 币: ' + coins.toLocaleString();
+    alert('★ 恭 喜 获 得 ★\n\n💰 金币 +' + reward + '\n\n总金币: ' + coins.toLocaleString());
+  }
+
+  let hp = 780, mp = 275, xp = 4200;
+  setInterval(() => {
+    if (Math.random() > 0.95) {
+      hp = Math.min(1000, hp + Math.floor(Math.random() * 20));
+      mp = Math.min(500, mp + Math.floor(Math.random() * 15));
+      xp = Math.min(10000, xp + Math.floor(Math.random() * 50));
+      document.getElementById('hpVal').textContent = hp + '/1000';
+      document.getElementById('mpVal').textContent = mp + '/500';
+      document.getElementById('xpVal').textContent = xp.toLocaleString() + '/10,000';
+      document.getElementById('hpBar').style.width = (hp/10) + '%';
+      document.getElementById('mpBar').style.width = (mp/5) + '%';
+      document.getElementById('xpBar').style.width = (xp/100) + '%';
+    }
+  }, 800);
+</script>
+</body>
+</html>

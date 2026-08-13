@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEON MELT ⚡ 酸性图形实验室 // ACID GRAPHICS LAB</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Bungee+Shade&family=Rubik+Glitch&family=VT323&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --lime:#C0FF00;
+  --acid:#39FF14;
+  --electric:#BF00FF;
+  --cyan:#00FFFF;
+  --magenta:#FF00FF;
+  --chrome-start:#e8e8e8;
+  --chrome-mid:#ffffff;
+  --chrome-dark:#808080;
+}
+html{scroll-behavior:smooth}
+body{
+  background:#0a0a0a;
+  color:#fff;
+  font-family:'Orbitron',sans-serif;
+  overflow-x:hidden;
+  cursor:crosshair;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,255,255,.03) 2px 3px);
+  pointer-events:none;z-index:9998;
+}
+body::after{
+  content:"";
+  position:fixed;inset:0;
+  background:radial-gradient(circle at center,transparent 60%,rgba(191,0,255,.15) 100%);
+  pointer-events:none;z-index:9997;
+  animation:vignette 8s ease-in-out infinite alternate;
+}
+@keyframes vignette{
+  0%{opacity:.6}100%{opacity:1}
+}
+nav{
+  position:sticky;top:0;z-index:999;
+  padding:16px 32px;
+  display:flex;justify-content:space-between;align-items:center;
+  backdrop-filter:blur(20px);
+  background:linear-gradient(90deg,rgba(192,255,0,.1),rgba(191,0,255,.1),rgba(0,255,255,.1));
+  border-bottom:1px solid rgba(192,255,0,.3);
+}
+.nav-logo{
+  font-family:'Bungee Shade',cursive;
+  font-size:24px;
+  background:linear-gradient(180deg,#fff 0%,var(--chrome-start) 30%,var(--chrome-dark) 50%,var(--chrome-mid) 70%,#fff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 30px rgba(192,255,0,.5);
+  letter-spacing:2px;
+}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{
+  color:#fff;text-decoration:none;font-size:13px;
+  text-transform:uppercase;letter-spacing:2px;
+  position:relative;padding:4px 0;
+  transition:all .3s;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:0;
+  width:0;height:2px;
+  background:linear-gradient(90deg,var(--lime),var(--electric),var(--cyan));
+  transition:width .3s;
+}
+.nav-links a:hover{color:var(--lime)}
+.nav-links a:hover::after{width:100%}
+.hero{
+  min-height:100vh;
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.swirl-bg{
+  position:absolute;inset:-20%;
+  background:
+    conic-gradient(from 0deg at 30% 40%,var(--lime),transparent 30%),
+    conic-gradient(from 120deg at 70% 60%,var(--electric),transparent 40%),
+    conic-gradient(from 240deg at 50% 50%,var(--cyan),transparent 35%),
+    radial-gradient(circle at 80% 20%,var(--magenta),transparent 40%),
+    #0a0a0a;
+  filter:blur(80px) saturate(1.8);
+  animation:swirl 20s linear infinite;
+}
+@keyframes swirl{
+  0%{transform:rotate(0deg) scale(1)}
+  50%{transform:rotate(180deg) scale(1.1)}
+  100%{transform:rotate(360deg) scale(1)}
+}
+.hero-content{
+  position:relative;z-index:2;text-align:center;padding:40px 24px;
+}
+.hero-tag{
+  font-family:'VT323',monospace;
+  font-size:20px;color:var(--lime);
+  letter-spacing:4px;margin-bottom:16px;
+  animation:flicker 2s infinite;
+}
+@keyframes flicker{
+  0%,100%{opacity:1}
+  48%{opacity:1}
+  50%{opacity:.3}
+  52%{opacity:1}
+  78%{opacity:1}
+  80%{opacity:.5}
+  82%{opacity:1}
+}
+.hero-title{
+  font-family:'Rubik Glitch',system-ui;
+  font-size:clamp(60px,14vw,200px);
+  font-weight:900;
+  line-height:.9;
+  background:
+    linear-gradient(180deg,#fff 0%,#f0f0f0 20%,#808080 45%,#404040 50%,#808080 55%,#f0f0f0 80%,#fff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 40px var(--electric)) drop-shadow(0 0 80px var(--lime));
+  position:relative;
+}
+.hero-title::before{
+  content:attr(data-text);
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,var(--lime),var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  transform:translate(4px,4px);
+  opacity:.6;z-index:-1;
+}
+.hero-title::after{
+  content:attr(data-text);
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,var(--magenta),var(--electric));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  transform:translate(-4px,-4px);
+  opacity:.6;z-index:-1;
+}
+.hero-sub{
+  margin-top:32px;
+  font-size:clamp(16px,2.5vw,24px);
+  color:var(--cyan);
+  letter-spacing:6px;text-transform:uppercase;
+  text-shadow:0 0 20px var(--cyan);
+}
+.hero-cta{
+  margin-top:48px;
+  display:flex;gap:24px;justify-content:center;flex-wrap:wrap;
+}
+.btn-acid{
+  position:relative;
+  padding:18px 44px;
+  font-family:'Orbitron',sans-serif;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--lime),var(--acid));
+  color:#0a0a0a;
+  clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);
+  transition:all .3s;
+  box-shadow:0 0 40px rgba(192,255,0,.5);
+}
+.btn-acid:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 60px rgba(192,255,0,.8);
+}
+.btn-chrome{
+  position:relative;
+  padding:18px 44px;
+  font-family:'Orbitron',sans-serif;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  cursor:pointer;
+  background:linear-gradient(180deg,#fff 0%,#d0d0d0 25%,#909090 50%,#d0d0d0 75%,#fff 100%);
+  color:#0a0a0a;
+  border:2px solid var(--electric);
+  clip-path:polygon(0 0,92% 0,100% 100%,8% 100%);
+  transition:all .3s;
+}
+.btn-chrome:hover{
+  box-shadow:0 0 40px var(--electric);
+  text-shadow:0 0 8px var(--magenta);
+}
+.section{
+  padding:120px 24px;
+  max-width:1400px;margin:0 auto;
+  position:relative;
+}
+.section-head{
+  text-align:center;margin-bottom:80px;
+}
+.section-label{
+  font-family:'VT323',monospace;
+  font-size:18px;color:var(--cyan);
+  letter-spacing:4px;
+  border:1px solid var(--cyan);
+  display:inline-block;padding:4px 16px;
+  box-shadow:0 0 20px rgba(0,255,255,.3);
+  margin-bottom:20px;
+}
+.section-title{
+  font-family:'Bungee Shade',cursive;
+  font-size:clamp(36px,6vw,72px);
+  background:
+    linear-gradient(135deg,var(--lime),var(--cyan),var(--electric),var(--magenta));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 20px rgba(191,0,255,.5));
+}
+.service-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:32px;
+}
+.service-card{
+  position:relative;
+  padding:40px 32px;
+  background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+  border:1px solid rgba(192,255,0,.2);
+  backdrop-filter:blur(10px);
+  overflow:hidden;
+  transition:all .4s;
+}
+.service-card::before{
+  content:"";
+  position:absolute;top:-50%;right:-50%;width:200%;height:200%;
+  background:conic-gradient(from 0deg,transparent,var(--lime),transparent 30%);
+  animation:rotate 4s linear infinite;
+  opacity:0;transition:opacity .4s;
+}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.service-card:hover::before{opacity:.3}
+.service-card:hover{
+  transform:translateY(-8px);
+  border-color:var(--lime);
+  box-shadow:0 20px 60px rgba(192,255,0,.2);
+}
+.service-card>*{position:relative;z-index:1}
+.service-icon{
+  width:72px;height:72px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;
+  margin-bottom:24px;
+  background:linear-gradient(135deg,var(--electric),var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 20px var(--electric));
+  position:relative;
+}
+.service-icon::before{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    linear-gradient(135deg,rgba(192,255,0,.2),rgba(191,0,255,.2));
+  border:1px solid rgba(192,255,0,.5);
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+}
+.service-card h3{
+  font-size:22px;
+  margin-bottom:12px;
+  color:var(--lime);
+  letter-spacing:2px;
+}
+.service-card p{
+  font-size:14px;line-height:1.8;
+  color:rgba(255,255,255,.7);
+}
+.showcase{
+  padding:120px 0;
+  background:
+    linear-gradient(180deg,transparent,rgba(191,0,255,.1),transparent);
+}
+.showcase-wrap{max-width:1400px;margin:0 auto;padding:0 24px}
+.chrome-box{
+  aspect-ratio:16/9;
+  position:relative;
+  background:
+    radial-gradient(ellipse at 30% 20%,rgba(192,255,0,.4),transparent 50%),
+    radial-gradient(ellipse at 70% 80%,rgba(191,0,255,.4),transparent 50%),
+    linear-gradient(135deg,#1a1a1a,#0a0a0a);
+  border:1px solid rgba(255,255,255,.1);
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+}
+.chrome-cell{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(0,0,0,.3));
+  overflow:hidden;
+  transition:all .4s;
+}
+.chrome-cell:hover{
+  background:linear-gradient(180deg,rgba(192,255,0,.2),rgba(191,0,255,.2));
+}
+.cell-text{
+  font-family:'Bungee Shade',cursive;
+  font-size:clamp(24px,4vw,56px);
+  background:linear-gradient(180deg,#fff 0%,#e0e0e0 25%,#808080 50%,#404040 52%,#808080 55%,#e0e0e0 80%,#fff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  transform:rotate(-8deg);
+  transition:all .4s;
+}
+.chrome-cell:hover .cell-text{
+  transform:rotate(0deg) scale(1.1);
+  filter:drop-shadow(0 0 30px var(--lime));
+}
+.chrome-cell .blob{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(40px);
+  opacity:.7;
+}
+.chrome-cell:nth-child(1) .blob{width:200px;height:200px;background:var(--lime);top:-50px;left:-50px;animation:float 6s ease-in-out infinite}
+.chrome-cell:nth-child(2) .blob{width:240px;height:240px;background:var(--electric);bottom:-80px;right:-60px;animation:float 7s ease-in-out infinite reverse}
+.chrome-cell:nth-child(3) .blob{width:180px;height:180px;background:var(--cyan);top:50%;left:30%;animation:float 5s ease-in-out infinite}
+.chrome-cell:nth-child(4) .blob{width:220px;height:220px;background:var(--magenta);top:-40px;right:20%;animation:float 8s ease-in-out infinite}
+.chrome-cell:nth-child(5) .blob{width:260px;height:260px;background:var(--acid);bottom:-60px;left:-40px;animation:float 6.5s ease-in-out infinite reverse}
+.chrome-cell:nth-child(6) .blob{width:200px;height:200px;background:var(--lime);top:30%;right:-40px;animation:float 7.5s ease-in-out infinite}
+@keyframes float{
+  0%,100%{transform:translate(0,0)}
+  50%{transform:translate(30px,-30px)}
+}
+.tracklist{
+  max-width:1400px;margin:0 auto;padding:120px 24px;
+}
+.track-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:24px;
+}
+.track{
+  display:flex;align-items:center;gap:20px;
+  padding:20px;
+  background:rgba(255,255,255,.03);
+  border-left:4px solid var(--lime);
+  transition:all .3s;
+  cursor:pointer;
+}
+.track:hover{
+  background:rgba(192,255,0,.08);
+  transform:translateX(8px);
+  box-shadow:-20px 0 40px rgba(192,255,0,.15);
+}
+.track-num{
+  font-family:'Bungee Shade',cursive;
+  font-size:48px;
+  background:linear-gradient(135deg,var(--electric),var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  min-width:72px;
+}
+.track-info h4{
+  font-size:16px;color:#fff;letter-spacing:1px;
+  margin-bottom:4px;
+}
+.track-info p{
+  font-family:'VT323',monospace;
+  font-size:16px;color:var(--cyan);
+  letter-spacing:2px;
+}
+.track-wave{
+  margin-left:auto;
+  display:flex;gap:2px;align-items:center;height:32px;
+}
+.track-wave span{
+  display:block;width:3px;background:var(--lime);
+  border-radius:2px;
+  animation:wave 1.2s ease-in-out infinite;
+}
+.track-wave span:nth-child(1){animation-delay:-.3s}
+.track-wave span:nth-child(2){animation-delay:-.6s}
+.track-wave span:nth-child(3){animation-delay:-.9s}
+.track-wave span:nth-child(4){animation-delay:-1.2s}
+@keyframes wave{
+  0%,100%{height:8px;opacity:.5}
+  50%{height:28px;opacity:1;background:var(--electric)}
+}
+footer{
+  padding:80px 24px 40px;
+  border-top:1px solid rgba(192,255,0,.2);
+  text-align:center;
+  position:relative;
+}
+footer::before{
+  content:"";
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:60%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--lime),var(--electric),var(--cyan),transparent);
+}
+.footer-logo{
+  font-family:'Bungee Shade',cursive;
+  font-size:36px;margin-bottom:16px;
+  background:linear-gradient(135deg,var(--lime),var(--cyan),var(--electric));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 30px var(--electric));
+}
+.footer-meta{
+  font-family:'VT323',monospace;
+  font-size:18px;
+  color:rgba(255,255,255,.5);
+  letter-spacing:3px;
+}
+@media(max-width:700px){
+  .nav-links{display:none}
+  .hero-cta{flex-direction:column;align-items:center}
+  .btn-acid,.btn-chrome{width:100%;max-width:320px}
+  .chrome-box{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">⚡ NEON_MELT</div>
+  <ul class="nav-links">
+    <li><a href="#lab">LAB 实验室</a></li>
+    <li><a href="#showcase">SHOWCASE 案例</a></li>
+    <li><a href="#tracks">TRACKS 音轨</a></li>
+    <li><a href="#contact">CONTACT 联系</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="swirl-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">[SYSTEM ONLINE :: ACID_GRAPHICS_v2.0.77 ⚡]</div>
+    <h1 class="hero-title" data-text="MELT DOWN">MELT DOWN</h1>
+    <div class="hero-sub">液态金属 · 荧光幻觉 · 迷幻漩涡</div>
+    <div class="hero-cta">
+      <button class="btn-acid" onclick="enterLab()">☢ 进入实验室</button>
+      <button class="btn-chrome" onclick="toggleGlitch()">⚡ 触发故障</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="lab">
+  <div class="section-head">
+    <div class="section-label">// SERVICES_</div>
+    <h2 class="section-title">酸性服务矩阵</h2>
+  </div>
+  <div class="service-grid">
+    <div class="service-card">
+      <div class="service-icon">◆</div>
+      <h3>液态镀铬</h3>
+      <p>为你的品牌注入水银般的流动金属质感。文字、logo、产品图——我们用最新的着色器让一切融化成铬。</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✦</div>
+      <h3>荧光排版</h3>
+      <p>酸橙绿、电光紫、信号青——我们的字体实验室有超过200种失真/故障字体，让每个字都发光。</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✧</div>
+      <h3>漩涡生成</h3>
+      <p>实时流体模拟+色谱偏移，我们能为专辑封面、海报、NFT生成独一无二的迷幻漩涡图案。</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◈</div>
+      <h3>故障艺术</h3>
+      <p>故意引入数据错误：数据破碎、扫描线、RGB偏移、像素化——让完美变得有趣。</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">❖</div>
+      <h3>3D渲染</h3>
+      <p>Blender+C4D工作流，HDRI环境贴图，为赛博朋克产品拍摄虚构的金属渲染大片。</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⟡</div>
+      <h3>动态影像</h3>
+      <p>60fps网页动画、AE动态海报、TikTok短视频特效——让酸液在屏幕上真的流动。</p>
+    </div>
+  </div>
+</section>
+
+<section class="showcase" id="showcase">
+  <div class="showcase-wrap">
+    <div class="section-head">
+      <div class="section-label">// SHOWCASE_</div>
+      <h2 class="section-title">镀铬视觉档案</h2>
+    </div>
+    <div class="chrome-box">
+      <div class="chrome-cell"><span class="blob"></span><div class="cell-text">FLUX</div></div>
+      <div class="chrome-cell"><span class="blob"></span><div class="cell-text">CHROME</div></div>
+      <div class="chrome-cell"><span class="blob"></span><div class="cell-text">ACID</div></div>
+      <div class="chrome-cell"><span class="blob"></span><div class="cell-text">VOID</div></div>
+      <div class="chrome-cell"><span class="blob"></span><div class="cell-text">MELT</div></div>
+      <div class="chrome-cell"><span class="blob"></span><div class="cell-text">NEON</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="tracklist" id="tracks">
+  <div class="section-head">
+    <div class="section-label">// SOUNDTRACK_</div>
+    <h2 class="section-title">迷幻音轨 · 正在播放</h2>
+  </div>
+  <div class="track-grid">
+    <div class="track" onclick="playTrack(this)">
+      <div class="track-num">01</div>
+      <div class="track-info">
+        <h4>Lithium Drip</h4>
+        <p>3:47 · SYNTHWAVE</p>
+      </div>
+      <div class="track-wave"><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="track" onclick="playTrack(this)">
+      <div class="track-num">02</div>
+      <div class="track-info">
+        <h4>Chrome Sunset</h4>
+        <p>4:12 · FUTURE BASS</p>
+      </div>
+      <div class="track-wave"><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="track" onclick="playTrack(this)">
+      <div class="track-num">03</div>
+      <div class="track-info">
+        <h4>Acid Dreams</h4>
+        <p>5:30 · PSYTRANCE</p>
+      </div>
+      <div class="track-wave"><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="track" onclick="playTrack(this)">
+      <div class="track-num">04</div>
+      <div class="track-info">
+        <h4>Neon Corrosion</h4>
+        <p>3:58 · INDUSTRIAL</p>
+      </div>
+      <div class="track-wave"><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="track" onclick="playTrack(this)">
+      <div class="track-num">05</div>
+      <div class="track-info">
+        <h4>Liquid Metal</h4>
+        <p>6:04 · AMBIENT GLITCH</p>
+      </div>
+      <div class="track-wave"><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="track" onclick="playTrack(this)">
+      <div class="track-num">06</div>
+      <div class="track-info">
+        <h4>Swirl Portal</h4>
+        <p>4:41 · EXPERIMENTAL</p>
+      </div>
+      <div class="track-wave"><span></span><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-logo">⚡ NEON_MELT</div>
+  <div class="footer-meta">
+    CONTACT@NEONMELT.LAB · SHANGHAI // TOKYO // BERLIN<br>
+    © 2026 ACID GRAPHICS LAB / ALL RIGHTS MELTED
+  </div>
+</footer>
+
+<script>
+function enterLab(){
+  document.body.style.filter='hue-rotate(60deg) saturate(2)';
+  setTimeout(()=>document.body.style.filter='',600);
+}
+let glitchOn=false;
+function toggleGlitch(){
+  glitchOn=!glitchOn;
+  const titles=document.querySelectorAll('.hero-title, .section-title');
+  titles.forEach(t=>{
+    if(glitchOn){
+      t.style.animation='glitchAnim .3s infinite';
+      t.style.position='relative';
+    }else{
+      t.style.animation='';
+    }
+  });
+}
+const style=document.createElement('style');
+style.textContent=`@keyframes glitchAnim{
+  0%,100%{transform:translate(0)}
+  20%{transform:translate(-3px,2px)}
+  40%{transform:translate(3px,-1px)}
+  60%{transform:translate(-2px,-2px)}
+  80%{transform:translate(2px,1px)}
+}`;
+document.head.appendChild(style);
+function playTrack(el){
+  document.querySelectorAll('.track').forEach(t=>{
+    t.style.borderLeftColor='var(--lime)';
+    t.style.background='';
+  });
+  el.style.borderLeftColor='var(--electric)';
+  el.style.background='rgba(191,0,255,.12)';
+  enterLab();
+}
+</script>
+
+</body>
+</html>

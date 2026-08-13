@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蒸汽工坊 · Brass & Copper Aeroworks</title>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=UnifrakturCook:wght@700&family=Shadows+Into+Light&family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Special Elite', 'Courier New', monospace;
+    background: #2a1810;
+    background-image:
+      radial-gradient(ellipse at top, rgba(184,115,51,0.15), transparent 60%),
+      radial-gradient(ellipse at bottom, rgba(139,69,19,0.2), transparent 60%);
+    color: #e8d5a8;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.2 0 0 0 0 0.05 0 0 0 0.15 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.6;
+    z-index: 0;
+  }
+  .page { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+  .rivets {
+    position: fixed;
+    top: 10px; left: 10px; right: 10px; bottom: 10px;
+    border: 2px solid #8b6914;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .rivet {
+    position: absolute;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #d4a574, #8b6914 60%, #4a3010);
+    box-shadow: inset -2px -2px 3px rgba(0,0,0,0.5);
+  }
+  .rivet.tl { top: -7px; left: -7px; } .rivet.tr { top: -7px; right: -7px; }
+  .rivet.bl { bottom: -7px; left: -7px; } .rivet.br { bottom: -7px; right: -7px; }
+  .rivet.t1 { top: -7px; left: 25%; } .rivet.t2 { top: -7px; left: 50%; } .rivet.t3 { top: -7px; left: 75%; }
+  .rivet.b1 { bottom: -7px; left: 25%; } .rivet.b2 { bottom: -7px; left: 50%; } .rivet.b3 { bottom: -7px; left: 75%; }
+  .rivet.l1 { left: -7px; top: 25%; } .rivet.l2 { left: -7px; top: 50%; } .rivet.l3 { left: -7px; top: 75%; }
+  .rivet.r1 { right: -7px; top: 25%; } .rivet.r2 { right: -7px; top: 50%; } .rivet.r3 { right: -7px; top: 75%; }
+
+  .header {
+    position: relative;
+    padding: 40px 30px 20px;
+    border: 3px solid #8b6914;
+    background:
+      linear-gradient(180deg, rgba(60,35,18,0.95) 0%, rgba(40,22,10,0.95) 100%);
+    margin-bottom: 30px;
+    overflow: hidden;
+  }
+  .header::before,
+  .header::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 80px;
+    background:
+      linear-gradient(180deg, transparent 0%, rgba(184,115,51,0.3) 50%, transparent 100%);
+  }
+  .header::before { left: 0; border-right: 2px solid #8b6914; }
+  .header::after { right: 0; border-left: 2px solid #8b6914; }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .gear {
+    width: 80px; height: 80px;
+    animation: spin 12s linear infinite;
+  }
+  .gear.small { width: 50px; height: 50px; animation-direction: reverse; animation-duration: 8s; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  h1.brand {
+    font-family: 'UnifrakturCook', 'Cinzel', serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 6vw, 3.8rem);
+    color: transparent;
+    background: linear-gradient(180deg, #f4d03f 0%, #b8860b 40%, #8b6914 70%, #d4a574 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    letter-spacing: 4px;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.6);
+    -webkit-text-stroke: 0.5px rgba(0,0,0,0.3);
+  }
+  .tagline {
+    text-align: center;
+    color: #c49a6c;
+    letter-spacing: 4px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    margin: 5px 0 15px;
+  }
+  .tagline::before, .tagline::after { content: ' ⚙ '; color: #b8860b; }
+
+  .pressure-gauges {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 25px 0 0;
+    flex-wrap: wrap;
+  }
+  .gauge {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #3a2818, #1a0e06);
+    border: 4px solid #8b6914;
+    position: relative;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.8), 0 0 0 2px #4a3010, 0 4px 10px rgba(0,0,0,0.5);
+  }
+  .gauge::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    background:
+      repeating-conic-gradient(from 0deg, #8b6914 0deg 2deg, transparent 2deg 10deg);
+    -webkit-mask: radial-gradient(circle, transparent 55%, black 56%, black 70%, transparent 71%);
+    mask: radial-gradient(circle, transparent 55%, black 56%, black 70%, transparent 71%);
+    opacity: 0.6;
+  }
+  .gauge .needle {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 3px; height: 35px;
+    background: linear-gradient(180deg, #c0392b, #8b0000);
+    transform-origin: bottom center;
+    transform: translate(-50%, -100%) rotate(var(--angle, 30deg));
+    border-radius: 2px;
+    animation: wag 3s ease-in-out infinite alternate;
+  }
+  .gauge .needle::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 50%;
+    transform: translateX(-50%);
+    width: 10px; height: 10px;
+    background: radial-gradient(circle, #d4a574, #4a3010);
+    border-radius: 50%;
+  }
+  .gauge-label {
+    position: absolute;
+    bottom: -22px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
+    color: #c49a6c;
+    white-space: nowrap;
+    letter-spacing: 1px;
+  }
+  @keyframes wag {
+    0% { transform: translate(-50%, -100%) rotate(-40deg); }
+    100% { transform: translate(-50%, -100%) rotate(40deg); }
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+    background: linear-gradient(180deg, #4a3010, #2a1810);
+    border-top: 2px solid #8b6914;
+    border-bottom: 2px solid #8b6914;
+    margin-bottom: 30px;
+    padding: 0 10px;
+  }
+  .navbar a {
+    padding: 14px 24px;
+    color: #e8d5a8;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+    border-left: 1px solid #8b6914;
+    border-right: 1px solid #8b6914;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .navbar a:hover {
+    background: linear-gradient(180deg, #8b6914, #b8860b);
+    color: #2a1810;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.4);
+  }
+  .navbar a::before, .navbar a::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #d4a574, #4a3010);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .navbar a::before { top: 3px; } .navbar a::after { bottom: 3px; }
+  .navbar a:hover::before, .navbar a:hover::after { opacity: 1; }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 25px;
+    margin-bottom: 30px;
+  }
+  .bronze-panel {
+    border: 2px solid #8b6914;
+    background:
+      linear-gradient(135deg, rgba(90,58,30,0.8) 0%, rgba(50,30,15,0.9) 100%);
+    padding: 30px;
+    position: relative;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.5);
+  }
+  .bronze-panel::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(184,134,11,0.3);
+    pointer-events: none;
+  }
+  .bronze-panel h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: #d4a574;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-bottom: 1px solid #8b6914;
+    padding-bottom: 10px;
+  }
+  .bronze-panel p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #d4c4a0;
+    text-align: justify;
+  }
+  .steam {
+    position: relative;
+    display: inline-block;
+  }
+  .steam::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    width: 6px; height: 60px;
+    background: linear-gradient(0deg, rgba(255,255,255,0.3), transparent);
+    filter: blur(3px);
+    animation: puff 3s ease-in-out infinite;
+    transform: translateX(-50%);
+  }
+  @keyframes puff {
+    0%, 100% { height: 40px; opacity: 0.2; }
+    50% { height: 70px; opacity: 0.5; }
+  }
+
+  .ship-diagram {
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(ellipse at center, rgba(184,115,51,0.15) 0%, transparent 70%),
+      repeating-linear-gradient(45deg, transparent 0px, transparent 20px, rgba(184,115,51,0.04) 20px, rgba(184,115,51,0.04) 22px);
+    border: 2px solid #8b6914;
+    margin-top: 15px;
+    position: relative;
+  }
+  .ship-diagram svg { width: 90%; height: 90%; }
+  .dims {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .dim {
+    padding: 12px;
+    border: 1px solid #8b6914;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(60,35,18,0.6), rgba(30,20,10,0.8));
+  }
+  .dim-num {
+    font-family: 'Cinzel', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #f4d03f;
+    text-shadow: 1px 1px 0 #000;
+  }
+  .dim-lbl { font-size: 0.7rem; color: #c49a6c; letter-spacing: 1.5px; margin-top: 3px; }
+
+  .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+  .prod {
+    border: 2px solid #8b6914;
+    background: linear-gradient(180deg, #3a2818 0%, #1a0e06 100%);
+    padding: 0;
+    position: relative;
+    transition: transform 0.3s;
+  }
+  .prod:hover { transform: translateY(-4px); }
+  .prod::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 15px; right: 15px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #f4d03f, transparent);
+  }
+  .prod-img {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(circle at 50% 30%, rgba(184,115,51,0.3), transparent 60%),
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.3) 0px, rgba(0,0,0,0.3) 1px, transparent 1px, transparent 6px);
+    border-bottom: 1px solid #8b6914;
+    position: relative;
+    overflow: hidden;
+  }
+  .prod-img svg { width: 70%; height: 70%; }
+  .prod-body { padding: 18px; }
+  .prod h3 {
+    font-family: 'Cinzel', serif;
+    color: #d4a574;
+    font-size: 1.15rem;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .prod .sku {
+    color: #8b6914;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+  .prod p {
+    font-size: 0.9rem;
+    color: #b4a080;
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+  .buy-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .price {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    color: #f4d03f;
+    font-size: 1.3rem;
+  }
+  .btn-brass {
+    padding: 8px 16px;
+    border: none;
+    font-family: 'Special Elite', monospace;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    color: #2a1810;
+    background: linear-gradient(180deg, #f4d03f 0%, #b8860b 50%, #8b6914 100%);
+    border: 1px solid #4a3010;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 2px 4px rgba(0,0,0,0.4);
+    transition: all 0.2s;
+  }
+  .btn-brass:hover {
+    background: linear-gradient(180deg, #ffe066 0%, #d4a537 50%, #a8871f 100%);
+  }
+  .btn-brass:active { transform: translateY(1px); }
+
+  .pipe-band {
+    height: 60px;
+    background:
+      linear-gradient(180deg, #6b4423, #3a2818 50%, #6b4423);
+    border-top: 3px solid #8b6914;
+    border-bottom: 3px solid #8b6914;
+    margin: 30px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .pipe-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 80px, rgba(184,134,11,0.3) 80px 100px, transparent 100px 180px, rgba(184,134,11,0.2) 180px 200px);
+    animation: flow 20s linear infinite;
+  }
+  @keyframes flow { to { transform: translateX(-200px); } }
+  .pipe-band span {
+    position: relative;
+    display: block;
+    text-align: center;
+    line-height: 54px;
+    font-family: 'UnifrakturCook', serif;
+    color: #f4d03f;
+    font-size: 1.3rem;
+    letter-spacing: 6px;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.7);
+  }
+
+  .footer {
+    margin-top: 30px;
+    padding: 30px;
+    border-top: 3px double #8b6914;
+    text-align: center;
+    color: #c49a6c;
+  }
+  .footer h4 {
+    font-family: 'UnifrakturCook', serif;
+    color: #d4a574;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+  }
+  .footer small { display: block; margin-top: 10px; font-size: 0.75rem; letter-spacing: 2px; opacity: 0.7; }
+
+  @media (max-width: 768px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .gear { width: 50px; height: 50px; }
+    .gear.small { width: 35px; height: 35px; }
+  }
+</style>
+</head>
+<body>
+<div class="rivets">
+  <div class="rivet tl"></div><div class="rivet tr"></div><div class="rivet bl"></div><div class="rivet br"></div>
+  <div class="rivet t1"></div><div class="rivet t2"></div><div class="rivet t3"></div>
+  <div class="rivet b1"></div><div class="rivet b2"></div><div class="rivet b3"></div>
+  <div class="rivet l1"></div><div class="rivet l2"></div><div class="rivet l3"></div>
+  <div class="rivet r1"></div><div class="rivet r2"></div><div class="rivet r3"></div>
+</div>
+
+<div class="page">
+  <header class="header">
+    <div class="brand-row">
+      <svg class="gear" viewBox="0 0 100 100"><g fill="#b8860b" stroke="#4a3010" stroke-width="2">
+        <circle cx="50" cy="50" r="22"/>
+        <g id="t"><rect x="46" y="20" width="8" height="14"/></g>
+        <use href="#t" transform="rotate(45 50 50)"/><use href="#t" transform="rotate(90 50 50)"/><use href="#t" transform="rotate(135 50 50)"/>
+        <use href="#t" transform="rotate(180 50 50)"/><use href="#t" transform="rotate(225 50 50)"/><use href="#t" transform="rotate(270 50 50)"/><use href="#t" transform="rotate(315 50 50)"/>
+        <circle cx="50" cy="50" r="10" fill="#2a1810"/>
+      </g></svg>
+      <h1 class="brand">Brass & Copper</h1>
+      <svg class="gear small" viewBox="0 0 100 100"><g fill="#b8860b" stroke="#4a3010" stroke-width="2">
+        <circle cx="50" cy="50" r="22"/>
+        <g id="t2"><rect x="46" y="20" width="8" height="14"/></g>
+        <use href="#t2" transform="rotate(45 50 50)"/><use href="#t2" transform="rotate(90 50 50)"/><use href="#t2" transform="rotate(135 50 50)"/>
+        <use href="#t2" transform="rotate(180 50 50)"/><use href="#t2" transform="rotate(225 50 50)"/><use href="#t2" transform="rotate(270 50 50)"/><use href="#t2" transform="rotate(315 50 50)"/>
+        <circle cx="50" cy="50" r="10" fill="#2a1810"/>
+      </g></svg>
+    </div>
+    <div class="tagline">蒸汽工坊 · 空中飞艇制造与铜器研究所</div>
+    <div class="pressure-gauges">
+      <div class="gauge"><div class="needle" style="--angle:-20deg;"></div><div class="gauge-label">蒸汽压力</div></div>
+      <div class="gauge"><div class="needle" style="--angle:10deg;animation-delay:0.5s;"></div><div class="gauge-label">蒸汽温度</div></div>
+      <div class="gauge"><div class="needle" style="--angle:35deg;animation-delay:1s;"></div><div class="gauge-label">推进转速</div></div>
+      <div class="gauge"><div class="needle" style="--angle:-10deg;animation-delay:1.5s;"></div><div class="gauge-label">高空气压</div></div>
+    </div>
+  </header>
+
+  <nav class="navbar">
+    <a href="#airships">飞艇车间</a>
+    <a href="#catalog">精密铜件</a>
+    <a href="#engines">差分引擎</a>
+    <a href="#repair">修缮保养</a>
+    <a href="#academy">机械学院</a>
+  </nav>
+
+  <section class="hero-grid">
+    <div class="bronze-panel">
+      <h2>“云端骏马”号 · MK-IV 型空中游艇</h2>
+      <p>本号最新呈献之MK-IV型全铜结构空中游艇，采用双炉膛增压锅炉驱动三具螺旋推进器，可搭载十二位绅士淑女及六名乘务组乘员，续航三千海里，升限一万五千英尺。蒙皮选用三层丝面涂胶帆布与黄铜铆合骨架，内含六气室氦气缓冲，安全性历经验证。<span class="steam">船首</span>配备水晶观景厅、桃花心木图书室及土耳其蒸汽浴室，诚为空中旅行之终极选择。</p>
+      <div class="ship-diagram">
+        <svg viewBox="0 0 400 300" fill="none">
+          <ellipse cx="200" cy="140" rx="170" ry="70" fill="url(#hull)" stroke="#8b6914" stroke-width="2"/>
+          <defs><linearGradient id="hull" x1="0" x2="1">
+            <stop offset="0" stop-color="#4a3010"/><stop offset="0.5" stop-color="#b8860b"/><stop offset="1" stop-color="#4a3010"/>
+          </linearGradient></defs>
+          <g stroke="#8b6914" stroke-width="1" opacity="0.6">
+            <line x1="30" y1="140" x2="370" y2="140"/>
+            <line x1="70" y1="85" x2="70" y2="195"/>
+            <line x1="130" y1="75" x2="130" y2="205"/>
+            <line x1="200" y1="70" x2="200" y2="210"/>
+            <line x1="270" y1="75" x2="270" y2="205"/>
+            <line x1="330" y1="85" x2="330" y2="195"/>
+          </g>
+          <rect x="160" y="195" width="80" height="40" fill="#2a1810" stroke="#8b6914" stroke-width="2"/>
+          <circle cx="175" cy="215" r="4" fill="#f4d03f"/><circle cx="190" cy="215" r="4" fill="#f4d03f"/>
+          <circle cx="205" cy="215" r="4" fill="#f4d03f"/><circle cx="220" cy="215" r="4" fill="#f4d03f"/>
+          <g transform="translate(60,230)"><rect width="18" height="24" fill="#4a3010" stroke="#8b6914"/><line x1="9" y1="0" x2="9" y2="-20" stroke="#8b6914"/><ellipse cx="9" cy="-25" rx="14" ry="10" fill="none" stroke="#8b6914" stroke-width="1.5"/></g>
+          <g transform="translate(320,230)"><rect width="18" height="24" fill="#4a3010" stroke="#8b6914"/><line x1="9" y1="0" x2="9" y2="-20" stroke="#8b6914"/><ellipse cx="9" cy="-25" rx="14" ry="10" fill="none" stroke="#8b6914" stroke-width="1.5"/></g>
+          <polygon points="370,140 390,120 390,160" fill="#4a0e0e" stroke="#8b6914"/>
+          <line x1="200" y1="70" x2="200" y2="40" stroke="#8b6914" stroke-width="2"/>
+          <path d="M200 40 L240 48 L200 56 Z" fill="#8b0000" stroke="#8b6914"/>
+        </svg>
+      </div>
+      <div class="dims">
+        <div class="dim"><div class="dim-num">850,000</div><div class="dim-lbl">立方英尺 / 气容</div></div>
+        <div class="dim"><div class="dim-num">420 尺</div><div class="dim-lbl">总长度</div></div>
+        <div class="dim"><div class="dim-num">15,000</div><div class="dim-lbl">英尺 / 巡航高度</div></div>
+      </div>
+    </div>
+    <div class="bronze-panel">
+      <h2>首席工程师致辞</h2>
+      <p style="font-family:'Shadows Into Light',cursive;font-size:1.2rem;line-height:2;color:#e8d5a8;">
+        诸位先生女士台鉴：<br><br>
+        余三十载倾力于蒸汽机械之学，今日敢言MK-IV型艇已臻完美。黄铜锅炉压力三百磅，齿轮箱经三百小时恒速测试，铆钉全数手工锻打，绝无偷工减料之理。<br><br>
+        自一八七八年创设本坊以来，凡所造飞艇五十有七，从未有坠毁之录。此非侥幸，乃良心之故也。<br><br>
+        —— 总机械师 <span style="color:#f4d03f;">Phineas T. Ironwright</span><br>
+        <span style="font-size:0.85rem;color:#c49a6c;">皇家工程师学会荣誉院士</span>
+      </p>
+    </div>
+  </section>
+
+  <div class="pipe-band"><span>✦ BRASS &amp; COPPER AEROWORKS · EST. MDCCCLXXVIII · MANCHESTER · LONDON · NEW YORK ✦</span></div>
+
+  <h2 style="font-family:'Cinzel',serif;font-size:1.6rem;color:#d4a574;text-align:center;letter-spacing:4px;margin-bottom:20px;text-transform:uppercase;">— 精密铜件产品目录 —</h2>
+
+  <div class="products" id="catalog">
+    <div class="prod">
+      <div class="prod-img">
+        <svg viewBox="0 0 200 160"><g fill="none" stroke="#b8860b" stroke-width="2">
+          <circle cx="100" cy="80" r="50" fill="#4a3010"/>
+          <g><rect x="96" y="20" width="8" height="16" fill="#b8860b"/></g>
+          <g transform="rotate(45 100 80)"><rect x="96" y="20" width="8" height="16" fill="#b8860b"/></g>
+          <g transform="rotate(90 100 80)"><rect x="96" y="20" width="8" height="16" fill="#b8860b"/></g>
+          <g transform="rotate(135 100 80)"><rect x="96" y="20" width="8" height="16" fill="#b8860b"/></g>
+          <g transform="rotate(180 100 80)"><rect x="96" y="20" width="8" height="16" fill="#b8860b"/></g>
+          <g transform="rotate(225 100 80)"><rect x="96" y="20" width="8" height="16" fill="#b8860b"/></g>
+          <g transform="rotate(270 100 80)"><rect x="96" y="20" width="8" height="16" fill="#b8860b"/></g>
+          <g transform="rotate(315 100 80)"><rect x="96" y="20" width="8" height="16" fill="#b8860b"/></g>
+          <circle cx="100" cy="80" r="22" fill="#2a1810" stroke="#8b6914"/>
+          <circle cx="100" cy="80" r="8" fill="#8b6914"/>
+        </g></svg>
+      </div>
+      <div class="prod-body">
+        <h3>精密黄铜齿轮组</h3>
+        <div class="sku">SKU: BC-G72-BRASS</div>
+        <p>88齿至12齿模数齿轮八件套，含伞形齿与蜗轮，手工锉削打磨，精密度误差千分之三英寸以内。</p>
+        <div class="buy-row"><div class="price">£64 9s</div><button class="btn-brass">加入订单</button></div>
+      </div>
+    </div>
+    <div class="prod">
+      <div class="prod-img">
+        <svg viewBox="0 0 200 160"><g fill="none" stroke="#b8860b" stroke-width="2">
+          <rect x="40" y="50" width="120" height="70" rx="6" fill="url(#gl)" stroke="#8b6914"/>
+          <defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6b4423"/><stop offset="1" stop-color="#2a1810"/>
+          </linearGradient></defs>
+          <circle cx="70" cy="85" r="20" stroke="#d4a574" stroke-width="1.5"/>
+          <line x1="70" y1="85" x2="70" y2="68" stroke="#f4d03f" stroke-width="2"/>
+          <circle cx="100" cy="85" r="2" fill="#8b0000"/>
+          <circle cx="120" cy="85" r="2" fill="#8b0000"/>
+          <circle cx="140" cy="85" r="2" fill="#22aa44"/>
+          <rect x="55" y="118" width="15" height="6" fill="#8b6914"/>
+          <rect x="130" y="118" width="15" height="6" fill="#8b6914"/>
+          <rect x="60" y="40" width="80" height="10" fill="#4a3010"/>
+        </g></svg>
+      </div>
+      <div class="prod-body">
+        <h3>台式差分分析仪</h3>
+        <div class="sku">SKU: BC-DA-III</div>
+        <p>巴贝奇式便携分析仪，铜制齿轮287枚，可演算十六位多项式函数，附桃花心木外箱。</p>
+        <div class="buy-row"><div class="price">£428</div><button class="btn-brass">加入订单</button></div>
+      </div>
+    </div>
+    <div class="prod">
+      <div class="prod-img">
+        <svg viewBox="0 0 200 160"><g fill="none" stroke="#b8860b" stroke-width="2">
+          <path d="M40 110 L40 90 Q40 50 100 50 Q160 50 160 90 L160 110" fill="#4a3010" stroke="#8b6914"/>
+          <circle cx="100" cy="80" r="18" fill="url(#glas)" stroke="#8b6914"/>
+          <defs><radialGradient id="glas"><stop offset="0" stop-color="#87CEEB" stop-opacity="0.8"/><stop offset="1" stop-color="#224466" stop-opacity="0.6"/></radialGradient></defs>
+          <rect x="80" y="20" width="40" height="40" fill="none" stroke="#8b6914"/>
+          <path d="M100 20 L100 0 M80 10 L70 0 M120 10 L130 0" stroke="#8b6914"/>
+          <circle cx="85" cy="95" r="3" fill="#8b0000"/>
+          <rect x="55" y="110" width="8" height="20" fill="#4a3010"/>
+          <rect x="137" y="110" width="8" height="20" fill="#4a3010"/>
+        </g></svg>
+      </div>
+      <div class="prod-body">
+        <h3>高倍双筒望远镜</h3>
+        <div class="sku">SKU: BC-BS-12X</div>
+        <p>铜制镜筒配十二倍蔡司光学玻璃，伸缩式镜身配真皮护套，适于空中观察地面形势。</p>
+        <div class="buy-row"><div class="price">£92 6s</div><button class="btn-brass">加入订单</button></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <h4>⚙ Brass &amp; Copper Aeroworks ⚙</h4>
+    <div style="font-size:0.9rem;line-height:2;">
+      总部：曼彻斯特市 工业街 221B 号 · 电报挂号 AEROWORKS<br>
+      工坊开放：周一至周六 · 早九时至晚六时 · 周日接受预约
+    </div>
+    <small>© MDCCCXCVII 版权所有 · 机械师公会认证会员 No.7842</small>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORI · 折纸美学研究所</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;900&family=Zen+Kaku+Gothic+New:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --paper1: #fdfbf7;
+    --paper2: #f4ece0;
+    --ink: #2a2724;
+    --accent: #c0392b;
+    --accent2: #2c6e91;
+    --gold: #c9a86c;
+    --shadow: rgba(42,39,36,0.12);
+  }
+  body {
+    font-family: 'Zen Kaku Gothic New', 'Noto Serif JP', sans-serif;
+    background: var(--paper1);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(201,168,108,0.04) 0 1px, transparent 1px 80px),
+      repeating-linear-gradient(90deg, rgba(201,168,108,0.04) 0 1px, transparent 1px 80px);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.75;
+  }
+  .jp-pattern {
+    position: fixed;
+    top: 0; right: 0;
+    width: 400px; height: 400px;
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 0;
+  }
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(253,251,247,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(42,39,36,0.08);
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 900;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+  }
+  .tsuru {
+    width: 42px; height: 42px;
+    filter: drop-shadow(1px 2px 0 rgba(0,0,0,0.06));
+  }
+  .nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 36px;
+    align-items: center;
+  }
+  .nav-menu a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    position: relative;
+    padding: 4px 0;
+  }
+  .nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0; height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s;
+  }
+  .nav-menu a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .nav-cta {
+    padding: 10px 28px;
+    background: var(--ink);
+    color: var(--paper1);
+    border: none;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  }
+
+  .hero {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 80px 50px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-text .label {
+    display: inline-block;
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    color: var(--accent);
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gold);
+  }
+  .hero-text h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 25px;
+  }
+  .hero-text h1 .jp {
+    display: block;
+    font-size: 0.45em;
+    color: var(--gold);
+    letter-spacing: 8px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .hero-text .lead {
+    font-size: 1.15rem;
+    color: #5a544d;
+    line-height: 2;
+    margin-bottom: 35px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .ori-btn {
+    padding: 16px 40px;
+    border: none;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    letter-spacing: 1.5px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+    clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  }
+  .ori-btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .ori-btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+  }
+  .ori-btn:hover { transform: translateY(-3px); }
+
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 1;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    background: linear-gradient(135deg, rgba(192,57,43,0.05), rgba(44,110,145,0.05));
+    transform: rotate(4deg);
+    border: 1px solid rgba(201,168,108,0.3);
+  }
+  .hero-visual::after {
+    content: '';
+    position: absolute;
+    inset: 50px;
+    background: linear-gradient(135deg, rgba(44,110,145,0.04), rgba(192,57,43,0.04));
+    transform: rotate(-3deg);
+    border: 1px solid rgba(42,39,36,0.08);
+  }
+  .hero-crane {
+    position: relative;
+    z-index: 5;
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(12px 18px 25px var(--shadow));
+    animation: crane-float 6s ease-in-out infinite;
+  }
+  .hero-crane svg { width: 82%; height: 82%; }
+  @keyframes crane-float {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-18px) rotate(1.5deg); }
+  }
+
+  .seal {
+    position: absolute;
+    top: 40px; right: 40px;
+    width: 78px; height: 78px;
+    border: 3px solid var(--accent);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    line-height: 1;
+    text-align: center;
+    transform: rotate(-8deg);
+    letter-spacing: -1px;
+    background: rgba(253,251,247,0.8);
+  }
+  .seal span { display: block; font-size: 0.9rem; margin-top: 2px; }
+
+  .section {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 90px 50px;
+    position: relative;
+    z-index: 1;
+  }
+  .section-head {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+  .section-head .jp {
+    font-family: 'Noto Serif JP', serif;
+    color: var(--gold);
+    letter-spacing: 6px;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+  }
+  .section-head h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 900;
+    letter-spacing: 3px;
+  }
+  .section-head .bar {
+    width: 40px; height: 2px;
+    background: var(--accent);
+    margin: 20px auto;
+  }
+
+  .philosophy {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 50px;
+  }
+  .philo-card {
+    padding: 10px;
+    position: relative;
+  }
+  .philo-num {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 5rem;
+    color: rgba(201,168,108,0.18);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 0;
+  }
+  .philo-card h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: -25px;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+    padding-left: 5px;
+  }
+  .philo-card h3::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 6px;
+    width: 3px; height: 24px;
+    background: var(--accent);
+    margin-left: -5px;
+  }
+  .philo-card p {
+    color: #5a544d;
+    line-height: 2;
+    padding-left: 5px;
+  }
+  .philo-fold {
+    position: absolute;
+    top: 0; right: 0;
+    width: 70px; height: 70px;
+    background: linear-gradient(135deg, transparent 50%, rgba(192,57,43,0.06) 50%);
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 280px;
+    gap: 20px;
+  }
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    padding: 25px;
+    display: flex;
+    align-items: flex-end;
+    transition: transform 0.4s;
+  }
+  .gallery-item:hover { transform: translateY(-5px); }
+  .gallery-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s;
+  }
+  .gallery-item:hover::before { transform: scale(1.05); }
+  .gi1 { grid-column: span 2; grid-row: span 2; }
+  .gi1::before { background: linear-gradient(135deg, #f4ece0 0%, #fff 50%, #e8dcc8 100%); }
+  .gi2::before { background: linear-gradient(135deg, #fdf6f0 0%, #fae5df 100%); }
+  .gi3::before { background: linear-gradient(135deg, #eef6fa 0%, #cde2ed 100%); }
+  .gi4::before { background: linear-gradient(135deg, #f9f4e8 0%, #f2e4bf 100%); }
+  .gi5::before { background: linear-gradient(135deg, #fdf0f3 0%, #f4d4dc 100%); }
+
+  .gallery-art {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(5px 8px 12px var(--shadow));
+  }
+  .gallery-art svg { width: 75%; height: 75%; }
+  .gi1 .gallery-art svg { width: 65%; height: 65%; }
+  .gallery-caption {
+    position: absolute;
+    bottom: 25px; left: 25px; right: 25px;
+    z-index: 3;
+    padding: 18px 20px;
+    background: rgba(253,251,247,0.95);
+    backdrop-filter: blur(6px);
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    border-left: 3px solid var(--accent);
+  }
+  .gallery-caption h4 {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 4px;
+  }
+  .gallery-caption .meta {
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+
+  .masters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+  }
+  .master-card {
+    background: var(--paper1);
+    border: 1px solid rgba(42,39,36,0.08);
+    padding: 35px 30px;
+    position: relative;
+    transition: all 0.4s;
+  }
+  .master-card::before {
+    content: '';
+    position: absolute;
+    top: 12px; left: 12px; right: -12px; bottom: -12px;
+    background: repeating-linear-gradient(135deg, rgba(201,168,108,0.08) 0 2px, transparent 2px 10px);
+    z-index: -1;
+    transition: all 0.4s;
+  }
+  .master-card:hover { transform: translate(-6px, -6px); border-color: var(--gold); }
+  .master-card:hover::before { transform: translate(6px, 6px); }
+  .master-fold {
+    width: 100%;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, rgba(201,168,108,0.05), rgba(192,57,43,0.04));
+    position: relative;
+  }
+  .master-fold svg { width: 60%; height: 60%; filter: drop-shadow(3px 5px 8px var(--shadow)); }
+  .master-card h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .master-card .role {
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed rgba(42,39,36,0.12);
+  }
+  .master-card p {
+    color: #5a544d;
+    font-size: 0.95rem;
+    line-height: 1.9;
+  }
+  .master-tags {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .master-tags span {
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    background: rgba(42,39,36,0.04);
+    color: #5a544d;
+    letter-spacing: 1px;
+    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  }
+
+  .cta-banner {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 50px;
+  }
+  .cta-inner {
+    background: linear-gradient(135deg, #2a2724 0%, #3a3631 100%);
+    color: var(--paper1);
+    padding: 70px 60px;
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+  }
+  .cta-inner::before {
+    content: '';
+    position: absolute;
+    right: -50px; top: -50px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(192,57,43,0.25), transparent 60%);
+  }
+  .cta-inner::after {
+    content: '';
+    position: absolute;
+    left: -80px; bottom: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,168,108,0.12), transparent 60%);
+  }
+  .cta-content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .cta-content h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 900;
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+  .cta-content .jp {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .cta-content p {
+    color: rgba(253,251,247,0.75);
+    line-height: 1.9;
+  }
+  .cta-final {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    justify-self: end;
+  }
+  .cta-final .ori-btn { width: 240px; }
+  .cta-final .note {
+    font-size: 0.8rem;
+    color: rgba(253,251,247,0.5);
+    letter-spacing: 2px;
+  }
+
+  footer {
+    background: #1d1a17;
+    color: rgba(253,251,247,0.7);
+    padding: 60px 50px 30px;
+    margin-top: 40px;
+    position: relative;
+  }
+  footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 6px;
+    background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent2), var(--gold), var(--accent));
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(253,251,247,0.1);
+  }
+  .footer-brand {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: var(--paper1);
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .footer-brand svg { width: 32px; height: 32px; }
+  .footer-intro {
+    line-height: 2;
+    font-size: 0.92rem;
+    max-width: 340px;
+  }
+  .footer-col h5 {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+    letter-spacing: 2px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a {
+    color: rgba(253,251,247,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-size: 0.92rem;
+  }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 25px auto 0;
+    text-align: center;
+    color: rgba(253,251,247,0.35);
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+  }
+
+  @media (max-width: 960px) {
+    nav { padding: 15px 25px; flex-wrap: wrap; gap: 15px; }
+    .nav-menu { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; gap: 20px; }
+    .hero { grid-template-columns: 1fr; padding: 50px 25px; gap: 50px; }
+    .section { padding: 60px 25px; }
+    .philosophy { grid-template-columns: 1fr; gap: 40px; }
+    .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 220px; }
+    .gi1 { grid-column: span 2; grid-row: span 1; }
+    .cta-content { grid-template-columns: 1fr; }
+    .cta-final { justify-self: start; }
+    .cta-inner { padding: 50px 30px; }
+    .cta-banner { padding: 0 25px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    footer { padding: 50px 25px 25px; }
+    .seal { top: 10px; right: 10px; width: 60px; height: 60px; font-size: 1.2rem; }
+  }
+  @media (max-width: 560px) {
+    .gallery { grid-template-columns: 1fr; }
+    .gi1 { grid-column: span 1; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<svg class="jp-pattern" viewBox="0 0 400 400">
+  <g fill="none" stroke="#2a2724" stroke-width="1">
+    <path d="M0,100 L100,0 L200,100 L100,200 Z"/>
+    <path d="M100,100 L200,0 L300,100 L200,200 Z"/>
+    <path d="M200,100 L300,0 L400,100 L300,200 Z"/>
+    <path d="M100,200 L200,100 L300,200 L200,300 Z"/>
+    <path d="M200,200 L300,100 L400,200 L300,300 Z"/>
+    <path d="M0,300 L100,200 L200,300 L100,400 Z"/>
+    <path d="M100,300 L200,200 L300,300 L200,400 Z"/>
+    <path d="M200,300 L300,200 L400,300 L300,400 Z"/>
+  </g>
+</svg>
+
+<nav>
+  <div class="nav-brand">
+    <svg class="tsuru" viewBox="0 0 42 42">
+      <polygon points="21,5 33,18 28,28 21,25 14,28 9,18" fill="#c0392b"/>
+      <polygon points="21,5 33,18 21,20" fill="#d45345"/>
+      <polygon points="21,5 9,18 21,20" fill="#a02a1d"/>
+      <polygon points="14,28 21,25 21,37" fill="#c0392b"/>
+      <polygon points="28,28 21,25 21,37" fill="#a02a1d"/>
+      <polygon points="21,37 18,40 24,40" fill="#2a2724"/>
+      <polygon points="3,30 14,28 9,18 5,23" fill="#e67a6b"/>
+      <polygon points="39,30 28,28 33,18 37,23" fill="#a02a1d" opacity="0.8"/>
+    </svg>
+    ORI · 折
+  </div>
+  <ul class="nav-menu">
+    <li><a href="#">作品集</a></li>
+    <li><a href="#">研究所</a></li>
+    <li><a href="#">教室案内</a></li>
+    <li><a href="#">講師紹介</a></li>
+  </ul>
+  <button class="nav-cta">体験予約</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="label">折 紙 美 学 研 究 所 · EST. 2015</span>
+    <h1>
+      <span class="jp">一枚の紙から、無限の世界</span>
+      用一张纸<br>折叠出时间的形状
+    </h1>
+    <p class="lead">
+      在这个追求速度的时代，我们选择了最慢的那种艺术。每一道折痕都是一次耐心的对话，每一次翻面都是与纸张的秘密约定。从千纸鹤到复杂的模块化几何，我们探索折纸中的数学、哲学与禅意。
+    </p>
+    <div class="hero-actions">
+      <button class="ori-btn ori-btn-primary">见学を申し込む</button>
+      <button class="ori-btn ori-btn-ghost">作品目录 PDF</button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="seal">折<br><span>ORI</span></div>
+    <div class="hero-crane">
+      <svg viewBox="0 0 400 400">
+        <g transform="translate(200,210)">
+          <polygon points="-140,40 -80,0 -40,20 -30,50 -100,80" fill="#e8e4dd"/>
+          <polygon points="-140,40 -80,0 -75,30 -125,55" fill="#d4cfc4"/>
+          <polygon points="140,40 80,0 40,20 30,50 100,80" fill="#c9a86c" opacity="0.5"/>
+          <polygon points="140,40 80,0 78,32 128,58" fill="#b89858" opacity="0.6"/>
+          <polygon points="0,-140 70,-20 0,40 -70,-20" fill="#c0392b"/>
+          <polygon points="0,-140 70,-20 0,-15" fill="#d45345"/>
+          <polygon points="0,-140 -70,-20 0,-15" fill="#a02a1d"/>
+          <polygon points="70,-20 140,-60 130,20 40,20" fill="#c0392b" opacity="0.95"/>
+          <polygon points="70,-20 140,-60 90,-10" fill="#d45345"/>
+          <polygon points="140,-60 130,20 115,-10" fill="#a02a1d" opacity="0.9"/>
+          <polygon points="-70,-20 -140,-60 -130,20 -40,20" fill="#d45345"/>
+          <polygon points="-70,-20 -140,-60 -90,-10" fill="#e67a6b"/>
+          <polygon points="-140,-60 -130,20 -115,-10" fill="#c0392b" opacity="0.85"/>
+          <polygon points="-40,20 0,40 40,20 30,50 0,70 -30,50" fill="#c0392b"/>
+          <polygon points="-40,20 0,40 0,30" fill="#d45345"/>
+          <polygon points="40,20 0,40 0,30" fill="#a02a1d"/>
+          <polygon points="-30,50 0,70 0,60" fill="#a02a1d"/>
+          <polygon points="30,50 0,70 0,60" fill="#8a2016"/>
+          <polygon points="0,70 -10,110 10,110" fill="#2a2724"/>
+          <polygon points="0,-140 -8,-170 8,-170" fill="#c0392b"/>
+          <line x1="0" y1="-140" x2="0" y2="70" stroke="#2a2724" stroke-width="0.5" stroke-dasharray="3,4" opacity="0.3"/>
+          <line x1="-70" y1="-20" x2="70" y2="-20" stroke="#2a2724" stroke-width="0.5" stroke-dasharray="3,4" opacity="0.3"/>
+          <line x1="-140" y1="-60" x2="140" y2="-60" stroke="#2a2724" stroke-width="0.5" stroke-dasharray="3,4" opacity="0.2"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div class="jp">おりがみのこころ</div>
+    <h2>折纸三原则</h2>
+    <div class="bar"></div>
+  </div>
+  <div class="philosophy">
+    <div class="philo-card">
+      <div class="philo-fold"></div>
+      <div class="philo-num">壹</div>
+      <h3>一 枚 の 紙</h3>
+      <p>真正的折纸只用一张完整的方纸完成。不剪不粘，不添不减。一张纸的可能性，远比想象中辽阔。我们所有作品均坚守这一古典原则。</p>
+    </div>
+    <div class="philo-card">
+      <div class="philo-fold"></div>
+      <div class="philo-num">貳</div>
+      <h3>折 痕 の 記 憶</h3>
+      <p>每一道折痕都会留在纸上，成为下一道折叠的参照。这正如人生的经验，不是负担而是坐标。我们教你读懂折痕的语言，而非仅模仿结果。</p>
+    </div>
+    <div class="philo-card">
+      <div class="philo-fold"></div>
+      <div class="philo-num">參</div>
+      <h3>間 の 美 し さ</h3>
+      <p>纸的留白、棱角间的空隙、拇指与食指的停顿之间，藏着折纸真正的美感。不必追求最精准的角度，学会欣赏「刚刚好」的分寸。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div class="jp">今月の作品</div>
+    <h2>近期展览作品</h2>
+    <div class="bar"></div>
+  </div>
+  <div class="gallery">
+    <div class="gallery-item gi1">
+      <div class="gallery-art">
+        <svg viewBox="0 0 400 400">
+          <g transform="translate(200,210)">
+            <polygon points="0,-150 80,-30 40,60 -40,60 -80,-30" fill="#2c6e91"/>
+            <polygon points="0,-150 80,-30 0,-30" fill="#3a85ab"/>
+            <polygon points="0,-150 -80,-30 0,-30" fill="#1f5573"/>
+            <polygon points="80,-30 150,-80 140,20 40,60" fill="#2c6e91"/>
+            <polygon points="80,-30 150,-80 100,-10" fill="#3a85ab"/>
+            <polygon points="150,-80 140,20 120,-20" fill="#1f5573"/>
+            <polygon points="-80,-30 -150,-80 -140,20 -40,60" fill="#3a85ab"/>
+            <polygon points="-80,-30 -150,-80 -100,-10" fill="#519dc4"/>
+            <polygon points="-150,-80 -140,20 -120,-20" fill="#2c6e91" opacity="0.85"/>
+            <polygon points="-40,60 0,80 40,60 30,110 0,140 -30,110" fill="#2c6e91"/>
+            <polygon points="-40,60 0,80 0,68" fill="#3a85ab"/>
+            <polygon points="40,60 0,80 0,68" fill="#1f5573"/>
+            <polygon points="-30,110 0,140 0,115" fill="#1f5573"/>
+            <polygon points="30,110 0,140 0,115" fill="#17405a"/>
+            <polygon points="0,140 -12,175 12,175" fill="#1a1a1a"/>
+            <polygon points="0,-150 -10,-180 10,-180" fill="#2c6e91"/>
+            <polygon points="80,-30 60,60 130,30 150,-80" fill="#2c6e91" opacity="0.6"/>
+            <polygon points="-80,-30 -60,60 -130,30 -150,-80" fill="#3a85ab" opacity="0.4"/>
+          </g>
+        </svg>
+      </div>
+      <div class="gallery-caption">
+        <h4>宙を舞う鶴 · 群舞</h4>
+        <div class="meta">和纸 · 蓝染料 · 60×60cm · 2026</div>
+      </div>
+    </div>
+
+    <div class="gallery-item gi2">
+      <div class="gallery-art">
+        <svg viewBox="0 0 200 200">
+          <g transform="translate(100,105)">
+            <polygon points="0,-70 40,0 0,30 -40,0" fill="#f4c2c2"/>
+            <polygon points="0,-70 40,0 0,-15" fill="#f7d4d4"/>
+            <polygon points="0,-70 -40,0 0,-15" fill="#e6a8a8"/>
+            <polygon points="40,0 60,20 50,-20" fill="#f4c2c2" opacity="0.8"/>
+            <polygon points="-40,0 -60,20 -50,-20" fill="#e6a8a8" opacity="0.9"/>
+            <polygon points="0,30 -15,55 15,55" fill="#c9a86c"/>
+            <circle cx="-10" cy="-20" r="3" fill="#2a2724"/>
+            <circle cx="10" cy="-20" r="3" fill="#2a2724"/>
+            <path d="M-10,-5 Q0,5 10,-5" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </div>
+      <div class="gallery-caption">
+        <h4>桃の花狐</h4>
+        <div class="meta">友禅和纸 · 30×30cm</div>
+      </div>
+    </div>
+
+    <div class="gallery-item gi3">
+      <div class="gallery-art">
+        <svg viewBox="0 0 200 200">
+          <g transform="translate(100,100)">
+            <polygon points="0,-70 55,20 0,70 -55,20" fill="#c9a86c"/>
+            <polygon points="0,-70 55,20 0,0" fill="#d9be8a"/>
+            <polygon points="0,-70 -55,20 0,0" fill="#b29255"/>
+            <polygon points="55,20 85,35 75,0" fill="#d9be8a"/>
+            <polygon points="-55,20 -85,35 -75,0" fill="#b29255"/>
+            <polygon points="0,70 -20,95 20,95" fill="#8b7340"/>
+            <circle cx="-18" cy="0" r="5" fill="#fff"/>
+            <circle cx="18" cy="0" r="5" fill="#fff"/>
+            <circle cx="-18" cy="0" r="2.5" fill="#2a2724"/>
+            <circle cx="18" cy="0" r="2.5" fill="#2a2724"/>
+            <polygon points="-8,18 0,25 8,18" fill="#2a2724"/>
+          </g>
+        </svg>
+      </div>
+      <div class="gallery-caption">
+        <h4>黄金兜 · 端午</h4>
+        <div class="meta">金泥和纸 · 25×25cm</div>
+      </div>
+    </div>
+
+    <div class="gallery-item gi4">
+      <div class="gallery-art">
+        <svg viewBox="0 0 200 200">
+          <g transform="translate(100,110)">
+            <polygon points="0,-60 50,20 20,60 -20,60 -50,20" fill="#c8e6c9"/>
+            <polygon points="0,-60 50,20 0,0" fill="#a5d6a7"/>
+            <polygon points="0,-60 -50,20 0,0" fill="#81c784"/>
+            <polygon points="-50,20 -90,30 -50,0" fill="#a5d6a7" opacity="0.9"/>
+            <polygon points="50,20 90,30 50,0" fill="#81c784" opacity="0.8"/>
+            <polygon points="-20,60 0,75 20,60 0,90" fill="#66bb6a"/>
+            <polygon points="-80,30 -100,50 -80,40" fill="#c8e6c9"/>
+            <polygon points="80,30 100,50 80,40" fill="#66bb6a"/>
+          </g>
+        </svg>
+      </div>
+      <div class="gallery-caption">
+        <h4>若葉のこころ</h4>
+        <div class="meta">染色和纸 · 20×20cm</div>
+      </div>
+    </div>
+
+    <div class="gallery-item gi5">
+      <div class="gallery-art">
+        <svg viewBox="0 0 200 200">
+          <g transform="translate(100,100)">
+            <polygon points="0,-65 60,-15 30,55 -30,55 -60,-15" fill="#fce4ec"/>
+            <polygon points="0,-65 60,-15 0,-10" fill="#f8bbd0"/>
+            <polygon points="0,-65 -60,-15 0,-10" fill="#f48fb1"/>
+            <polygon points="60,-15 95,0 65,25" fill="#f8bbd0"/>
+            <polygon points="-60,-15 -95,0 -65,25" fill="#f48fb1"/>
+            <polygon points="30,55 0,75 -30,55 0,40" fill="#ce93d8"/>
+            <polygon points="0,-65 -5,-90 5,-90" fill="#ad1457"/>
+            <circle cx="-15" cy="10" r="4" fill="#fff"/>
+            <circle cx="15" cy="10" r="4" fill="#fff"/>
+            <circle cx="-15" cy="10" r="2" fill="#2a2724"/>
+            <circle cx="15" cy="10" r="2" fill="#2a2724"/>
+            <path d="M-10,28 Q0,36 10,28" fill="none" stroke="#ad1457" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </div>
+      <div class="gallery-caption">
+        <h4>雛祭りの姫</h4>
+        <div class="meta">友禅和纸 · 30×30cm</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div class="jp">わたしたちの講師</div>
+    <h2>指导老师介绍</h2>
+    <div class="bar"></div>
+  </div>
+  <div class="masters">
+    <div class="master-card">
+      <div class="master-fold">
+        <svg viewBox="0 0 180 160">
+          <g transform="translate(90,85)">
+            <polygon points="0,-55 35,0 0,45 -35,0" fill="#c0392b"/>
+            <polygon points="0,-55 35,0 0,-10" fill="#d45345"/>
+            <polygon points="0,-55 -35,0 0,-10" fill="#a02a1d"/>
+            <polygon points="35,0 65,-10 55,15" fill="#d45345" opacity="0.9"/>
+            <polygon points="-35,0 -65,-10 -55,15" fill="#a02a1d" opacity="0.8"/>
+            <polygon points="0,45 -10,65 10,65" fill="#2a2724"/>
+          </g>
+        </svg>
+      </div>
+      <h3>佐藤 千鹤</h3>
+      <div class="role">SATO CHIZURU · 所长 · 创始人</div>
+      <p>东京艺术大学日本画科毕业。2015年创立ORI研究所，擅长创作以四季风物为主题的叙事性折纸作品。其「鶴の千年物語」系列被东京国立近代美术馆收藏。</p>
+      <div class="master-tags">
+        <span>古典折纸</span><span>花鸟风月</span><span>和纸研究</span>
+      </div>
+    </div>
+
+    <div class="master-card">
+      <div class="master-fold">
+        <svg viewBox="0 0 180 160">
+          <g transform="translate(90,85)">
+            <polygon points="0,-60 45,10 20,55 -20,55 -45,10" fill="#2c6e91"/>
+            <polygon points="0,-60 45,10 0,0" fill="#3a85ab"/>
+            <polygon points="0,-60 -45,10 0,0" fill="#1f5573"/>
+            <polygon points="-45,10 -75,30 -45,-5" fill="#3a85ab" opacity="0.9"/>
+            <polygon points="45,10 75,30 45,-5" fill="#1f5573" opacity="0.8"/>
+            <polygon points="-20,55 0,75 20,55 0,40" fill="#c9a86c"/>
+          </g>
+        </svg>
+      </div>
+      <h3>山口 隼人</h3>
+      <div class="role">YAMAGUCHI HAYATO · 首席讲师</div>
+      <p>工学部建筑学科出身，将结构力学思维融入折纸创作。专攻模块化几何折纸与大型装置艺术，曾主导六本木Hills圣诞折纸装置设计。</p>
+      <div class="master-tags">
+        <span>模块化折纸</span><span>建筑设计</span><span>大型装置</span>
+      </div>
+    </div>
+
+    <div class="master-card">
+      <div class="master-fold">
+        <svg viewBox="0 0 180 160">
+          <g transform="translate(90,85)">
+            <polygon points="-50,0 0,-40 50,0 0,50" fill="#c9a86c"/>
+            <polygon points="-50,0 0,-40 0,-10" fill="#d9be8a"/>
+            <polygon points="0,-40 50,0 0,-10" fill="#b29255"/>
+            <polygon points="-50,0 0,50 0,0" fill="#b29255"/>
+            <polygon points="50,0 0,50 0,0" fill="#8b7340"/>
+            <circle cx="-15" cy="-5" r="4" fill="#fff"/>
+            <circle cx="15" cy="-5" r="4" fill="#fff"/>
+          </g>
+        </svg>
+      </div>
+      <h3>浅川 美咲</h3>
+      <div class="role">ASAKAWA MISAKI · 儿童班主讲</div>
+      <p>教育学部硕士，持有日本折纸协会认证讲师资格。专注于4~12岁儿童折纸启蒙教育，设计了200+原创趣味教材，著有《はじめての折り紙絵本》系列。</p>
+      <div class="master-tags">
+        <span>儿童教育</span><span>绘本创作</span><span>认知心理学</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner">
+  <div class="cta-inner">
+    <div class="cta-content">
+      <div>
+        <span class="jp">おりがみを、はじめよう。</span>
+        <h3>从一张和纸开始，<br>进入折纸的宁静世界</h3>
+        <p>每月限20名的体验入门课程正在预约中。佐藤所长亲授两小时，从「折鶴」到「朝顔」，三件作品带回家，配全套和纸材料包与折图手册。</p>
+      </div>
+      <div class="cta-final">
+        <button class="ori-btn ori-btn-primary">体験授業を予約</button>
+        <button class="ori-btn ori-btn-ghost" style="background:rgba(253,251,247,0.08);color:#fff;border-color:rgba(253,251,247,0.3)">教室を見学</button>
+        <div class="note">体験料 · ¥3,800 / 人 · 材料込み</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">
+        <svg viewBox="0 0 32 32">
+          <polygon points="16,4 25,14 21,21 16,19 11,21 7,14" fill="#c9a86c"/>
+          <polygon points="16,4 25,14 16,16" fill="#d9be8a"/>
+          <polygon points="16,4 7,14 16,16" fill="#b29255"/>
+        </svg>
+        ORI · 折纸美学研究所
+      </div>
+      <p class="footer-intro">東京都港区六本木 7-18-12 和紙ビル 3F<br>月曜定休 · 火〜日 11:00〜19:00<br>03-6800-ORI1 (6741)</p>
+    </div>
+    <div class="footer-col">
+      <h5>コース</h5>
+      <ul>
+        <li><a href="#">入門体験</a></li>
+        <li><a href="#">基礎科 全12回</a></li>
+        <li><a href="#">創作科 全24回</a></li>
+        <li><a href="#">師範科 2年間</a></li>
+        <li><a href="#">オンライン講座</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>研究内容</h5>
+      <ul>
+        <li><a href="#">作品集 2015-2026</a></li>
+        <li><a href="#">展示会情報</a></li>
+        <li><a href="#">折り図ライブラリ</a></li>
+        <li><a href="#">和紙コレクション</a></li>
+        <li><a href="#">学術論文</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>会社案内</h5>
+      <ul>
+        <li><a href="#">所長挨拶</a></li>
+        <li><a href="#">講師紹介</a></li>
+        <li><a href="#">アクセス</a></li>
+        <li><a href="#">採用情報</a></li>
+        <li><a href="#">お問い合わせ</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="footer-bottom">© 2026 ORI Origami Kenkyusho · 一枚の紙、一生の宝物。</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.ori-btn, .nav-cta').forEach(btn => {
+    btn.addEventListener('mouseenter', () => {
+      btn.style.transition = 'transform 0.3s, filter 0.3s';
+    });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = (entry.target.classList.contains('philo-card') ? '' : (entry.target.classList.contains('master-card') ? '' : 'translateY(0)'));
+      }
+    });
+  }, {threshold: 0.1});
+
+  document.querySelectorAll('.gallery-item, .philo-card, .master-card').forEach((el,i) => {
+    el.style.opacity = '0';
+    el.style.transition = `opacity 0.7s ${i*0.08}s ease, transform 0.7s ${i*0.08}s ease`;
+    if(!el.classList.contains('philo-card') && !el.classList.contains('master-card')) {
+      el.style.transform = 'translateY(25px)';
+    }
+    observer.observe(el);
+  });
+
+  document.querySelectorAll('.nav-menu a').forEach(a => {
+    a.addEventListener('click', e => e.preventDefault());
+  });
+</script>
+</body>
+</html>

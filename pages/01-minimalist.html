@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURA — 纯粹的声音</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 300;
+    color: #1d1d1f;
+    background: #ffffff;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+  .nav-inner {
+    width: 100%;
+    max-width: 980px;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 400;
+    color: #1d1d1f;
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+  section {
+    width: 100%;
+    padding: 120px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .hero {
+    min-height: 100vh;
+    padding-top: 120px;
+  }
+  h1 {
+    font-size: clamp(40px, 7vw, 80px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 24px;
+  }
+  .hero p {
+    font-size: clamp(18px, 2.2vw, 24px);
+    font-weight: 300;
+    color: #6e6e73;
+    max-width: 640px;
+    margin-bottom: 48px;
+  }
+  .cta-group {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .btn {
+    padding: 12px 28px;
+    font-size: 15px;
+    font-weight: 400;
+    border-radius: 980px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .btn-primary {
+    background: #0071e3;
+    color: #fff;
+  }
+  .btn-primary:hover { background: #0077ed; }
+  .btn-secondary {
+    color: #0071e3;
+    border: 1px solid transparent;
+  }
+  .btn-secondary:hover { border-color: #0071e3; }
+  .product-img {
+    width: 100%;
+    max-width: 720px;
+    margin-top: 60px;
+    aspect-ratio: 16/10;
+    background: linear-gradient(135deg, #f5f5f7 0%, #e8e8ed 100%);
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-img::after {
+    content: '';
+    position: absolute;
+    inset: 20%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+  }
+  .features {
+    background: #fbfbfd;
+    padding: 100px 22px;
+  }
+  .features h2 {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 80px;
+    max-width: 720px;
+  }
+  .feature-grid {
+    width: 100%;
+    max-width: 980px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 56px 40px;
+  }
+  .feature-item h3 {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+  }
+  .feature-item p {
+    font-size: 15px;
+    color: #6e6e73;
+    line-height: 1.5;
+  }
+  .specs {
+    padding: 120px 22px;
+  }
+  .specs h2 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 64px;
+  }
+  .spec-list {
+    width: 100%;
+    max-width: 640px;
+    border-top: 1px solid #d2d2d7;
+  }
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-bottom: 1px solid #d2d2d7;
+    font-size: 16px;
+  }
+  .spec-row span:first-child { color: #6e6e73; font-weight: 400; }
+  .spec-row span:last-child { color: #1d1d1f; font-weight: 500; }
+  footer {
+    padding: 40px 22px;
+    text-align: center;
+    font-size: 12px;
+    color: #86868b;
+    background: #f5f5f7;
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    section { padding: 80px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">AURA</div>
+    <ul class="nav-links">
+      <li><a href="#product">产品</a></li>
+      <li><a href="#features">特性</a></li>
+      <li><a href="#specs">规格</a></li>
+      <li><a href="#support">支持</a></li>
+    </ul>
+    <a href="#buy" class="btn-primary" style="padding:6px 16px;font-size:12px;border-radius:980px;text-decoration:none;color:#fff;">购买</a>
+  </div>
+</nav>
+
+<section class="hero" id="product">
+  <h1>AURA Pro。<br>听见纯粹。</h1>
+  <p>全新自适应降噪技术，让每一个音符都清晰可闻。24 小时续航，轻盈如无物。</p>
+  <div class="cta-group">
+    <a href="#buy" class="btn btn-primary">立即购买</a>
+    <a href="#features" class="btn btn-secondary">了解更多 →</a>
+  </div>
+  <div class="product-img"></div>
+</section>
+
+<section class="features" id="features">
+  <h2>每一个细节，都为更好的聆听体验而生。</h2>
+  <div class="feature-grid">
+    <div class="feature-item">
+      <h3>自适应降噪</h3>
+      <p>每秒 200 次环境侦测，实时调整降噪深度，隔绝噪音却不失真实感。</p>
+    </div>
+    <div class="feature-item">
+      <h3>空间音频</h3>
+      <p>动态头部追踪，带来沉浸式三维声场，如同置身音乐厅现场。</p>
+    </div>
+    <div class="feature-item">
+      <h3>24 小时续航</h3>
+      <p>单次充电聆听 6 小时，配合充电盒可达 24 小时，从早到晚不间断。</p>
+    </div>
+  </div>
+</section>
+
+<section class="specs" id="specs">
+  <h2>技术规格</h2>
+  <div class="spec-list">
+    <div class="spec-row"><span>驱动单元</span><span>11mm 钕磁铁动圈</span></div>
+    <div class="spec-row"><span>频率响应</span><span>5Hz — 40kHz</span></div>
+    <div class="spec-row"><span>连接方式</span><span>Bluetooth 5.3</span></div>
+    <div class="spec-row"><span>单次续航</span><span>6 小时（降噪开启）</span></div>
+    <div class="spec-row"><span>总续航</span><span>24 小时（配合充电盒）</span></div>
+    <div class="spec-row"><span>重量</span><span>单耳 4.7g</span></div>
+    <div class="spec-row"><span>防护等级</span><span>IP55 防尘防水</span></div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 AURA Inc. 保留所有权利。</p>
+</footer>
+
+<script>
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      nav.style.background = 'rgba(255, 255, 255, 0.85)';
+    } else {
+      nav.style.background = 'rgba(255, 255, 255, 0.72)';
+    }
+  });
+</script>
+
+</body>
+</html>

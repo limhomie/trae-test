@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PolyPeak - 低多边形探险</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Space Grotesk', 'Montserrat', sans-serif;
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;
+  }
+  .hero-scene {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+  }
+  svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+    padding: 20px;
+  }
+  .hero-content h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    letter-spacing: -2px;
+    background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 25%, #86e3ce 50%, #d299c2 75%, #fef9d7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 60px rgba(255,126,95,0.3);
+  }
+  .hero-content p {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    max-width: 600px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+  .cta-group { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .btn {
+    padding: 14px 36px;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+    transition: all 0.3s ease;
+    font-family: inherit;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #ff7e5f, #feb47b);
+    color: #1a1a2e;
+  }
+  .btn-secondary {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+  .btn:hover { transform: translateY(-3px); }
+  .section {
+    padding: 100px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+  }
+  .section-title span {
+    background: linear-gradient(135deg, #86e3ce, #d299c2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+  }
+  .feature-card {
+    position: relative;
+    padding: 40px 30px;
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(10px);
+    clip-path: polygon(0% 10%, 100% 0%, 100% 90%, 0% 100%);
+    transition: all 0.4s ease;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .feature-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(134,227,206,0.3);
+  }
+  .feature-icon {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 20px;
+  }
+  .feature-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+    color: #feb47b;
+  }
+  .feature-card p {
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+  }
+  .poly-divider {
+    width: 100%;
+    height: 120px;
+    background: linear-gradient(180deg, transparent, rgba(15,52,96,0.5), transparent);
+    clip-path: polygon(0% 50%, 5% 0%, 15% 70%, 25% 20%, 35% 80%, 45% 10%, 55% 75%, 65% 25%, 75% 85%, 85% 15%, 95% 70%, 100% 50%, 100% 100%, 0% 100%);
+  }
+  .world-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+  }
+  .stat-box {
+    text-align: center;
+    padding: 30px;
+    background: rgba(255,255,255,0.02);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+  .stat-number {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ff7e5f, #86e3ce);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat-label {
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+    margin-top: 8px;
+  }
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+  }
+  .float-slow { animation: float 6s ease-in-out infinite; }
+</style>
+</head>
+<body>
+
+<div class="hero-scene">
+  <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color:#1a1a2e"/>
+        <stop offset="40%" style="stop-color:#16213e"/>
+        <stop offset="100%" style="stop-color:#e94560"/>
+      </linearGradient>
+      <linearGradient id="sunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#ff7e5f"/>
+        <stop offset="100%" style="stop-color:#feb47b"/>
+      </linearGradient>
+    </defs>
+    <rect width="1200" height="800" fill="url(#skyGrad)"/>
+    <circle cx="900" cy="300" r="120" fill="url(#sunGrad)" opacity="0.9"/>
+    <circle cx="900" cy="300" r="150" fill="url(#sunGrad)" opacity="0.2"/>
+    <polygon points="0,500 150,350 300,450 450,300 600,420 750,280 900,400 1050,320 1200,480 1200,800 0,800" fill="#0f3460" opacity="0.9"/>
+    <polygon points="0,500 150,350 300,450 300,800 0,800" fill="#16213e"/>
+    <polygon points="150,350 300,450 450,300" fill="#1a1a2e" opacity="0.7"/>
+    <polygon points="450,300 600,420 750,280" fill="#0f3460"/>
+    <polygon points="450,300 300,450 600,420" fill="#16213e" opacity="0.8"/>
+    <polygon points="750,280 600,420 900,400" fill="#1a1a2e" opacity="0.6"/>
+    <polygon points="750,280 900,400 1050,320" fill="#0f3460" opacity="0.95"/>
+    <polygon points="900,400 1050,320 1200,480" fill="#16213e"/>
+    <polygon points="100,600 200,520 300,580 250,700 50,680" fill="#86e3ce"/>
+    <polygon points="100,600 200,520 200,650 50,680" fill="#6bc4b0"/>
+    <polygon points="200,520 300,580 250,700 200,650" fill="#5aaf9c"/>
+    <polygon points="400,620 520,540 640,600 580,720 380,700" fill="#d299c2"/>
+    <polygon points="400,620 520,540 520,660 380,700" fill="#b884aa"/>
+    <polygon points="520,540 640,600 580,720 520,660" fill="#a37396"/>
+    <polygon points="800,580 900,510 1000,560 950,680 780,660" fill="#feb47b"/>
+    <polygon points="800,580 900,510 900,620 780,660" fill="#e89f68"/>
+    <polygon points="900,510 1000,560 950,680 900,620" fill="#d48d58"/>
+    <polygon points="550,500 580,430 610,490 595,550 565,545" fill="#fef9d7"/>
+    <polygon points="550,500 580,430 580,510 565,545" fill="#e9e3bf"/>
+    <polygon points="580,430 610,490 595,550 580,510" fill="#d4cfac"/>
+    <polygon points="0,650 120,580 280,640 420,570 580,650 720,580 880,660 1000,590 1200,660 1200,800 0,800" fill="#1a1a2e"/>
+    <polygon points="0,650 120,580 120,800 0,800" fill="#16213e" opacity="0.7"/>
+    <polygon points="120,580 280,640 280,800 120,800" fill="#0f3460" opacity="0.5"/>
+  </svg>
+  <div class="hero-content">
+    <h1>POLYPEAK</h1>
+    <p>踏入一个由无数三角形构成的几何世界。探索神秘的低多边形山脉、漂浮的岛屿和隐藏的古代遗迹，开启你的纪念碑式冒险。</p>
+    <div class="cta-group">
+      <button class="btn btn-primary">开始冒险</button>
+      <button class="btn btn-secondary">观看预告片</button>
+    </div>
+  </div>
+</div>
+
+<div class="poly-divider"></div>
+
+<section class="section">
+  <h2 class="section-title"><span>探索要素</span></h2>
+  <div class="features-grid">
+    <div class="feature-card float-slow">
+      <svg class="feature-icon" viewBox="0 0 100 100">
+        <polygon points="50,10 90,80 10,80" fill="#ff7e5f" opacity="0.9"/>
+        <polygon points="50,10 90,80 50,60" fill="#feb47b" opacity="0.8"/>
+        <polygon points="50,10 10,80 50,60" fill="#d46a4f" opacity="0.8"/>
+      </svg>
+      <h3>漂浮岛屿</h3>
+      <p>120+独特设计的浮空岛屿，每座岛屿都隐藏着独特的谜题和宝藏等待发现。</p>
+    </div>
+    <div class="feature-card float-slow" style="animation-delay:0.5s">
+      <svg class="feature-icon" viewBox="0 0 100 100">
+        <polygon points="20,70 50,20 80,70" fill="#86e3ce"/>
+        <polygon points="50,20 80,70 65,70" fill="#6bc4b0"/>
+        <polygon points="20,70 50,20 35,70" fill="#5aaf9c"/>
+        <rect x="35" y="70" width="30" height="15" fill="#d299c2"/>
+      </svg>
+      <h3>古代神殿</h3>
+      <p>探访失落文明留下的神秘神殿，解开机关与密码，揭示世界的起源真相。</p>
+    </div>
+    <div class="feature-card float-slow" style="animation-delay:1s">
+      <svg class="feature-icon" viewBox="0 0 100 100">
+        <polygon points="10,80 30,50 50,65 70,35 90,55 90,90 10,90" fill="#d299c2"/>
+        <polygon points="10,80 30,50 30,90" fill="#b884aa"/>
+        <polygon points="30,50 50,65 50,90 30,90" fill="#a37396"/>
+        <polygon points="50,65 70,35 70,90 50,90" fill="#d299c2" opacity="0.8"/>
+        <polygon points="70,35 90,55 90,90 70,90" fill="#b884aa" opacity="0.9"/>
+      </svg>
+      <h3>角色定制</h3>
+      <p>超过500种外观组合，打造你独一无二的探险家，踏上属于自己的旅程。</p>
+    </div>
+    <div class="feature-card float-slow" style="animation-delay:1.5s">
+      <svg class="feature-icon" viewBox="0 0 100 100">
+        <polygon points="50,5 95,30 95,70 50,95 5,70 5,30" fill="#feb47b"/>
+        <polygon points="50,5 95,30 50,50" fill="#e89f68"/>
+        <polygon points="50,5 5,30 50,50" fill="#ffd29a"/>
+        <polygon points="50,95 95,70 50,50" fill="#d48d58"/>
+        <polygon points="50,95 5,70 50,50" fill="#e89f68"/>
+      </svg>
+      <h3>气候系统</h3>
+      <p>动态天气变换与昼夜循环，每个时刻都呈现出不同的绝美多边形光影。</p>
+    </div>
+    <div class="feature-card float-slow" style="animation-delay:2s">
+      <svg class="feature-icon" viewBox="0 0 100 100">
+        <polygon points="50,15 75,35 75,65 50,85 25,65 25,35" fill="#86e3ce"/>
+        <polygon points="50,15 75,35 50,50" fill="#6bc4b0"/>
+        <polygon points="50,15 25,35 50,50" fill="#a8f3de"/>
+        <polygon points="25,35 25,65 50,50" fill="#5aaf9c"/>
+        <polygon points="75,35 75,65 50,50" fill="#6bc4b0" opacity="0.85"/>
+        <circle cx="50" cy="50" r="8" fill="#fef9d7"/>
+      </svg>
+      <h3>多人联机</h3>
+      <p>与最多4位好友一起探索世界，合作解谜、建造小屋，分享冒险的每一刻。</p>
+    </div>
+    <div class="feature-card float-slow" style="animation-delay:2.5s">
+      <svg class="feature-icon" viewBox="0 0 100 100">
+        <polygon points="10,90 50,10 90,90" fill="#ff7e5f"/>
+        <polygon points="50,10 90,90 70,90" fill="#feb47b"/>
+        <polygon points="10,90 50,10 30,90" fill="#d46a4f"/>
+        <polygon points="30,90 50,50 70,90" fill="#d299c2"/>
+        <polygon points="50,50 70,90 50,70" fill="#b884aa"/>
+        <polygon points="30,90 50,50 50,70" fill="#a37396"/>
+      </svg>
+      <h3>原声音乐</h3>
+      <p>著名作曲家创作的40首原创配乐，为每个独特场景带来沉浸式听觉体验。</p>
+    </div>
+  </div>
+
+  <div class="world-stats">
+    <div class="stat-box">
+      <div class="stat-number">128</div>
+      <div class="stat-label">可探索岛屿</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">2M+</div>
+      <div class="stat-label">全球玩家</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">96%</div>
+      <div class="stat-label">好评率</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">40h+</div>
+      <div class="stat-label">主线剧情</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 PolyPeak Studio · 由三角形构建的无限世界</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.feature-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = (e.clientY - rect.top) / rect.height;
+      const rotX = (y - 0.5) * -10;
+      const rotY = (x - 0.5) * 10;
+      card.style.transform = `translateY(-10px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+
+  const btn = document.querySelectorAll('.btn');
+  btn.forEach(b => {
+    b.addEventListener('click', e => {
+      const ripple = document.createElement('span');
+      const rect = b.getBoundingClientRect();
+      ripple.style.cssText = `position:absolute;width:20px;height:20px;background:rgba(255,255,255,0.4);border-radius:50%;transform:translate(-50%,-50%) scale(0);animation:ripple 0.6s ease-out;pointer-events:none;left:${e.clientX - rect.left}px;top:${e.clientY - rect.top}px`;
+      b.style.position = 'relative';
+      b.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    });
+  });
+
+  const style = document.createElement('style');
+  style.textContent = `@keyframes ripple {to {transform:translate(-50%,-50%) scale(20);opacity:0;}}`;
+  document.head.appendChild(style);
+</script>
+</body>
+</html>

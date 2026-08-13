@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>~*~ 李小明的个人主页 ~*~ 欢迎来到我的网上家园！</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&family=Long+Cang&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Times New Roman", "宋体", serif;
+    background-color: #008080;
+    background-image:
+      linear-gradient(45deg, #007070 25%, transparent 25%),
+      linear-gradient(-45deg, #007070 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #007070 75%),
+      linear-gradient(-45deg, transparent 75%, #007070 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    color: #000;
+    font-size: 16px;
+  }
+  a:link { color: #0000FF; text-decoration: underline; }
+  a:visited { color: #800080; text-decoration: underline; }
+  a:hover { color: #FF0000; }
+  a:active { color: #00FF00; }
+
+  .outer-table {
+    width: 100%;
+    max-width: 850px;
+    margin: 15px auto;
+    border-collapse: collapse;
+    background: #FFFFCC;
+    border: 5px ridge #FFCC00;
+  }
+  .outer-table td { padding: 0; vertical-align: top; }
+
+  .header-banner {
+    background: linear-gradient(90deg, #FF00FF, #00FFFF, #FFFF00, #FF00FF);
+    background-size: 400% 400%;
+    animation: rainbow 4s linear infinite;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 4px double #000080;
+  }
+  @keyframes rainbow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 400% 50%; }
+  }
+  .header-banner h1 {
+    font-family: 'ZCOOL QingKe HuangYou', cursive;
+    font-size: 42px;
+    color: #FF0000;
+    text-shadow: 3px 3px 0 #FFFF00, -2px -2px 0 #00FFFF;
+    margin: 0;
+    letter-spacing: 3px;
+  }
+  .header-banner .hits {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 18px;
+    background: #000;
+    color: #00FF00;
+    font-family: "Courier New", monospace;
+    font-size: 22px;
+    font-weight: bold;
+    border: 3px inset #C0C0C0;
+    letter-spacing: 4px;
+  }
+  .marquee-row {
+    background: #000080;
+    padding: 6px;
+    border-bottom: 3px solid #FF00FF;
+  }
+  .marquee-text {
+    color: #FFFF00;
+    font-size: 20px;
+    font-weight: bold;
+    white-space: nowrap;
+    display: inline-block;
+    animation: marquee 18s linear infinite;
+    font-family: 'Long Cang', cursive;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-120%); }
+  }
+
+  .main-area { display: flex; flex-wrap: wrap; }
+  .sidebar {
+    width: 200px;
+    background: #C0C0C0;
+    border-right: 3px ridge #808080;
+    padding: 12px;
+    flex-shrink: 0;
+  }
+  .sidebar h3 {
+    background: #000080;
+    color: #FFF;
+    padding: 6px;
+    margin: 0 0 10px 0;
+    font-size: 18px;
+    text-align: center;
+    border: 2px outset #C0C0C0;
+  }
+  .nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+  }
+  .nav-links li {
+    padding: 6px 2px;
+    border-bottom: 1px dotted #808080;
+    font-size: 15px;
+  }
+  .nav-links li::before { content: "» "; color: #FF0000; font-weight: bold; }
+
+  .counter-box {
+    background: #000;
+    border: 2px inset #808080;
+    padding: 10px;
+    text-align: center;
+    margin: 15px 0;
+  }
+  .counter-label { color: #00FF00; font-size: 12px; margin-bottom: 6px; }
+  .counter-display {
+    background: #000;
+    color: #FF0000;
+    font-family: "Courier New", monospace;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-shadow: 0 0 8px #FF0000;
+  }
+  .web-ring {
+    border: 2px dashed #FF00FF;
+    padding: 10px;
+    background: #FFEEFF;
+    text-align: center;
+    margin-top: 15px;
+    font-size: 13px;
+  }
+  .web-ring-btns { margin-top: 8px; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 5px; }
+  .ring-btn {
+    background: linear-gradient(180deg, #FFFFFF, #C0C0C0);
+    border: 2px outset #C0C0C0;
+    padding: 3px 8px;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: none !important;
+    color: #000 !important;
+  }
+  .ring-btn:active { border-style: inset; }
+
+  .content-col {
+    flex: 1;
+    padding: 20px;
+    min-width: 300px;
+  }
+
+  .construction {
+    background: repeating-linear-gradient(
+      45deg,
+      #FFCC00,
+      #FFCC00 15px,
+      #000 15px,
+      #000 30px
+    );
+    padding: 4px;
+    margin-bottom: 20px;
+  }
+  .construction-inner {
+    background: #FFF;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  .cone {
+    font-size: 48px;
+    display: inline-block;
+    animation: workman 0.6s steps(2) infinite;
+  }
+  @keyframes workman {
+    0% { transform: translateX(0) rotate(0deg); }
+    50% { transform: translateX(5px) rotate(-5deg); }
+    100% { transform: translateX(0) rotate(0deg); }
+  }
+  .construction-text {
+    font-size: 20px;
+    font-weight: bold;
+    color: #FF6600;
+  }
+  .construction-text small {
+    display: block;
+    color: #666;
+    font-size: 13px;
+    font-weight: normal;
+    margin-top: 4px;
+  }
+
+  .section-box {
+    border: 3px groove #000080;
+    background: #FFF;
+    margin-bottom: 20px;
+  }
+  .section-title {
+    background: #000080;
+    color: #FFFF00;
+    padding: 8px 12px;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0;
+  }
+  .section-body { padding: 15px; }
+
+  .intro-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+  }
+  .intro-table td {
+    border: 1px solid #000;
+    padding: 8px 12px;
+    vertical-align: middle;
+  }
+  .intro-table td:first-child {
+    background: #FFE4B5;
+    font-weight: bold;
+    width: 100px;
+    color: #800000;
+  }
+  .avatar-cell { text-align: center; }
+  .avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FFCC99, #FF9966);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    border: 3px double #CC6600;
+  }
+
+  .diary-list { list-style: none; padding: 0; }
+  .diary-list li {
+    padding: 10px 0;
+    border-bottom: 1px dashed #999;
+  }
+  .diary-date {
+    background: #008000;
+    color: #FFF;
+    padding: 2px 8px;
+    font-size: 13px;
+    margin-right: 8px;
+  }
+  .diary-title {
+    font-weight: bold;
+    color: #0000FF;
+    cursor: pointer;
+  }
+  .diary-title:hover { color: #FF0000; }
+
+  .guestbook-form {
+    background: #F0F0F0;
+    border: 2px inset #C0C0C0;
+    padding: 15px;
+  }
+  .form-row { margin: 10px 0; }
+  .form-row label {
+    display: inline-block;
+    width: 80px;
+    font-weight: bold;
+    color: #000080;
+  }
+  .form-row input, .form-row textarea {
+    border: 2px inset #C0C0C0;
+    background: #FFF;
+    padding: 4px;
+    font-family: inherit;
+    font-size: 14px;
+    width: 220px;
+  }
+  .form-row textarea { width: 100%; height: 70px; resize: none; }
+  .form-buttons { margin-top: 12px; }
+  .form-btn {
+    background: linear-gradient(180deg, #FFFFFF, #C0C0C0);
+    border: 2px outset #C0C0C0;
+    padding: 6px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 10px;
+    font-size: 14px;
+  }
+  .form-btn:active { border-style: inset; }
+
+  .links-bar {
+    background: #FFFF00;
+    border-top: 3px double #FF0000;
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+  }
+  .badge-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .badge {
+    width: 88px;
+    height: 31px;
+    background: linear-gradient(135deg, #333, #666);
+    color: #FFF;
+    font-size: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #000;
+    font-weight: bold;
+    text-decoration: none !important;
+    padding: 0 4px;
+    text-align: center;
+  }
+  .badge.b1 { background: linear-gradient(135deg, #000, #008000); }
+  .badge.b2 { background: linear-gradient(135deg, #FF0000, #FFCC00); color: #000; }
+  .badge.b3 { background: linear-gradient(135deg, #0000FF, #FF00FF); }
+  .badge.b4 { background: linear-gradient(135deg, #008080, #00FFFF); color: #000; }
+
+  .footer {
+    background: #000;
+    color: #FFF;
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+    border-top: 3px ridge #FFCC00;
+  }
+  .footer .email {
+    color: #00FFFF;
+    font-family: "Courier New", monospace;
+  }
+  .blink { animation: blink 1s step-start infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  hr.rainbow {
+    border: none;
+    height: 6px;
+    background: linear-gradient(90deg, red, orange, yellow, green, blue, indigo, violet);
+    margin: 15px 0;
+  }
+
+  @media (max-width: 650px) {
+    .sidebar { width: 100%; border-right: none; border-bottom: 3px ridge #808080; }
+    .outer-table { margin: 0; border-width: 3px; }
+  }
+</style>
+</head>
+<body>
+<table class="outer-table"><tr><td>
+
+  <div class="header-banner">
+    <h1>★～ 李小明的网上家园 ～★</h1>
+    <p style="margin:8px 0 0 0; color:#800080; font-weight:bold; font-size:18px;">📧 xiaoming_li@hotmail.com &nbsp; 📱 寻呼机：126-8888666</p>
+    <div class="hits">👁 访问次数：<span id="hitCount">0084521</span></div>
+  </div>
+
+  <div class="marquee-row">
+    <div class="marquee-text">
+      🎉 欢迎来到我的个人主页！！！今天是 1999年12月31日，千年虫即将到来，你准备好了吗？🌐 本页最后更新：1999.12.31 &nbsp;&nbsp; 💖 记得在留言簿给我留言哦！&nbsp;&nbsp; ☕ 我冲了咖啡，慢慢看～ &nbsp;&nbsp; 🏆 恭喜我网站访问量突破8万次！！！
+    </div>
+  </div>
+
+  <div class="main-area">
+    <div class="sidebar">
+      <h3>📋 导 航 菜 单</h3>
+      <ul class="nav-links">
+        <li><a href="#" onclick="showPage('home');return false;">🏠 首页</a></li>
+        <li><a href="#" onclick="showPage('about');return false;">👤 关于小明</a></li>
+        <li><a href="#" onclick="showPage('diary');return false;">📖 心情日记</a></li>
+        <li><a href="#" onclick="showPage('photo');return false;">📷 相片簿</a></li>
+        <li><a href="#" onclick="showPage('links');return false;">🔗 友情链接</a></li>
+        <li><a href="#" onclick="showPage('guest');return false;">✍️ 留言簿</a></li>
+        <li><a href="#" onclick="showPage('email');return false;">📮 给我写信</a></li>
+      </ul>
+
+      <div class="counter-box">
+        <div class="counter-label">★ 您是第 ★</div>
+        <div class="counter-display" id="visitorCount">0084521</div>
+        <div class="counter-label">位访客！</div>
+      </div>
+
+      <div style="text-align:center; margin:15px 0;">
+        <div style="font-size:42px; animation: spin 3s linear infinite;">🌐</div>
+        <p style="font-size:13px; color:#800080; margin-top:5px;"><b>全球互联网络</b></p>
+      </div>
+      <style>@keyframes spin { 100% { transform: rotate(360deg); } }</style>
+
+      <div class="web-ring">
+        <b>🔗 中国站长环</b><br>
+        <span style="font-size:12px;">中国网页设计爱好者联盟</span>
+        <div class="web-ring-btns">
+          <a href="#" class="ring-btn">« 上一个</a>
+          <a href="#" class="ring-btn">随机</a>
+          <a href="#" class="ring-btn">下一个 »</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-col">
+
+      <div class="construction">
+        <div class="construction-inner">
+          <span class="cone">🚧</span>
+          <span class="cone" style="animation-delay:-0.3s;">👷</span>
+          <div class="construction-text">
+            本页面部分区域<span class="blink" style="color:red;">正在建设中</span>！
+            <small>预计完成日期：2000年1月1日 · 感谢您的耐心！新的千年即将到来！</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <h2 class="section-title">👋 您好！欢迎来访！</h2>
+        <div class="section-body">
+          <table class="intro-table">
+            <tr>
+              <td class="avatar-cell" rowspan="5"><div class="avatar">👨‍💻</div></td>
+              <td><b>姓 名：</b>李小明</td>
+            </tr>
+            <tr><td><b>网 名：</b>网络牛仔 <font color=red>(CyberCowboy)</font></td>
+            </tr>
+            <tr><td><b>年 龄：</b>22岁 &nbsp; 属：蛇</td>
+            </tr>
+            <tr><td><b>职 业：</b>清华大学计算机系 · 大四学生</td>
+            </tr>
+            <tr><td><b>城 市：</b>🇨🇳 北京 · 海淀区中关村</td>
+            </tr>
+          </table>
+
+          <p style="text-indent:2em; line-height:1.8;">
+            嗨！<b>非常感谢</b>你在信息高速公路上找到了我的小站！我叫李小明，是一名狂热的电脑爱好者，
+            从1995年开始接触互联网，从此一发不可收拾。我拥有这个个人主页已经
+            <font color=blue><b>3年零8个月</b></font>啦！
+            在这里我会分享我的心情日记、大学照片、收藏的软件和有趣的链接。
+            请一定要在<a href="#" onclick="showPage('guest')"><b>留言簿</b></a>里告诉我你来自哪里，
+            这样下次我回访你的主页时就能认出来啦！^_^
+          </p>
+
+          <p style="text-indent:2em; line-height:1.8;">
+            <font color=green><b>最近在忙的事：</b></font>
+            毕业设计《基于Web的BBS系统开发》，正在学Perl和CGI，还有准备迎接
+            <span class="blink" style="color:red; font-weight:bold;">千禧年</span>！
+            让我们一起倒计时迎接2000年吧！🎉🎉🎉
+          </p>
+        </div>
+      </div>
+
+      <hr class="rainbow">
+
+      <div class="section-box">
+        <h2 class="section-title">📖 最 新 日 记</h2>
+        <div class="section-body">
+          <ul class="diary-list">
+            <li>
+              <span class="diary-date">1999.12.30</span>
+              <span class="diary-title" onclick="showDiary(1)">千年虫恐慌升级！我的电脑需要备份吗？</span>
+              <p style="margin:6px 0 0 90px; color:#555;">
+                同学们都在讨论Y2K问题，听说银行的电脑可能会出问题... 我决定把重要文件都拷贝到软盘上！
+                （共 3 张 1.44MB 软盘）&nbsp; <a href="#">阅读全文 »</a>
+              </p>
+            </li>
+            <li>
+              <span class="diary-date">1999.12.25</span>
+              <span class="diary-title" onclick="showDiary(2)">🎄 圣诞快乐！第一次用ICQ和外国朋友聊天</span>
+              <p style="margin:6px 0 0 90px; color:#555;">
+                今天通过ICQ认识了一个美国的朋友Tom！他说他也在学编程，我们交流了很多C++的问题。
+                虽然我的英文不太好，但网络把我们连在了一起，太神奇了！
+                &nbsp; <a href="#">阅读全文 »</a>
+              </p>
+            </li>
+            <li>
+              <span class="diary-date">1999.12.18</span>
+              <span class="diary-title" onclick="showDiary(3)">新配的电脑！Pentium III 500MHz！</span>
+              <p style="margin:6px 0 0 90px; color:#555;">
+                终于攒够钱升级电脑了！配置：Pentium III 500MHz，64MB内存，10GB硬盘，17寸显示器。
+                跑Windows 98飞快！现在可以流畅运行《星际争霸》啦～
+                &nbsp; <a href="#">阅读全文 »</a>
+              </p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <h2 class="section-title">✍️ 游 客 留 言 簿</h2>
+        <div class="section-body">
+          <div style="background:#FFFFF0; border:1px solid #CCCC99; padding:10px; margin-bottom:12px;">
+            <p><b style="color:#0000FF;">[1]</b> 来自 <b>上海</b> 的 <b>网虫阿伟</b> · 1999.12.29 20:34</p>
+            <p style="margin:4px 0;">
+              小明你好！你的主页做得真棒！那个访客计数器的代码能给我吗？
+              我最近也在做个人网站，想学习一下～ 我的主页是
+              <a href="#">http://www.shanghai.com/~awei</a>，有空来玩！
+            </p>
+          </div>
+          <div style="background:#F0FFFF; border:1px solid #99CCCC; padding:10px; margin-bottom:12px;">
+            <p><b style="color:#0000FF;">[2]</b> 来自 <b>广州</b> 的 <b>Kitty</b> · 1999.12.28 15:11</p>
+            <p style="margin:4px 0;">
+              Hello! 我是从友情链接过来的，你的照片里清华大学好漂亮啊！
+              我明年也想考北京的大学。还有，你的小猫"咪咪"好可爱！😍
+            </p>
+          </div>
+          <div style="background:#FFF0F0; border:1px solid #CC9999; padding:10px; margin-bottom:12px;">
+            <p><b style="color:#0000FF;">[3]</b> 来自 <b>成都</b> 的 <b>程序员老王</b> · 1999.12.26 10:08</p>
+            <p style="margin:4px 0;">
+              年轻人不错嘛！我当年也是从C语言开始学的。你那个BBS系统开发，如果需要Perl的资料，
+              给我发邮件，我有很多《CGI编程入门》的电子书可以发给你！
+            </p>
+          </div>
+
+          <hr class="rainbow">
+          <h3 style="color:#800080;">💌 留下您的笔迹：</h3>
+          <div class="guestbook-form">
+            <div class="form-row">
+              <label>您的昵称：</label>
+              <input type="text" id="gbName" placeholder="请输入昵称">
+            </div>
+            <div class="form-row">
+              <label>来自哪里：</label>
+              <input type="text" id="gbCity" placeholder="城市 / 省份">
+            </div>
+            <div class="form-row">
+              <label>你的邮箱：</label>
+              <input type="text" id="gbEmail" placeholder="xxx@xxx.com">
+            </div>
+            <div class="form-row">
+              <label>留 言：</label>
+              <textarea id="gbMsg" placeholder="说点什么吧，小明会很开心的～"></textarea>
+            </div>
+            <div class="form-buttons">
+              <input type="button" class="form-btn" value="💾 提交留言" onclick="submitGuestbook()">
+              <input type="reset" class="form-btn" value="🔄 重 写">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="links-bar">
+    🔗 <b>友情链接：</b>
+    <a href="#">搜狐 Sohu</a> |
+    <a href="#">新浪 Sina</a> |
+    <a href="#">网易 NetEase</a> |
+    <a href="#">中华网 China.com</a> |
+    <a href="#">清华大学 BBS</a> |
+    <a href="#">电脑爱好者之家</a> |
+    <a href="#">【加入我的链接】</a>
+  </div>
+
+  <div class="footer">
+    <div class="badge-row">
+      <span class="badge b1">HTML 3.2 ✓</span>
+      <span class="badge b2">Made in 🇨🇳</span>
+      <span class="badge b3">IE 4.0+</span>
+      <span class="badge b4">Netscape OK!</span>
+    </div>
+    <p style="margin-top:12px;">
+      © 1996-1999 李小明的个人主页 &nbsp;|&nbsp;
+      网页编辑：Microsoft FrontPage 98 &nbsp;|&nbsp;
+      最佳浏览：800×600 16位色
+    </p>
+    <p style="margin-top:6px;">
+      有问题或建议请发邮件到：<span class="email">xiaoming_li@hotmail.com</span>
+    </p>
+    <p style="margin-top:6px; color:#FFFF00;">
+      本主页的全部内容未经许可不得擅自复制或转载！违者必究！
+    </p>
+  </div>
+
+</td></tr></table>
+
+<script>
+  let count = 84521;
+  setInterval(() => {
+    if (Math.random() > 0.85) {
+      count++;
+      const str = count.toString().padStart(7, '0');
+      document.getElementById('hitCount').textContent = str;
+      document.getElementById('visitorCount').textContent = str;
+    }
+  }, 2500);
+
+  function showPage(name) {
+    const names = { home:'首页', about:'关于小明', diary:'日记', photo:'照片', links:'友情链接', guest:'留言簿', email:'邮件' };
+    alert('📄 前往页面：' + (names[name] || name) + '\n\n（此为演示页面，真实网站会有更多内容！）');
+  }
+  function showDiary(n) {
+    alert('📖 打开日记 #' + n + '\n\n（日记全文将在完整版本中显示！）');
+  }
+  function submitGuestbook() {
+    const name = document.getElementById('gbName').value.trim();
+    if (!name) { alert('⚠️ 请先填写您的昵称！'); return; }
+    const msg = document.getElementById('gbMsg').value.trim();
+    if (!msg) { alert('⚠️ 留言内容不能为空哦！'); return; }
+    alert('✅ 留言提交成功！\n\n昵称：' + name + '\n留言：' + msg + '\n\n感谢您的留言，小明会尽快回复！^_^');
+    document.getElementById('gbName').value = '';
+    document.getElementById('gbCity').value = '';
+    document.getElementById('gbEmail').value = '';
+    document.getElementById('gbMsg').value = '';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>员工内网 · HR管理系统 v3.4.19 (Build 20251108) - 华北机械工业集团总公司</title>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Noto Sans SC','Microsoft YaHei','Courier New',monospace;
+  font-size:13px;
+  background:#C0C0C0;
+  color:#000;
+}
+input,button,select,textarea{
+  font-family:inherit;font-size:inherit;color:inherit;
+}
+.top-bar{
+  background:#000080;color:#fff;
+  padding:3px 6px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;
+  border-bottom:1px solid #000;
+}
+.top-bar .sys-name{font-weight:700;letter-spacing:1px}
+.top-bar .user-info{font-size:11px}
+.top-bar .user-info span{color:#FFFF00;margin:0 4px}
+.menu-bar{
+  background:#C0C0C0;
+  border-bottom:1px solid #808080;
+  padding:2px 4px;
+  font-size:12px;
+  display:flex;gap:0;
+}
+.menu-bar .menu-item{
+  padding:3px 10px;cursor:pointer;
+  border:1px solid transparent;
+  user-select:none;
+}
+.menu-bar .menu-item:hover{
+  background:#000080;color:#fff;
+  border-color:#fff #808080 #808080 #fff;
+}
+.menu-bar .menu-item:active{
+  border-color:#808080 #fff #fff #808080;
+}
+.toolbar{
+  background:#C0C0C0;
+  border-bottom:1px solid #808080;
+  padding:4px 6px;
+  display:flex;gap:2px;align-items:center;
+  flex-wrap:wrap;
+}
+.tool-btn{
+  border:2px outset #fff;
+  background:#C0C0C0;
+  padding:3px 8px;
+  font-size:12px;
+  cursor:pointer;
+  min-width:60px;
+  display:inline-flex;align-items:center;gap:4px;
+}
+.tool-btn:active{
+  border-style:inset;
+  background:#A8A8A8;
+}
+.tool-sep{width:2px;height:22px;background:#808080;margin:0 6px}
+.tool-search{
+  display:flex;align-items:center;gap:4px;margin-left:auto;
+}
+.tool-search input{
+  border:2px inset #808080;
+  background:#fff;
+  padding:2px 4px;
+  width:200px;
+  font-size:12px;
+}
+.main-wrap{
+  display:grid;
+  grid-template-columns:180px 1fr 240px;
+  min-height:calc(100vh - 112px);
+  background:#C0C0C0;
+}
+.sidebar-left{
+  border-right:2px solid #808080;
+  background:#D4D0C8;
+  padding:6px 0;
+}
+.tree-node{
+  padding:4px 8px 4px 20px;
+  font-size:12px;
+  cursor:default;
+  user-select:none;
+  position:relative;
+}
+.tree-node::before{
+  content:"+";
+  position:absolute;left:6px;top:3px;
+  width:12px;height:12px;
+  border:1px solid #808080;
+  background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;line-height:1;
+}
+.tree-node.open::before{content:"−"}
+.tree-node.active{
+  background:#000080;color:#fff;
+}
+.tree-child{
+  padding-left:28px;
+}
+.tree-child .node{
+  padding:3px 6px;font-size:12px;cursor:pointer;
+}
+.tree-child .node::before{content:"▸  ";font-size:10px;color:#666}
+.tree-child .node:hover{background:#000080;color:#fff}
+.tree-child .node:hover::before{color:#fff}
+.center{
+  padding:10px;
+  overflow:auto;
+  background:#C0C0C0;
+}
+.panel{
+  background:#D4D0C8;
+  border:2px outset #fff;
+  margin-bottom:10px;
+}
+.panel-title{
+  background:#000080;color:#fff;
+  padding:3px 6px;
+  font-size:12px;font-weight:700;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.panel-title .ctrl{display:flex;gap:2px}
+.panel-title .ctrl span{
+  width:16px;height:14px;
+  border:1px outset #fff;
+  background:#C0C0C8;color:#000;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;line-height:1;
+  cursor:pointer;
+}
+.panel-body{padding:8px}
+.stat-row{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+.stat{
+  border:2px inset #fff;
+  background:#fff;
+  padding:8px;
+  font-size:12px;
+}
+.stat .l{color:#444;margin-bottom:4px;font-size:11px}
+.stat .v{font-size:20px;font-weight:700;font-family:'Courier Prime',monospace}
+.stat .v.ok{color:#008000}
+.stat .v.warn{color:#FF8C00}
+.stat .v.err{color:#FF0000}
+.stat .delta{font-size:11px;margin-top:2px}
+.stat .delta.up{color:#FF0000}
+.stat .delta.down{color:#008000}
+.form-row{
+  display:grid;
+  grid-template-columns:110px 1fr 110px 1fr;
+  gap:6px 10px;
+  align-items:center;
+  font-size:12px;
+  margin-bottom:8px;
+}
+.form-row label{text-align:right;color:#333}
+.form-row label::after{content:" :"}
+.form-row input,.form-row select{
+  border:2px inset #808080;
+  background:#fff;
+  padding:3px 4px;
+  width:100%;
+}
+.form-row input:read-only{background:#E4E4E4;color:#444}
+.form-actions{
+  border-top:1px solid #808080;
+  padding-top:8px;
+  margin-top:8px;
+  display:flex;gap:6px;justify-content:flex-end;
+}
+.btn{
+  border:2px outset #fff;
+  background:#C0C0C0;
+  padding:3px 14px;
+  font-size:12px;
+  cursor:pointer;
+}
+.btn:active,.btn.pressed{
+  border-style:inset;
+  background:#A8A8A8;
+  padding:4px 13px 2px 15px;
+}
+.btn.primary{background:#D4D0C8;font-weight:700}
+table.data{
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px;
+  background:#fff;
+  border:1px solid #808080;
+}
+table.data th{
+  background:#D4D0C8;
+  border:1px solid #808080;
+  padding:4px 6px;
+  text-align:left;
+  font-weight:700;
+  white-space:nowrap;
+  user-select:none;
+  cursor:pointer;
+}
+table.data th::after{content:" ↕";font-size:10px;color:#888;font-weight:400}
+table.data td{
+  border:1px solid #C0C0C0;
+  padding:3px 6px;
+  vertical-align:middle;
+}
+table.data tr:nth-child(even) td{background:#F0F0F0}
+table.data tr.selected td{background:#000080;color:#fff}
+table.data tr:hover td{background:#FFFFE0}
+table.data tr.selected:hover td{background:#000080;color:#fff}
+table.data .st-badge{
+  display:inline-block;padding:1px 6px;font-size:11px;
+  border:1px solid #000;
+}
+.st-ok{background:#C0FFC0;color:#004000}
+.st-leave{background:#FFFFC0;color:#804000}
+.st-absent{background:#FFC0C0;color:#800000}
+.st-trip{background:#C0C0FF;color:#000080}
+.pagination{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:4px 6px;font-size:11px;
+  background:#D4D0C8;
+  border:1px solid #808080;
+  border-top:none;
+}
+.pagination .pg{
+  display:inline-flex;align-items:center;gap:2px;
+}
+.pagination .pg span{
+  border:1px solid #808080;
+  padding:1px 6px;
+  cursor:pointer;
+  background:#fff;
+}
+.pagination .pg span.on{
+  background:#000080;color:#fff;
+  border-color:#000080;
+}
+.sidebar-right{
+  border-left:2px solid #808080;
+  background:#D4D0C8;
+  padding:6px;
+  font-size:12px;
+}
+.notice-list{border:2px inset #808080;background:#fff;padding:4px}
+.notice{
+  padding:4px;border-bottom:1px dotted #999;
+  font-size:11px;line-height:1.5;
+}
+.notice:last-child{border:none}
+.notice .nt{
+  color:#000080;font-weight:700;display:block;margin-bottom:2px;
+}
+.notice .nt::before{
+  content:"!";
+  display:inline-block;width:14px;height:14px;
+  background:#FFC000;color:#000;border:1px solid #000;
+  margin-right:4px;
+  text-align:center;line-height:14px;
+  font-weight:700;
+}
+.clock{
+  border:2px inset #808080;
+  background:#000;color:#00FF00;
+  padding:6px;
+  font-family:'Courier Prime',monospace;
+  font-size:18px;
+  text-align:center;
+  letter-spacing:2px;
+  margin-bottom:8px;
+}
+.progress{
+  background:#fff;
+  border:2px inset #808080;
+  padding:3px;height:22px;
+  display:flex;gap:3px;margin-bottom:6px;
+}
+.progress>div{
+  background:#000080;
+  height:100%;
+}
+.label-sm{
+  font-size:11px;color:#444;margin:4px 0 2px;
+}
+.legal{
+  margin-top:14px;
+  padding:6px;
+  border:1px dashed #808080;
+  font-size:10px;line-height:1.5;color:#444;
+  text-align:justify;
+}
+.status-bar{
+  background:#D4D0C8;
+  border-top:2px outset #fff;
+  padding:2px 6px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;
+  height:24px;
+}
+.status-bar .status-panels{
+  display:flex;gap:0;
+}
+.status-bar .panel-s{
+  border:1px inset #fff;
+  padding:1px 8px;
+  min-width:120px;
+  background:#C0C0C0;
+}
+.status-bar .panel-s.ok{color:#008000}
+.status-bar .panel-s.warn{color:#FF8C00}
+.status-bar .panel-s.err{color:#FF0000}
+@media(max-width:1100px){
+  .main-wrap{grid-template-columns:160px 1fr}
+  .sidebar-right{display:none}
+  .stat-row{grid-template-columns:repeat(2,1fr)}
+  .form-row{grid-template-columns:90px 1fr 90px 1fr}
+}
+@media(max-width:720px){
+  .main-wrap{grid-template-columns:1fr}
+  .sidebar-left{display:none}
+  .stat-row{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:80px 1fr}
+  .tool-search{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="sys-name">[华北机械工业集团总公司] HR人力资源管理系统 EHR_v3.4.19 Build 20251108 企业版</div>
+  <div class="user-info">
+    当前用户:<span>ZHAO.JIANMING</span>|
+    部门:<span>人力资源部-薪酬福利组</span>|
+    角色:<span>GROUP_HR_ADMIN</span>|
+    工号:<span>1018742</span>
+  </div>
+</div>
+
+<div class="menu-bar">
+  <div class="menu-item">文件(F)</div>
+  <div class="menu-item">编辑(E)</div>
+  <div class="menu-item">视图(V)</div>
+  <div class="menu-item">员工管理</div>
+  <div class="menu-item">考勤系统</div>
+  <div class="menu-item">薪酬绩效</div>
+  <div class="menu-item">培训发展</div>
+  <div class="menu-item">报表中心</div>
+  <div class="menu-item">系统设置</div>
+  <div class="menu-item">窗口(W)</div>
+  <div class="menu-item">帮助(H)</div>
+</div>
+
+<div class="toolbar">
+  <button class="tool-btn" title="新建员工档案">➕ 新建</button>
+  <button class="tool-btn" title="保存修改">💾 保存</button>
+  <button class="tool-btn" title="删除选中">🗑 删除</button>
+  <div class="tool-sep"></div>
+  <button class="tool-btn" title="导出Excel">📊 Excel</button>
+  <button class="tool-btn" title="打印当前">🖨 打印</button>
+  <button class="tool-btn" title="审批通过">✓ 审批</button>
+  <button class="tool-btn" title="驳回申请">✗ 驳回</button>
+  <div class="tool-sep"></div>
+  <button class="tool-btn" title="刷新数据">⟳ 刷新</button>
+  <div class="tool-search">
+    <span>快速查找:</span>
+    <input id="quick" placeholder="输入姓名/工号/部门..." onkeyup="doQuick(this.value)">
+    <button class="tool-btn" style="min-width:0;padding:3px 6px">搜索</button>
+  </div>
+</div>
+
+<div class="main-wrap">
+
+  <aside class="sidebar-left">
+    <div class="tree-node open">人力资源管理</div>
+    <div class="tree-child">
+      <div class="node">组织架构管理</div>
+      <div class="node">职位体系管理</div>
+      <div class="node active">员工档案管理</div>
+      <div class="node">合同与协议</div>
+      <div class="node">异动记录查询</div>
+    </div>
+    <div class="tree-node">考勤与排班</div>
+    <div class="tree-node">薪酬与社保</div>
+    <div class="tree-node open">绩效评估</div>
+    <div class="tree-child">
+      <div class="node">目标设定 OKR</div>
+      <div class="node">360 度评价</div>
+      <div class="node">年度考核结果</div>
+      <div class="node">申诉与复核</div>
+    </div>
+    <div class="tree-node">培训学习平台</div>
+    <div class="tree-node">招聘门户</div>
+    <div class="tree-node">报表与仪表盘</div>
+    <div class="tree-node">系统基础配置</div>
+  </aside>
+
+  <section class="center">
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>▣ 实时人力指标 —— 截至 2026-08-12 09:47</span>
+        <div class="ctrl"><span>_</span><span>▢</span><span>✕</span></div>
+      </div>
+      <div class="panel-body">
+        <div class="stat-row">
+          <div class="stat">
+            <div class="l">在编员工总数</div>
+            <div class="v">12,864</div>
+            <div class="delta up">▲ 本月 + 42 人 / 18 人离职</div>
+          </div>
+          <div class="stat">
+            <div class="l">今日出勤率</div>
+            <div class="v ok">96.31%</div>
+            <div class="delta down">▼ 昨日 97.12% (下降 0.81 pp)</div>
+          </div>
+          <div class="stat">
+            <div class="l">待审批单据</div>
+            <div class="v warn">47</div>
+            <div class="delta up">▲ 12 份超过 48h 未处理</div>
+          </div>
+          <div class="stat">
+            <div class="l">本月离职率</div>
+            <div class="v err">2.18%</div>
+            <div class="delta up">▲ 超警戒线 (2.0%) 0.18 pp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>▣ 员工档案查询 — [记录 1018742 / 共 12,864 条]</span>
+        <div class="ctrl"><span>_</span><span>▢</span><span>✕</span></div>
+      </div>
+      <div class="panel-body">
+        <div class="form-row">
+          <label>工号</label><input value="1018742" readonly>
+          <label>姓名</label><input value="赵建明">
+          <label>性别</label><select><option>男</option><option>女</option></select>
+          <label>出生日期</label><input type="text" value="1986-03-17">
+          <label>身份证号</label><input value="130102************66" readonly>
+          <label>民族</label><select><option>汉族</option><option>满族</option><option>回族</option></select>
+          <label>所属部门</label><select><option>人力资源部-薪酬福利组</option><option>人力资源部</option></select>
+          <label>职位</label><select><option selected>高级薪酬专员</option><option>薪酬专员</option><option>薪酬组主管</option></select>
+          <label>职级</label><select><option>M3-专员级</option><option selected>M4-高级专员</option><option>M5-主管级</option></select>
+          <label>入职日期</label><input value="2012-06-18" readonly>
+          <label>司龄</label><input value="14.16 年" readonly>
+          <label>合同到期日</label><input value="2028-06-17">
+        </div>
+        <div class="form-actions">
+          <button class="btn">新增附件</button>
+          <button class="btn">历史记录</button>
+          <button class="btn" onclick="alert('您没有权限删除正式员工档案 (HR_012_ADMIN_DELETE)')">删除档案</button>
+          <button class="btn">取消修改</button>
+          <button class="btn primary pressed" onclick="alert('修改已保存。等待二级审批：部门总监 → HRVP')">保存修改</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>▣ 2026年7月 考勤记录 · 人力资源部 (共 37 条)</span>
+        <div class="ctrl"><span>_</span><span>▢</span><span>✕</span></div>
+      </div>
+      <div style="overflow-x:auto">
+      <table class="data" id="dataTable">
+        <thead>
+          <tr>
+            <th style="width:32px">☑</th>
+            <th>工号</th>
+            <th>姓名</th>
+            <th>部门</th>
+            <th>职位</th>
+            <th>出勤天数</th>
+            <th>请假</th>
+            <th>出差</th>
+            <th>旷工</th>
+            <th>加班(h)</th>
+            <th>迟到次</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr onclick="this.classList.toggle('selected')">
+            <td><input type="checkbox"></td>
+            <td>1018742</td><td>赵建明</td><td>薪酬福利组</td><td>高级薪酬专员</td>
+            <td align="right">21</td><td align="right">2</td><td align="right">0</td><td align="right">0</td>
+            <td align="right">14.5</td><td align="right">0</td>
+            <td><span class="st-badge st-ok">正常</span></td>
+          </tr>
+          <tr onclick="this.classList.toggle('selected')" class="selected">
+            <td><input type="checkbox" checked></td>
+            <td>1019005</td><td>刘雅琴</td><td>招聘组</td><td>招聘主管</td>
+            <td align="right">19</td><td align="right">3</td><td align="right">1</td><td align="right">0</td>
+            <td align="right">22.0</td><td align="right">1</td>
+            <td><span class="st-badge st-leave">休假中</span></td>
+          </tr>
+          <tr onclick="this.classList.toggle('selected')">
+            <td><input type="checkbox"></td>
+            <td>1019881</td><td>孙大伟</td><td>员工关系组</td><td>员工关系专员</td>
+            <td align="right">22</td><td align="right">0</td><td align="right">0</td><td align="right">0</td>
+            <td align="right">6.0</td><td align="right">0</td>
+            <td><span class="st-badge st-ok">正常</span></td>
+          </tr>
+          <tr onclick="this.classList.toggle('selected')">
+            <td><input type="checkbox"></td>
+            <td>1020117</td><td>陈立峰</td><td>HRBP-制造事业部</td><td>高级HRBP</td>
+            <td align="right">15</td><td align="right">0</td><td align="right">7</td><td align="right">0</td>
+            <td align="right">32.5</td><td align="right">3</td>
+            <td><span class="st-badge st-trip">出差</span></td>
+          </tr>
+          <tr onclick="this.classList.toggle('selected')">
+            <td><input type="checkbox"></td>
+            <td>1020344</td><td>周婉清</td><td>薪酬福利组</td><td>薪酬专员</td>
+            <td align="right">18</td><td align="right">4</td><td align="right">0</td><td align="right">0</td>
+            <td align="right">4.5</td><td align="right">2</td>
+            <td><span class="st-badge st-leave">休假中</span></td>
+          </tr>
+          <tr onclick="this.classList.toggle('selected')">
+            <td><input type="checkbox"></td>
+            <td>1020592</td><td>吴志强</td><td>组织发展组</td><td>OD主管</td>
+            <td align="right">21</td><td align="right">1</td><td align="right">0</td><td align="right">0</td>
+            <td align="right">18.0</td><td align="right">0</td>
+            <td><span class="st-badge st-ok">正常</span></td>
+          </tr>
+          <tr onclick="this.classList.toggle('selected')">
+            <td><input type="checkbox"></td>
+            <td>1020816</td><td>郑美华</td><td>培训发展组</td><td>培训项目经理</td>
+            <td align="right">19</td><td align="right">2</td><td align="right">1</td><td align="right">0</td>
+            <td align="right">10.0</td><td align="right">1</td>
+            <td><span class="st-badge st-ok">正常</span></td>
+          </tr>
+          <tr onclick="this.classList.toggle('selected')">
+            <td><input type="checkbox"></td>
+            <td>1021057</td><td>马晓东</td><td>薪酬福利组</td><td>数据分析师</td>
+            <td align="right">20</td><td align="right">1</td><td align="right">0</td><td align="right">1</td>
+            <td align="right">28.5</td><td align="right">0</td>
+            <td><span class="st-badge st-absent">异常</span></td>
+          </tr>
+          <tr onclick="this.classList.toggle('selected')">
+            <td><input type="checkbox"></td>
+            <td>1021288</td><td>黄丽华</td><td>人力资源部</td><td>人力资源总监</td>
+            <td align="right">22</td><td align="right">0</td><td align="right">0</td><td align="right">0</td>
+            <td align="right">41.0</td><td align="right">0</td>
+            <td><span class="st-badge st-ok">正常</span></td>
+          </tr>
+          <tr onclick="this.classList.toggle('selected')">
+            <td><input type="checkbox"></td>
+            <td>1021541</td><td>林海峰</td><td>招聘组</td><td>高级招聘专员</td>
+            <td align="right">22</td><td align="right">0</td><td align="right">0</td><td align="right">0</td>
+            <td align="right">36.0</td><td align="right">0</td>
+            <td><span class="st-badge st-ok">正常</span></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="pagination">
+        <div>
+          显示:第 <b>1</b> - <b>10</b> 条 / 共 <b>37</b> 条记录 ·
+          每页
+          <select style="border:1px solid #808080;padding:1px"><option>10</option><option>20</option><option>50</option><option>100</option></select>
+          条
+        </div>
+        <div class="pg">
+          <span>«</span><span>‹</span>
+          <span class="on">1</span><span>2</span><span>3</span><span>4</span>
+          <span>›</span><span>»</span>
+          <span style="margin-left:8px;background:transparent;border:none;padding:1px 2px">跳转</span>
+          <input value="1" style="width:36px;border:1px solid #808080;padding:1px 2px;text-align:center">
+          <span>GO</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <aside class="sidebar-right">
+    <div class="label-sm">系统时间 / SYSTEM CLOCK</div>
+    <div class="clock" id="clk">09:47:03</div>
+
+    <div class="label-sm">本月薪资核算进度</div>
+    <div class="progress"><div style="width:74%"></div></div>
+    <div style="font-size:11px">已完成 74% · 3个分部未提交 · 截止 08-20 18:00</div>
+
+    <div class="label-sm">您的待办事项 (4)</div>
+    <div class="progress" style="height:auto;padding:0;background:transparent;border:none;flex-direction:column;gap:2px">
+      <div style="display:flex;align-items:center;gap:4px;background:#fff;border:1px solid #999;padding:2px;font-size:11px">
+        <input type="checkbox"> 3份 试用期转正申请
+      </div>
+      <div style="display:flex;align-items:center;gap:4px;background:#FFFFC0;border:1px solid #999;padding:2px;font-size:11px;color:#804000">
+        <input type="checkbox" checked> 7份 调薪审批单 (超时 2h)
+      </div>
+      <div style="display:flex;align-items:center;gap:4px;background:#fff;border:1px solid #999;padding:2px;font-size:11px">
+        <input type="checkbox"> 1份 部门编制变更
+      </div>
+      <div style="display:flex;align-items:center;gap:4px;background:#FFC0C0;border:1px solid #999;padding:2px;font-size:11px;color:#800000">
+        <input type="checkbox"> 12份 考勤异常核实 (超时 48h)
+      </div>
+    </div>
+
+    <div class="label-sm">公司通知 / 最新公告</div>
+    <div class="notice-list">
+      <div class="notice">
+        <span class="nt">关于2026年度员工体检安排</span>
+        各单位: 8月18日-9月5日分批前往仁爱医院。请各部门考勤员提前安排轮班, 缺勤者按事假处理。
+      </div>
+      <div class="notice">
+        <span class="nt">公积金缴费基数调整通知</span>
+        依据 京房公积金管发[2026]37号, 自7月起缴费基数上下限调整为 ￥36,549 - ￥2,420。
+      </div>
+      <div class="notice">
+        <span class="nt">EHR系统 08-15 凌晨维护</span>
+        系统将于 2026-08-15 00:00-06:00 进行 v3.4.20 升级, 期间无法登录。请提前保存所有单据。
+      </div>
+      <div class="notice">
+        <span class="nt">【审计】关于集团内部巡察</span>
+        集团巡察组第三组将于 08-18 进驻人力资源部, 请各业务组准备 2024-2025 档案。
+      </div>
+    </div>
+
+    <div class="legal">
+      本系统仅限本公司授权员工在办公场所使用。未经授权访问或擅自拷贝数据者将按《员工奖惩管理办法》第5.4.3条及相关法律法规处理。系统操作均被记录 (含IP/MAC/时间), 保留审计追溯权利。
+      <br>© 2008-2026 华北机械工业集团总公司 · 信息中心研发处 版权所有 · 京ICP备05012345号
+    </div>
+  </aside>
+</div>
+
+<div class="status-bar">
+  <div class="status-panels">
+    <div class="panel-s">就绪 Ready</div>
+    <div class="panel-s ok">服务器: DB-MAIN-01 (延迟 12ms)</div>
+    <div class="panel-s warn">缓存: 68% 命中率建议清理</div>
+    <div class="panel-s err">安全: 12 条高风险异常待处理</div>
+  </div>
+  <div class="status-panels">
+    <div class="panel-s">用户: ZHAO.JIANMING @ 10.18.42.77</div>
+    <div class="panel-s">会话: 00:42:18</div>
+    <div class="panel-s">CAPS / NUM / SCRL</div>
+  </div>
+</div>
+
+<script>
+function pad(n){return String(n).padStart(2,'0')}
+function tick(){
+  const d=new Date();
+  const el=document.getElementById('clk');
+  if(el)el.textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+}
+setInterval(tick,1000);tick();
+function doQuick(v){
+  const t=document.getElementById('dataTable');
+  if(!t)return;
+  [...t.querySelectorAll('tbody tr')].forEach(r=>{
+    const txt=r.textContent.toLowerCase();
+    r.style.display=!v||txt.includes(v.toLowerCase())?'':'none';
+  });
+}
+document.querySelectorAll('.menu-bar .menu-item').forEach(m=>{
+  m.addEventListener('click',()=>{
+    document.querySelectorAll('.menu-bar .menu-item').forEach(x=>x.style.background='');
+    m.style.background='#000080';m.style.color='#fff';
+    setTimeout(()=>{m.style.background='';m.style.color=''},260);
+  });
+});
+document.querySelectorAll('.tool-btn').forEach(b=>{
+  b.addEventListener('mousedown',()=>b.classList.add('pressed'));
+  b.addEventListener('mouseup mouseleave',()=>b.classList.remove('pressed'));
+});
+</script>
+
+</body>
+</html>

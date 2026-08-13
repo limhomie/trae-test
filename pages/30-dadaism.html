@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>达达达达！！！ DADA DADA DADA ≠ Anti-Art Manifesto 1916</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bungee&family=Bungee+Shade&family=Archivo+Black&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Permanent+Marker&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { overflow-x: hidden; }
+  body {
+    background: #fff;
+    position: relative;
+    color: #000;
+    min-height: 100vh;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.015) 2px, rgba(0,0,0,0.015) 4px),
+      repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.015) 2px, rgba(0,0,0,0.015) 4px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .noise-bg {
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+    mix-blend-mode: multiply;
+  }
+  .bebas { font-family: 'Bebas Neue', sans-serif; letter-spacing: 2px; }
+  .bungee { font-family: 'Bungee', cursive; }
+  .shade { font-family: 'Bungee Shade', cursive; }
+  .archivo { font-family: 'Archivo Black', sans-serif; }
+  .mono { font-family: 'Space Mono', monospace; }
+  .marker { font-family: 'Permanent Marker', cursive; }
+  .rubik { font-family: 'Rubik Mono One', sans-serif; }
+
+  /* Dada hero chaos */
+  .dada-hero {
+    position: relative;
+    min-height: 100vh;
+    padding: 20px;
+    z-index: 10;
+  }
+  .chaos-word {
+    position: absolute;
+    z-index: 5;
+    user-select: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .chaos-word:hover { z-index: 1000; filter: drop-shadow(4px 4px 0 #ff0) invert(0.1); }
+  .w1 {
+    top: 5%; left: 2%;
+    font-family: 'Bungee Shade', cursive;
+    font-size: 120px;
+    color: #ff0000;
+    transform: rotate(-15deg);
+    line-height: 1;
+  }
+  .w2 {
+    top: 8%; right: 5%;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 80px;
+    background: #000;
+    color: #fff;
+    padding: 8px 20px;
+    transform: rotate(4deg);
+  }
+  .w3 {
+    top: 30%; left: 35%;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 140px;
+    color: #0000ff;
+    transform: rotate(-3deg) skewX(-10deg);
+    text-decoration: line-through;
+    text-decoration-color: #ff0000;
+    text-decoration-thickness: 10px;
+  }
+  .w4 {
+    top: 55%; left: 5%;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 100px;
+    color: #000;
+    transform: rotate(-8deg);
+    letter-spacing: -4px;
+    background: #ffff00;
+    padding: 4px 16px;
+    display: inline-block;
+  }
+  .w5 {
+    top: 60%; right: 3%;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 42px;
+    color: #fff;
+    background: #000;
+    padding: 10px;
+    transform: rotate(9deg);
+    border: 3px dashed #ff0000;
+  }
+  .w6 {
+    bottom: 15%; left: 40%;
+    font-family: 'Bungee', cursive;
+    font-size: 90px;
+    background: linear-gradient(90deg, #ff0000 33%, #000 33%, #000 66%, #0000ff 66%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transform: rotate(-6deg);
+    -webkit-text-stroke: 2px #000;
+  }
+  .w7 {
+    top: 42%; left: 10%;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 60px;
+    color: #000;
+    transform: rotate(18deg);
+    opacity: 0.6;
+    border: 2px solid #0000ff;
+    padding: 4px 12px;
+    border-radius: 50%;
+  }
+  .w8 {
+    bottom: 8%; right: 20%;
+    font-family: 'Rubik Mono One', sans-serif;
+    font-size: 70px;
+    background: #0000ff;
+    color: #ffff00;
+    padding: 12px;
+    transform: rotate(-18deg);
+    letter-spacing: -2px;
+  }
+  .w9 {
+    top: 22%; left: 48%;
+    font-family: 'Space Mono', monospace;
+    font-size: 24px;
+    background: #ff0000;
+    color: #fff;
+    padding: 4px 10px;
+    transform: rotate(-45deg);
+    white-space: nowrap;
+  }
+  .w10 {
+    bottom: 30%; left: 25%;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: #fff;
+    -webkit-text-stroke: 3px #000;
+    transform: rotate(10deg);
+  }
+  .w11 {
+    top: 50%; right: 28%;
+    font-family: 'Bungee Shade', cursive;
+    font-size: 100px;
+    color: #ff6600;
+    transform: rotate(22deg);
+    opacity: 0.8;
+  }
+  .w12 {
+    bottom: 5%; left: 8%;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 36px;
+    background: #000;
+    color: #ff0;
+    padding: 6px 14px;
+    transform: rotate(-2deg);
+  }
+  .w13 {
+    top: 12%; left: 45%;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 28px;
+    background: #ffff00;
+    color: #000;
+    transform: rotate(90deg);
+    transform-origin: left top;
+    padding: 4px 10px;
+  }
+
+  /* Urinal - Duchamp Fountain */
+  .urinal {
+    position: absolute;
+    top: 25%;
+    right: 25%;
+    font-size: 150px;
+    transform: rotate(-90deg);
+    filter: grayscale(1) contrast(1.2);
+    opacity: 0.85;
+    z-index: 4;
+    animation: wobble 6s ease-in-out infinite;
+  }
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-90deg) translateX(0); }
+    50% { transform: rotate(-85deg) translateX(10px); }
+  }
+  .r-mutt {
+    position: absolute;
+    top: 38%;
+    right: 22%;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 28px;
+    color: #000;
+    transform: rotate(-2deg);
+    z-index: 6;
+    background: rgba(255,255,0,0.8);
+    padding: 2px 8px;
+  }
+
+  /* Random shapes */
+  .rand-shape {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .s1 { top: 45%; left: 55%; width: 200px; height: 200px; background: #ff0000; border-radius: 50%; opacity: 0.15; }
+  .s2 { bottom: 20%; left: 50%; width: 0; height: 0; border-left: 80px solid transparent; border-right: 80px solid transparent; border-bottom: 140px solid #0000ff; opacity: 0.2; }
+  .s3 { top: 70%; left: 2%; width: 150px; height: 150px; background: repeating-linear-gradient(45deg, #000, #000 4px, transparent 4px, transparent 12px); opacity: 0.25; }
+  .s4 { top: 10%; left: 65%; width: 180px; height: 60px; background: #ffff00; transform: rotate(20deg); opacity: 0.4; }
+  .s5 { bottom: 5%; right: 45%; width: 100px; height: 100px; border: 8px solid #ff0000; transform: rotate(15deg); }
+  .s6 { top: 35%; left: 0; width: 40px; height: 100%; background: repeating-linear-gradient(0deg, #ff0000, #ff0000 20px, transparent 20px, transparent 40px); }
+
+  /* Sections */
+  .dada-section {
+    position: relative;
+    padding: 80px 30px;
+    z-index: 10;
+  }
+
+  /* Newspaper clipping collage */
+  .newspaper-collage {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 4px solid #000;
+    position: relative;
+    box-shadow: 8px 8px 0 #ff0000, 16px 16px 0 #0000ff;
+  }
+  @media (max-width: 900px) {
+    .newspaper-collage { grid-template-columns: 1fr; }
+  }
+  .news-col {
+    padding: 24px;
+    border: 1px solid #000;
+    position: relative;
+  }
+  .news-col:nth-child(1) { background: #fff5f5; transform: rotate(-1deg); }
+  .news-col:nth-child(2) { background: #f5f5ff; transform: rotate(0.5deg); }
+  .news-col:nth-child(3) { background: #fffff5; transform: rotate(-0.5deg); }
+
+  .nc-headline-1 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 52px;
+    line-height: 0.9;
+    color: #ff0000;
+    padding: 10px;
+    border: 3px solid #000;
+    background: #ffff00;
+    transform: rotate(-2deg);
+    margin-bottom: 16px;
+  }
+  .nc-headline-2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: #000;
+    background: #000;
+    color: #fff;
+    padding: 6px 12px;
+    display: inline-block;
+    transform: rotate(3deg);
+    margin-bottom: 16px;
+  }
+  .nc-headline-3 {
+    font-family: 'Bungee', cursive;
+    font-size: 28px;
+    color: #0000ff;
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: #ff0000;
+    margin-bottom: 12px;
+  }
+
+  .nc-body {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #000;
+    text-align: justify;
+  }
+  .nc-body::first-letter {
+    font-family: 'Bungee', cursive;
+    font-size: 48px;
+    float: left;
+    line-height: 0.8;
+    padding: 4px 8px;
+    margin-right: 6px;
+    background: #ff0000;
+    color: #fff;
+  }
+  .crossed-out {
+    text-decoration: line-through;
+    text-decoration-color: #ff0000;
+    text-decoration-thickness: 3px;
+    opacity: 0.6;
+  }
+  .highlight-marker {
+    background: #ffff00;
+    padding: 1px 3px;
+  }
+  .black-redacted {
+    background: #000;
+    color: #000;
+    padding: 0 8px;
+  }
+  .black-redacted:hover { color: #fff; }
+
+  .cutout-text {
+    display: inline-block;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 28px;
+    padding: 4px 10px;
+    margin: 3px 2px;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+    line-height: 1;
+  }
+
+  /* Manifesto section */
+  .manifesto-box {
+    max-width: 1000px;
+    margin: 100px auto;
+    padding: 50px;
+    position: relative;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(255,0,0,0.1) 28px, rgba(255,0,0,0.1) 29px),
+      #fff;
+    border: 6px double #000;
+    transform: rotate(-0.8deg);
+  }
+  .manifesto-box::before {
+    content: "机密";
+    position: absolute;
+    top: 20px;
+    right: -40px;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 30px;
+    color: #ff0000;
+    border: 4px solid #ff0000;
+    padding: 4px 20px;
+    transform: rotate(12deg);
+    opacity: 0.8;
+  }
+  .manifesto-box::after {
+    content: "TOP SECRET";
+    position: absolute;
+    bottom: 20px;
+    left: -30px;
+    font-family: 'Rubik Mono One', sans-serif;
+    font-size: 20px;
+    color: #0000ff;
+    border: 3px dashed #0000ff;
+    padding: 4px 18px;
+    transform: rotate(-8deg);
+    opacity: 0.7;
+  }
+  .man-title {
+    font-family: 'Bungee Shade', cursive;
+    font-size: 68px;
+    color: #000;
+    text-align: center;
+    margin-bottom: 30px;
+    letter-spacing: 6px;
+    position: relative;
+  }
+  .man-title span {
+    display: inline-block;
+    animation: jitter 0.5s infinite;
+  }
+  .man-title span:nth-child(odd) { color: #ff0000; animation-delay: 0.1s; }
+  .man-title span:nth-child(even) { color: #0000ff; animation-delay: 0.25s; }
+  @keyframes jitter {
+    0%, 100% { transform: translate(0, 0) rotate(0); }
+    25% { transform: translate(-1px, 1px) rotate(-1deg); }
+    50% { transform: translate(1px, -1px) rotate(1deg); }
+    75% { transform: translate(1px, 1px) rotate(-0.5deg); }
+  }
+
+  .man-rule {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 2px dashed #ccc;
+    position: relative;
+  }
+  .man-rule:last-child { border-bottom: none; }
+  .rule-num {
+    font-family: 'Bungee', cursive;
+    font-size: 42px;
+    color: #fff;
+    background: #000;
+    padding: 0 14px;
+    line-height: 1;
+    flex-shrink: 0;
+    transform: rotate(-4deg);
+  }
+  .rule-num:nth-child(odd) { background: #ff0000; }
+  .rule-text {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 26px;
+    line-height: 1.4;
+    color: #000;
+    transform: rotate(-0.5deg);
+  }
+  .rule-text:nth-child(even) { transform: rotate(0.8deg); }
+  .rule-text em {
+    background: #ffff00;
+    font-style: normal;
+    padding: 2px 6px;
+  }
+  .rule-text strong {
+    color: #0000ff;
+    text-decoration: underline;
+    text-decoration-color: #ff0000;
+  }
+
+  /* Poem cutout section */
+  .poem-cutout {
+    max-width: 900px;
+    margin: 120px auto;
+    padding: 40px;
+    position: relative;
+  }
+  .poem-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    background: linear-gradient(90deg, #ff0000, #ffff00, #0000ff, #ff0000);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: color-shift 4s linear infinite;
+    text-align: center;
+    transform: rotate(-1deg);
+    margin-bottom: 30px;
+    letter-spacing: 4px;
+  }
+  @keyframes color-shift {
+    from { background-position: 0% 0; }
+    to { background-position: 200% 0; }
+  }
+  .poem-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 14px 0;
+    gap: 6px;
+  }
+  .poem-line:nth-child(2n) { transform: translateX(20px); }
+  .poem-line:nth-child(3n) { transform: translateX(-10px) rotate(-1deg); }
+  .poem-line:nth-child(4n) { transform: translateX(40px) rotate(0.5deg); }
+
+  /* Interactive madness */
+  .chaos-button-container {
+    text-align: center;
+    margin: 100px 0;
+    position: relative;
+  }
+  .chaos-btn {
+    font-family: 'Bungee', cursive;
+    font-size: 32px;
+    padding: 30px 60px;
+    background: #ff0000;
+    color: #ffff00;
+    border: 6px solid #000;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 8px 8px 0 #0000ff, 16px 16px 0 #000;
+    transition: all 0.1s;
+    animation: btn-wobble 2s ease-in-out infinite;
+  }
+  @keyframes btn-wobble {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+  .chaos-btn:hover {
+    background: #ffff00;
+    color: #ff0000;
+    box-shadow: -8px 8px 0 #0000ff, -16px 16px 0 #000;
+  }
+  .chaos-btn:active {
+    transform: translate(8px, 8px);
+    box-shadow: 0 0 0 #0000ff, 0 0 0 #000;
+  }
+  .btn-sub {
+    margin-top: 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 18px;
+    color: #666;
+    font-style: italic;
+  }
+
+  /* FAQ (absurd) */
+  .absurd-faq {
+    max-width: 1000px;
+    margin: 100px auto;
+  }
+  .faq-item {
+    border: 3px solid #000;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .faq-item:nth-child(3n+1) { transform: rotate(-0.5deg); background: #fff5f5; }
+  .faq-item:nth-child(3n+2) { transform: rotate(0.4deg); background: #f5f5ff; }
+  .faq-item:nth-child(3n)   { transform: rotate(-0.3deg); background: #fffff5; }
+  .faq-q {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 22px;
+    padding: 20px 30px;
+    cursor: pointer;
+    position: relative;
+    padding-right: 60px;
+  }
+  .faq-q::after {
+    content: "?";
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bungee', cursive;
+    font-size: 36px;
+    color: #ff0000;
+  }
+  .faq-a {
+    display: none;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 22px;
+    padding: 0 30px 20px;
+    color: #0000ff;
+    border-top: 2px dashed #000;
+    padding-top: 16px;
+  }
+  .faq-item.open .faq-a { display: block; }
+  .faq-item.open .faq-q::after { content: "!"; color: #0000ff; transform: translateY(-50%) rotate(180deg); }
+
+  /* Footer */
+  .dada-footer {
+    margin-top: 100px;
+    padding: 60px 30px 40px;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+    z-index: 10;
+  }
+  .dada-footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,0,0,0.15) 20px, rgba(255,0,0,0.15) 40px),
+      repeating-linear-gradient(-45deg, transparent, transparent 20px, rgba(0,0,255,0.15) 20px, rgba(0,0,255,0.15) 40px);
+  }
+  .footer-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+  .footer-big-text {
+    font-family: 'Bungee Shade', cursive;
+    font-size: clamp(40px, 8vw, 100px);
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  .footer-big-text span {
+    display: inline-block;
+  }
+  .footer-big-text span:nth-child(1) { color: #ff0000; transform: rotate(-4deg); }
+  .footer-big-text span:nth-child(2) { color: #ffff00; transform: rotate(3deg); }
+  .footer-big-text span:nth-child(3) { color: #0000ff; transform: rotate(-2deg); }
+  .footer-big-text span:nth-child(4) { color: #00ff00; transform: rotate(5deg); }
+  .footer-msg {
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    margin: 6px 0;
+  }
+  .footer-signoff {
+    margin-top: 30px;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 32px;
+    color: #ff6600;
+    transform: rotate(-3deg);
+    display: inline-block;
+  }
+
+  @media (max-width: 768px) {
+    .w1, .w2, .w3, .w6, .w8, .w11 { font-size: 50px !important; }
+    .w4 { font-size: 40px !important; }
+    .w5 { font-size: 20px !important; }
+    .w7, .w12 { font-size: 24px !important; }
+    .urinal { font-size: 80px !important; top: 40%; right: 20%; }
+    .r-mutt { font-size: 18px; top: 48%; right: 18%; }
+    .man-title { font-size: 40px; }
+    .rule-text { font-size: 18px; }
+    .man-rule { flex-direction: column; }
+    .chaos-btn { font-size: 20px; padding: 20px 30px; }
+    .manifesto-box { padding: 30px 20px; }
+    .manifesto-box::before, .manifesto-box::after { font-size: 16px; padding: 2px 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="noise-bg"></div>
+
+<!-- ============= HERO CHAOS ============= -->
+<section class="dada-hero">
+  <div class="rand-shape s1"></div>
+  <div class="rand-shape s2"></div>
+  <div class="rand-shape s3"></div>
+  <div class="rand-shape s4"></div>
+  <div class="rand-shape s5"></div>
+  <div class="rand-shape s6"></div>
+
+  <div class="chaos-word w1">DADA</div>
+  <div class="chaos-word w2">反艺术 IS ART</div>
+  <div class="chaos-word w3">达达达达</div>
+  <div class="chaos-word w4">NOTHING = EVERYTHING</div>
+  <div class="chaos-word w5">¡NO! / YES? / ¿QUÉ?</div>
+  <div class="chaos-word w6">BOOM!</div>
+  <div class="chaos-word w7">荒谬万岁</div>
+  <div class="chaos-word w8">杜尚在此</div>
+  <div class="chaos-word w9">★ 1916 ★ CABARET VOLTAIRE ★</div>
+  <div class="chaos-word w10">逻辑是失败的</div>
+  <div class="chaos-word w11">?!?%&</div>
+  <div class="chaos-word w12">签名：特里斯唐·查拉</div>
+  <div class="chaos-word w13">雨果·巴尔 1916.7.14</div>
+
+  <div class="urinal">🚽</div>
+  <div class="r-mutt">R. Mutt 1917</div>
+</section>
+
+<!-- ============= NEWSPAPER COLLAGE ============= -->
+<section class="dada-section" style="background: transparent;">
+  <div style="text-align:center; margin-bottom: 60px;">
+    <div style="display:inline-block;">
+      <span class="cutout-text" style="background:#ffff00;color:#ff0000;transform:rotate(-3deg);">每</span>
+      <span class="cutout-text" style="background:#000;color:#fff;transform:rotate(2deg);">日</span>
+      <span class="cutout-text" style="background:#ff0000;color:#ffff00;transform:rotate(-1deg);">达</span>
+      <span class="cutout-text" style="background:#0000ff;color:#fff;transform:rotate(4deg);">达</span>
+      <span class="cutout-text" style="background:#ff6600;color:#000;transform:rotate(-4deg);">报</span>
+      <span class="cutout-text" style="background:#00ff00;color:#000;transform:rotate(1deg);;">·</span>
+      <span class="cutout-text" style="background:#ff00ff;color:#fff;transform:rotate(-2deg);">第</span>
+      <span class="cutout-text" style="background:#00ffff;color:#000;transform:rotate(3deg);">0</span>
+      <span class="cutout-text" style="background:#ff0000;color:#ffff00;transform:rotate(-3deg);">0</span>
+      <span class="cutout-text" style="background:#000;color:#fff;transform:rotate(2deg);;">1</span>
+      <span class="cutout-text" style="background:#ffff00;color:#0000ff;transform:rotate(-1deg);">期</span>
+    </div>
+  </div>
+
+  <div class="newspaper-collage">
+    <div class="news-col">
+      <div class="nc-headline-1">艺术死了！！！</div>
+      <div class="nc-body">
+        <p>
+          当我们谈论"艺术"时，我们在谈论什么？
+          <span class="crossed-out">一幅油画？一座雕像？</span>
+          不。达达说：艺术是<span class="highlight-marker">一个小便池签上名字</span>。
+          艺术是把报纸碎片丢进帽子里，
+          再一首一首地把它们取出来。
+        </p>
+        <p style="margin-top:10px;">
+          <span class="black-redacted">博物馆馆长先生们</span>请坐好——
+          你们的古典女神雕像，
+          今天起要被贴上小胡子。
+          你们的<span class="crossed-out">蒙娜丽莎</span>，
+          明天就会开始做鬼脸。
+        </p>
+      </div>
+      <div style="margin-top:20px;">
+        <span class="cutout-text" style="background:#ff0000;color:#fff;font-size:20px;transform:rotate(-2deg);">疯</span>
+        <span class="cutout-text" style="background:#fff;color:#000;border:2px solid #000;font-size:20px;transform:rotate(1deg);">狂</span>
+        <span class="cutout-text" style="background:#0000ff;color:#ffff00;font-size:20px;transform:rotate(-1deg);">就</span>
+        <span class="cutout-text" style="background:#ffff00;color:#000;font-size:20px;transform:rotate(3deg);">是</span>
+        <span class="cutout-text" style="background:#00ff00;color:#ff0000;font-size:20px;transform:rotate(-3deg);">理</span>
+        <span class="cutout-text" style="background:#000;color:#ff6600;font-size:20px;transform:rotate(2deg);">性</span>
+      </div>
+    </div>
+
+    <div class="news-col">
+      <div class="nc-headline-2">苏黎世 · 伏尔泰酒馆</div>
+      <div class="nc-body" style="text-align:left;">
+        <p>📅：1916 年 2 月 5 日，深夜。</p>
+        <p>📍：背巷，烟雾，啤酒，尖叫。</p>
+        <p>🎭：雨果·巴尔穿着硬纸做的主教袍，</p>
+        <p style="padding-left:1.5em;">念着没人听得懂的 sound poem：</p>
+        <p style="background:#ffff00;padding:10px;margin:8px 0;">
+          gadji beri bimba<br>
+          glandridi lauli lonni<br>
+          cadori gadjama bim...
+        </p>
+        <p>没有人知道这是什么意思。</p>
+        <p>但<span class="highlight-marker">所有人都记住了它。</span></p>
+      </div>
+      <div style="margin-top:16px;padding:12px;border:3px dashed #000;transform:rotate(-1deg);">
+        <div class="marker" style="font-size:24px;color:#ff0000;text-align:center;">
+          ~ DADA 的意思是什么？~
+        </div>
+        <div class="mono" style="font-size:14px;margin-top:10px;line-height:1.8;">
+          → 什么都不是<br>
+          → 什么都是<br>
+          → 法语中的"木马"<br>
+          → 俄语中的"是，是"<br>
+          → 婴儿的第一个发音<br>
+          → <span class="crossed-out">一种艺术运动</span><br>
+          → 以上全部正确
+        </div>
+      </div>
+    </div>
+
+    <div class="news-col">
+      <div class="nc-headline-3">如何制作一首达达诗？</div>
+      <div class="nc-body" style="columns:1;">
+        <p style="font-family: 'Archivo Black', sans-serif; font-size:16px; margin-bottom:10px;">
+          — 特里斯唐·查拉 著 1920 —
+        </p>
+        <ol style="padding-left:24px; font-family: 'Space Mono', monospace; font-size:14px; line-height:2;">
+          <li>拿一张报纸 🗞️</li>
+          <li>拿一把剪刀 ✂️</li>
+          <li>选出你想写的词</li>
+          <li class="highlight-marker">把它们剪下来</li>
+          <li>放进一个袋子 🎒</li>
+          <li>轻轻摇晃 ✨</li>
+          <li>依次取出</li>
+          <li>—— <em style="color:#ff0000;">完成了。</em></li>
+        </ol>
+        <p style="margin-top:12px; font-family: 'Permanent Marker', cursive; font-size:20px;color:#0000ff;">
+          你就是天才作家了！
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= MANIFESTO ============= -->
+<section class="dada-section">
+  <div class="manifesto-box">
+    <h1 class="man-title">
+      <span>达</span><span>达</span><span>宣</span><span>言</span><span>的</span><span>十</span><span>条</span><span>反</span><span>定</span><span>律</span>
+    </h1>
+
+    <div class="man-rule">
+      <div class="rule-num">I</div>
+      <div class="rule-text">
+        任何作品都<em>不应该</em>被所有人理解。<br>
+        如果你看懂了，说明它<em>已经死了</em>。
+      </div>
+    </div>
+
+    <div class="man-rule">
+      <div class="rule-num">II</div>
+      <div class="rule-text">
+        艺术的价值 = <strong>它让你困惑的程度</strong> × 你想要撕掉它的冲动。
+      </div>
+    </div>
+
+    <div class="man-rule">
+      <div class="rule-num">III</div>
+      <div class="rule-text">
+        画家的任务不是画出美丽的风景，<br>
+        而是<em>画一幅能让画家自己也困惑的东西</em>。
+      </div>
+    </div>
+
+    <div class="man-rule">
+      <div class="rule-num">IV</div>
+      <div class="rule-text">
+        批评家都应该被装进漂流瓶里，<br>
+        投入<stong>最深的海</stong>。
+      </div>
+    </div>
+
+    <div class="man-rule">
+      <div class="rule-num">V</div>
+      <div class="rule-text">
+        <em>"美学"</em>是统治阶级的阴谋。<br>
+        <strong>无聊才是真正的革命。</strong>
+      </div>
+    </div>
+
+    <div class="man-rule">
+      <div class="rule-num">VI</div>
+      <div class="rule-text">
+        如果你不知道要画什么，<br>
+        就在画布上画一个<em>问号</em>，然后签名。
+      </div>
+    </div>
+
+    <div class="man-rule">
+      <div class="rule-num">VII</div>
+      <div class="rule-text">
+        任何声称"<strong>我理解了达达</strong>"的人，<br>
+        都没有理解达达。因为达达就是<em>不可理解</em>。
+      </div>
+    </div>
+
+    <div class="man-rule">
+      <div class="rule-num">VIII</div>
+      <div class="rule-text">
+        世界末日来临时，<br>
+        最后一个人要做的事情是——<em>先读一段达达宣言</em>，再死。
+      </div>
+    </div>
+
+    <div class="man-rule">
+      <div class="rule-num">IX</div>
+      <div class="rule-text">
+        <strong>破坏也是创造。</strong><br>
+        撕掉的海报，是比原作更好的作品。
+      </div>
+    </div>
+
+    <div class="man-rule">
+      <div class="rule-num">X</div>
+      <div class="rule-text">
+        <em>以上九条，全部作废。</em><br>
+        达达就是达达就是达达就是达达。<br>
+        <strong>（没有第十定律。）</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= CUTOUT POEM ============= -->
+<section class="dada-section">
+  <div class="poem-cutout">
+    <h2 class="poem-title">《给机器的情书》—— 一首用剪报做的诗</h2>
+
+    <div class="poem-line">
+      <span class="cutout-text" style="background:#ff0000;color:#fff;transform:rotate(-3deg);">昨</span>
+      <span class="cutout-text" style="background:#ffff00;color:#000;transform:rotate(2deg);">天</span>
+      <span class="cutout-text" style="background:#fff;border:2px solid #000;transform:rotate(-1deg);">晚</span>
+      <span class="cutout-text" style="background:#0000ff;color:#ffff00;transform:rotate(4deg);">上</span>
+      <span class="cutout-text" style="background:#000;color:#ff00ff;transform:rotate(-2deg);">，</span>
+      <span class="cutout-text" style="background:#fff;color:#000;text-decoration:underline;transform:rotate(1deg);">我</span>
+      <span class="cutout-text" style="background:#00ff00;color:#000;transform:rotate(-3deg);">的</span>
+      <span class="cutout-text" style="background:#ff6600;color:#fff;transform:rotate(3deg);">打</span>
+      <span class="cutout-text" style="background:#ff00ff;color:#fff;transform:rotate(-1deg);">字</span>
+      <span class="cutout-text" style="background:#fff;border:3px dashed #ff0000;transform:rotate(2deg);">机</span>
+    </div>
+
+    <div class="poem-line">
+      <span class="cutout-text" style="background:#000;color:#00ff00;transform:rotate(1deg);">突</span>
+      <span class="cutout-text" style="background:#fff;border:2px solid #0000ff;transform:rotate(-2deg);">然</span>
+      <span class="cutout-text" style="background:#ffff00;color:#ff0000;transform:rotate(4deg);">说</span>
+      <span class="cutout-text" style="background:#0000ff;color:#fff;transform:rotate(-4deg);">它</span>
+      <span class="cutout-text" style="background:#ff0000;color:#000;transform:rotate(2deg);">爱</span>
+      <span class="cutout-text" style="background:#000;color:#ffff00;transform:rotate(-1deg);">上</span>
+      <span class="cutout-text" style="background:#ff6600;color:#fff;transform:rotate(3deg);">了</span>
+      <span class="cutout-text" style="background:#fff;border:2px solid #000;color:#000;transform:rotate(-3deg);">门</span>
+    </div>
+
+    <div class="poem-line">
+      <span class="cutout-text" style="background:#000;color:#ff00ff;font-size:36px;transform:rotate(2deg);">后</span>
+      <span class="cutout-text" style="background:#00ff00;color:#000;transform:rotate(-4deg);">那</span>
+      <span class="cutout-text" style="background:#ffff00;color:#000;border:2px solid #000;transform:rotate(1deg);">只</span>
+      <span class="cutout-text" style="background:#ff0000;color:#fff;transform:rotate(-2deg);">老</span>
+      <span class="cutout-text" style="background:#fff;color:#0000ff;transform:rotate(3deg);">猫</span>
+      <span class="cutout-text" style="background:#0000ff;color:#00ff00;transform:rotate(-1deg);">。</span>
+    </div>
+
+    <div class="poem-line">
+      <span class="cutout-text" style="background:#ff00ff;color:#000;transform:rotate(2deg);">它</span>
+      <span class="cutout-text" style="background:#fff;border:2px dashed #000;transform:rotate(-3deg);">们</span>
+      <span class="cutout-text" style="background:#000;color:#fff;font-size:32px;transform:rotate(1deg);">计</span>
+      <span class="cutout-text" style="background:#ff6600;color:#ffff00;transform:rotate(-2deg);">划</span>
+      <span class="cutout-text" style="background:#00ff00;color:#ff0000;transform:rotate(4deg);">星</span>
+      <span class="cutout-text" style="background:#fff;color:#000;border:3px solid #0000ff;transform:rotate(-4deg);">期</span>
+      <span class="cutout-text" style="background:#ffff00;color:#000;text-decoration:underline wavy #ff0000;transform:rotate(2deg);">天</span>
+      <span class="cutout-text" style="background:#ff0000;color:#fff;transform:rotate(-1deg);">结</span>
+      <span class="cutout-text" style="background:#0000ff;color:#ffff00;transform:rotate(3deg);">婚</span>
+      <span class="cutout-text" style="background:#000;color:#ff6600;transform:rotate(-2deg);">。</span>
+    </div>
+
+    <div class="poem-line" style="justify-content:center; margin-top:40px;">
+      <span class="cutout-text" style="background:#000;color:#fff;font-size:24px;padding:8px 16px;transform:rotate(-1deg);">—— 裁自</span>
+      <span class="cutout-text" style="background:#ff0000;color:#fff;font-size:24px;padding:8px 16px;transform:rotate(2deg);">某本没人读的杂志</span>
+      <span class="cutout-text" style="background:#ffff00;color:#000;font-size:24px;padding:8px 16px;transform:rotate(-3deg);">1978年</span>
+      <span class="cutout-text" style="background:#fff;border:2px solid #000;font-size:24px;padding:8px 16px;transform:rotate(1deg);">星期三</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============= CHAOS BUTTON ============= -->
+<div class="chaos-button-container">
+  <button class="chaos-btn" id="chaosBtn">
+    按 下 就 会 发 生 达 达 ！
+  </button>
+  <div class="btn-sub">（警告：按下后，这个页面可能会出现——或者消失。）</div>
+</div>
+
+<!-- ============= ABSURD FAQ ============= -->
+<section class="absurd-faq">
+  <div style="text-align:center; margin-bottom:50px;">
+    <span class="cutout-text" style="background:#000;color:#ffff00;transform:rotate(-2deg);font-size:32px;">常</span>
+    <span class="cutout-text" style="background:#ff0000;color:#fff;transform:rotate(3deg);font-size:32px;">见</span>
+    <span class="cutout-text" style="background:#ffff00;color:#000;transform:rotate(-4deg);font-size:32px;">问</span>
+    <span class="cutout-text" style="background:#0000ff;color:#fff;transform:rotate(1deg);font-size:32px;">题</span>
+    <span class="cutout-text" style="background:#fff;border:3px solid #000;color:#ff0000;transform:rotate(2deg);font-size:32px;">·</span>
+    <span class="cutout-text" style="background:#00ff00;color:#000;transform:rotate(-1deg);font-size:32px;">F</span>
+    <span class="cutout-text" style="background:#ff00ff;color:#fff;transform:rotate(3deg);font-size:32px;">A</span>
+    <span class="cutout-text" style="background:#ff6600;color:#fff;transform:rotate(-3deg);font-size:32px;">Q</span>
+    <span class="cutout-text" style="background:#00ffff;color:#000;transform:rotate(4deg);font-size:32px;">！</span>
+  </div>
+
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">达达主义和超现实主义有什么区别？</div>
+    <div class="faq-a">
+      区别在于：<br>
+      如果一个艺术家把一只苹果画成蓝色，<br>
+      超现实主义会写一本 400 页的书解释它为什么蓝，<br>
+      而达达主义者会直接把<strong>那只苹果吃掉</strong>，然后说：<em>"你说什么？什么苹果？"</em>
+    </div>
+  </div>
+
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">我看不懂达达，我是不是有病？</div>
+    <div class="faq-a">
+      恰恰相反。<br>
+      <strong>如果你看得懂，那才需要去看医生。</strong><br>
+      达达的诊断标准：<br>
+      ✅ 看不懂 = 完全健康<br>
+      ✅ 很生气 = 艺术生效了<br>
+      ✅ 想撕掉页面 = 你已经是艺术家了
+    </div>
+  </div>
+
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">为什么一个小便池也是艺术？</div>
+    <div class="faq-a">
+      因为杜尚说它是。<br>
+      就这么简单。<br>
+      如果你问"凭什么"，<br>
+      那你就会得到一个回答：<em>凭什么不是？</em><br>
+      你家里那个小便池不是艺术，<br>
+      是因为你<strong>没在上面签名字</strong>。
+    </div>
+  </div>
+
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">我怎么才能成为一个达达主义者？</div>
+    <div class="faq-a">
+      步骤 1：宣称自己是达达主义者。<br>
+      步骤 2：立即否定步骤 1。<br>
+      步骤 3：否定步骤 2。<br>
+      步骤 4：现在你是，<em>同时也不是</em>。<br>
+      恭喜，你已经到达了。
+    </div>
+  </div>
+
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">？？？？？？？？？？？？？？？？？？？？？</div>
+    <div class="faq-a">
+      ！！！！！！！！！！！！！！！！！！！！！<br>
+      <br>
+      这就是正确答案。
+    </div>
+  </div>
+</section>
+
+<!-- ============= FOOTER ============= -->
+<footer class="dada-footer">
+  <div class="footer-content">
+    <div class="footer-big-text">
+      <span>DADA</span>
+      <span>DADA</span>
+      <span>DADA</span>
+      <span>DADA</span>
+    </div>
+    <div class="footer-msg">
+      DADA = Anti-DADA = DADA = 1916-∞ = No Meaning = Every Meaning = DADA
+    </div>
+    <div class="footer-msg">
+      本网站没有经过设计。所有元素的位置都是随机的。如果你觉得它丑，说明设计成功了。
+    </div>
+    <div class="footer-msg">
+      如需联系：请在公共场合大喊"DADA"三声，我们会派一只鸽子来找你。
+    </div>
+    <div class="footer-msg" style="margin-top:20px;color:#666;">
+      页面最后更新：<span id="randomDate"></span> （其实没更新，只是给你看的）
+    </div>
+    <div class="footer-signoff">— 没有签名。所有签名都是伪造的。 —</div>
+  </div>
+</footer>
+
+<script>
+  // Chaos button - randomize everything
+  const btn = document.getElementById('chaosBtn');
+  let chaosLevel = 0;
+  const colors = ['#ff0000', '#0000ff', '#ffff00', '#00ff00', '#ff00ff', '#00ffff', '#ff6600', '#000', '#fff'];
+  const fonts = ['Bebas Neue', 'Bungee', 'Bungee Shade', 'Archivo Black', 'Space Mono', 'Permanent Marker', 'Rubik Mono One'];
+
+  btn.addEventListener('click', () => {
+    chaosLevel++;
+    document.querySelectorAll('.chaos-word').forEach((w, i) => {
+      const rot = (Math.random() - 0.5) * 80;
+      const tx = (Math.random() - 0.5) * 400;
+      const ty = (Math.random() - 0.5) * 200;
+      const scale = 0.6 + Math.random() * 1.8;
+      w.style.transform = `rotate(${rot}deg) translate(${tx}px, ${ty}px) scale(${scale})`;
+      w.style.background = colors[Math.floor(Math.random() * colors.length)];
+      w.style.color = colors[Math.floor(Math.random() * colors.length)];
+      w.style.zIndex = Math.floor(Math.random() * 100);
+      if (chaosLevel > 2) {
+        w.style.fontFamily = fonts[Math.floor(Math.random() * fonts.length)];
+      }
+    });
+
+    document.body.style.background = colors[Math.floor(Math.random() * colors.length)];
+    setTimeout(() => document.body.style.background = '', 500);
+
+    const msgs = [
+      '达达！你按了按钮！',
+      '按钮被你按坏了。但这是艺术。',
+      '恭喜！你刚刚让世界多了1%的混乱。',
+      '按得好。再按一次？',
+      '你确定吗？你非常确定吗？',
+      '？？？ ！！！ ... ???',
+      '杜尚对你点了点头。',
+      '什么都没发生。这就是达达。',
+      'BOOM! 💥 DADA!',
+      '你的屏幕分辨率刚刚变成了零。'
+    ];
+    alert(msgs[Math.floor(Math.random() * msgs.length)] + `\n(第 ${chaosLevel} 次达达化)`);
+  });
+
+  // Draggable chaos words
+  document.querySelectorAll('.chaos-word').forEach(w => {
+    let isDragging = false, startX, startY, origX, origY;
+    w.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      startX = e.clientX; startY = e.clientY;
+      const m = window.getComputedStyle(w).transform;
+      origX = 0; origY = 0;
+      try {
+        const v = m.match(/matrix\(([^)]+)\)/);
+        if (v) { const p = v[1].split(','); origX = parseFloat(p[4]||0); origY = parseFloat(p[5]||0); }
+      } catch(e){}
+      w.style.cursor = 'grabbing';
+      w.style.zIndex = 9999;
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      w.style.transform = `translate(${origX + dx}px, ${origY + dy}px) rotate(${Math.random()*40-20}deg)`;
+    });
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+      w.style.cursor = 'pointer';
+    });
+  });
+
+  // Random date
+  document.getElementById('randomDate').textContent =
+    `${1900 + Math.floor(Math.random()*200)}年${Math.floor(Math.random()*12)+1}月${Math.floor(Math.random()*28)+1}日`
+    + ` · 星期${['一','二','三','四','五','六','日'][Math.floor(Math.random()*7)]}`;
+
+  // Randomly jumble footer letters every 5 seconds
+  const footerLetters = document.querySelectorAll('.footer-big-text span');
+  setInterval(() => {
+    footerLetters.forEach(s => {
+      s.style.transform = `rotate(${(Math.random()-0.5)*30}deg) translate(${(Math.random()-0.5)*10}px, 0)`;
+    });
+  }, 3000);
+</script>
+</body>
+</html>

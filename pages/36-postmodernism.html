@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VENTURI &amp; CO. | 少即是无聊 — 后现代设计档案</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Space+Mono:wght@400;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --pink:#FF69B4;
+  --teal:#00CED1;
+  --mint:#98FF98;
+  --mustard:#FFDB58;
+  --crimson:#DC143C;
+  --cream:#FFF8DC;
+  --ink:#1a1a1a;
+}
+body{
+  font-family:'Playfair Display',serif;
+  background:var(--cream);
+  color:var(--ink);
+  overflow-x:hidden;
+}
+.ornament-border{
+  height:24px;
+  background:
+    repeating-linear-gradient(45deg,var(--pink) 0 8px,var(--teal) 8px 16px,var(--mustard) 16px 24px);
+  border-bottom:4px solid var(--ink);
+}
+.ornament-border.bottom{
+  border-bottom:none;border-top:4px solid var(--ink);
+  margin-top:48px;
+}
+header{
+  padding:40px 24px;
+  border-bottom:4px dashed var(--crimson);
+  position:relative;
+  background:
+    radial-gradient(circle at 10% 20%,var(--mint) 0 30px,transparent 31px),
+    radial-gradient(circle at 80% 60%,var(--pink) 0 50px,transparent 51px),
+    var(--cream);
+}
+header::before{
+  content:"§";
+  position:absolute;
+  top:8px;right:16px;
+  font-size:72px;
+  color:var(--teal);
+  opacity:.6;
+  transform:rotate(15deg);
+}
+.logo-row{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;
+}
+.logo{
+  font-size:44px;font-weight:900;
+  letter-spacing:-2px;
+}
+.logo span:nth-child(1){color:var(--crimson);transform:rotate(-3deg);display:inline-block}
+.logo span:nth-child(2){color:var(--teal);transform:rotate(2deg);display:inline-block;font-style:italic}
+.logo span:nth-child(3){color:var(--mustard);background:var(--ink);padding:0 8px;transform:rotate(-1deg);display:inline-block}
+.logo span:nth-child(4){color:var(--pink);text-decoration:line-through;text-decoration-color:var(--ink);display:inline-block}
+.est-tag{
+  font-family:'Space Mono',monospace;
+  font-size:11px;
+  background:var(--ink);color:var(--mustard);
+  padding:6px 12px;
+  transform:rotate(4deg);
+  border:2px solid var(--pink);
+}
+.hero{
+  max-width:1400px;margin:0 auto;padding:48px 24px;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:40px;
+}
+.hero-title{
+  font-size:clamp(48px,8vw,120px);
+  font-weight:900;
+  line-height:.9;
+}
+.hero-title .line-1{color:var(--crimson);transform:skewX(-4deg);display:block}
+.hero-title .line-2{
+  color:var(--teal);
+  font-style:italic;
+  padding-left:80px;
+  display:block;
+  text-decoration:underline;
+  text-decoration-style:wavy;
+  text-decoration-color:var(--pink);
+}
+.hero-title .line-3{
+  color:var(--ink);
+  background:var(--mustard);
+  display:inline-block;
+  padding:4px 12px;
+  transform:rotate(-2deg);
+  margin-left:24px;
+}
+.hero-meta{
+  font-family:'Space Mono',monospace;
+  font-size:12px;
+  margin-top:32px;
+  padding:16px;
+  border-left:8px solid var(--pink);
+  background:rgba(0,206,209,.1);
+}
+.hero-side{
+  border:4px solid var(--ink);
+  padding:24px;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 20px,rgba(255,105,180,.15) 20px 21px),
+    #fff;
+  position:relative;
+}
+.hero-side::after{
+  content:"ARCHIVE";
+  position:absolute;
+  top:-20px;right:20px;
+  font-family:'ZCOOL KuaiLe',cursive;
+  font-size:28px;
+  background:var(--pink);
+  color:var(--ink);
+  padding:2px 16px;
+  transform:rotate(6deg);
+  border:3px solid var(--ink);
+}
+.hero-side h3{
+  font-size:24px;
+  margin-bottom:16px;
+  border-bottom:3px double var(--ink);
+  padding-bottom:8px;
+}
+.hero-side ul{list-style:none}
+.hero-side li{
+  padding:10px 0;
+  border-bottom:1px dotted var(--ink);
+  display:flex;justify-content:space-between;
+  font-size:14px;
+}
+.hero-side li:last-child{border:none}
+.hero-side li .num{
+  font-family:'Space Mono',monospace;
+  color:var(--crimson);
+  font-weight:700;
+}
+.manifesto{
+  max-width:1400px;margin:0 auto;padding:48px 24px;
+  border-top:6px double var(--ink);
+  border-bottom:6px double var(--ink);
+  position:relative;
+}
+.manifesto::before{
+  content:"「";
+  position:absolute;top:-20px;left:24px;
+  font-size:120px;color:var(--pink);line-height:1;
+}
+.manifesto h2{
+  font-size:clamp(32px,5vw,56px);
+  text-align:center;
+  margin-bottom:32px;
+  font-style:italic;
+}
+.manifesto-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+}
+.manifesto-card{
+  border:3px solid var(--ink);
+  padding:24px;
+  position:relative;
+  transition:transform .2s;
+}
+.manifesto-card:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--ink)}
+.manifesto-card:nth-child(1){background:var(--pink)}
+.manifesto-card:nth-child(2){background:var(--teal)}
+.manifesto-card:nth-child(3){background:var(--mint)}
+.manifesto-card:nth-child(4){background:var(--mustard)}
+.manifesto-card .big-quote{
+  font-size:72px;line-height:.8;
+  font-family:'ZCOOL KuaiLe',cursive;
+}
+.manifesto-card h4{
+  font-size:22px;margin:8px 0 12px;
+}
+.manifesto-card p{font-size:15px;line-height:1.7}
+.products{
+  max-width:1400px;margin:0 auto;padding:48px 24px;
+}
+.section-label{
+  font-family:'Space Mono',monospace;
+  font-size:12px;
+  background:var(--ink);color:var(--cream);
+  display:inline-block;padding:4px 12px;
+  transform:rotate(-2deg);
+  margin-bottom:24px;
+}
+.products h2{
+  font-size:clamp(36px,6vw,72px);
+  font-weight:900;
+  margin-bottom:40px;
+}
+.products h2 em{
+  color:var(--crimson);
+  font-style:italic;
+  text-decoration:line-through;
+  text-decoration-style:double;
+}
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:32px;
+}
+.product-card{
+  border:4px solid var(--ink);
+  background:#fff;
+  overflow:hidden;
+  position:relative;
+}
+.product-card:nth-child(1){transform:rotate(-1.5deg)}
+.product-card:nth-child(2){transform:rotate(1deg)}
+.product-card:nth-child(3){transform:rotate(-.8deg)}
+.product-card:nth-child(4){transform:rotate(1.5deg)}
+.product-visual{
+  height:220px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:4px solid var(--ink);
+}
+.product-card:nth-child(1) .product-visual{
+  background:
+    radial-gradient(circle at 30% 30%,var(--mustard) 0 60px,transparent 61px),
+    radial-gradient(circle at 70% 70%,var(--pink) 0 80px,transparent 81px),
+    var(--teal);
+}
+.product-card:nth-child(2) .product-visual{
+  background:
+    repeating-linear-gradient(45deg,var(--crimson) 0 20px,var(--cream) 20px 40px);
+}
+.product-card:nth-child(3) .product-visual{
+  background:
+    linear-gradient(135deg,var(--mint) 50%,var(--pink) 50%);
+}
+.product-card:nth-child(4) .product-visual{
+  background:
+    conic-gradient(from 45deg,var(--teal),var(--pink),var(--mustard),var(--mint),var(--teal));
+}
+.product-visual .shape-tag{
+  position:absolute;
+  top:16px;left:16px;
+  width:48px;height:48px;
+  background:var(--ink);color:var(--cream);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;
+}
+.product-card:nth-child(1) .shape-tag{border-radius:50%}
+.product-card:nth-child(2) .shape-tag{transform:rotate(45deg)}
+.product-card:nth-child(4) .shape-tag{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.product-info{padding:20px}
+.product-info h3{font-size:22px;margin-bottom:8px}
+.product-info .subtitle{
+  font-family:'Space Mono',monospace;
+  font-size:11px;color:#666;
+  margin-bottom:12px;text-transform:uppercase;
+}
+.product-info p{font-size:14px;line-height:1.6;margin-bottom:16px}
+.price-row{
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:2px dashed var(--ink);padding-top:12px;
+}
+.price{
+  font-size:28px;font-weight:900;
+  color:var(--crimson);
+}
+.price .old{
+  font-size:14px;text-decoration:line-through;
+  color:#999;font-weight:400;margin-right:8px;
+}
+.btn-buy{
+  border:3px solid var(--ink);
+  background:var(--mustard);
+  padding:8px 20px;
+  font-family:'ZCOOL KuaiLe',cursive;
+  font-size:18px;
+  cursor:pointer;
+  transition:all .15s;
+}
+.btn-buy:hover{background:var(--pink);transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.footer-decor{
+  padding:40px 24px;
+  text-align:center;
+  background:var(--ink);
+  color:var(--cream);
+  position:relative;
+}
+.footer-decor::before{
+  content:"";
+  position:absolute;inset:8px;
+  border:2px dashed var(--pink);
+  pointer-events:none;
+}
+.footer-decor p{font-size:14px;opacity:.8}
+.footer-decor .chaos{
+  font-family:'ZCOOL KuaiLe',cursive;
+  font-size:48px;
+  margin:16px 0;
+  background:linear-gradient(90deg,var(--pink),var(--teal),var(--mustard),var(--mint));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+@media(max-width:800px){
+  .hero{grid-template-columns:1fr}
+  .logo{font-size:28px}
+  .est-tag{transform:none}
+  .product-card:nth-child(n){transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ornament-border"></div>
+
+<header>
+  <div class="logo-row">
+    <div class="logo">
+      <span>VEN</span><span>TURI</span><span>&amp;</span><span>CO.</span>
+    </div>
+    <div class="est-tag">EST. 1972 / 费城 — 拉斯维加斯 — 上海</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <h1 class="hero-title">
+      <span class="line-1">少即是无聊</span>
+      <span class="line-2">Less is a Bore</span>
+      <span class="line-3">— 罗伯特·文丘里 1966</span>
+    </h1>
+    <div class="hero-meta">
+      <strong>档案编号 #POST-72:</strong> 我们拥抱矛盾、热爱装饰、不拒平庸。<br>
+      现代主义说“形式追随功能”，我们说“形式追随乐趣”。<br>
+      <em>Main Street is almost all right.</em>
+    </div>
+  </div>
+  <aside class="hero-side">
+    <h3>☞ 本期馆藏</h3>
+    <ul>
+      <li><span>向拉斯维加斯学习</span><span class="num">№.001</span></li>
+      <li><span>建筑的复杂性与矛盾性</span><span class="num">№.002</span></li>
+      <li><span>条纹椅 (Memphis 1981)</span><span class="num">№.003</span></li>
+      <li><span>鸭子 vs 装饰棚屋</span><span class="num">№.004</span></li>
+      <li><span>灰色瓦罐系列花瓶</span><span class="num">№.005</span></li>
+      <li><span>孟菲斯吊灯 (仿制品)</span><span class="num">№.006</span></li>
+    </ul>
+  </aside>
+</section>
+
+<section class="manifesto">
+  <h2>后现代设计宣言 · 五则</h2>
+  <div class="manifesto-grid">
+    <div class="manifesto-card">
+      <div class="big-quote">01</div>
+      <h4>我矛盾，故我在</h4>
+      <p>建筑和设计应该是“两者兼顾”而非“非此即彼”。我们同时使用古典柱式和霓虹灯招牌，没有什么是不能混搭的。</p>
+    </div>
+    <div class="manifesto-card">
+      <div class="big-quote">02</div>
+      <h4>装饰无罪</h4>
+      <p>拒绝密斯·凡德罗那套“少即是多”的禁欲主义。花砖、涡卷、镀金、彩色玻璃——能装饰的地方绝不留白。</p>
+    </div>
+    <div class="manifesto-card">
+      <div class="big-quote">03</div>
+      <h4>向民间学习</h4>
+      <p>拉斯维加斯大道比林肯纪念堂更诚实。商业招牌、流行文化、低俗趣味，都是我们的灵感来源。</p>
+    </div>
+    <div class="manifesto-card">
+      <div class="big-quote">04</div>
+      <h4>戏谑引用</h4>
+      <p>历史不是博物馆里的木乃伊，拿来恶搞、切碎、拼贴。古典三角楣可以歪着放，科林斯柱可以是塑料的。</p>
+    </div>
+  </div>
+</section>
+
+<section class="products">
+  <span class="section-label">◆ 限量商品 / SHOP THE COLLECTION</span>
+  <h2>不实用<em>但很好玩</em>的设计杂货</h2>
+  <div class="product-grid">
+
+    <article class="product-card">
+      <div class="product-visual">
+        <div class="shape-tag">●</div>
+      </div>
+      <div class="product-info">
+        <h3>卡尔顿书架复刻版</h3>
+        <div class="subtitle">Ettore Sottsass · 1981 / 层压板</div>
+        <p>像打翻了颜料罐的储物家具。没用的彩色隔板、诡异的圆形装饰，放书是次要的，摆着才是正经事。</p>
+        <div class="price-row">
+          <div class="price"><span class="old">¥18,800</span>¥12,800</div>
+          <button class="btn-buy" onclick="buy('卡尔顿书架')">加入购物车</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-visual">
+        <div class="shape-tag">■</div>
+      </div>
+      <div class="product-info">
+        <h3>米老鼠柱式台灯</h3>
+        <div class="subtitle">Venturi Scott Brown · 1978 / 陶瓷+金箔</div>
+        <p>古典爱奥尼涡卷配上米奇耳朵，基座上还有戏谑的迪士尼签名。开了灯，你就住在拉斯维加斯赌场里。</p>
+        <div class="price-row">
+          <div class="price"><span class="old">¥3,200</span>¥2,480</div>
+          <button class="btn-buy" onclick="buy('米老鼠台灯')">加入购物车</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-visual">
+        <div class="shape-tag">◢</div>
+      </div>
+      <div class="product-info">
+        <h3>糖果条纹单人沙发</h3>
+        <div class="subtitle">Memphis Group · 1983 / 羊毛织物</div>
+        <p>坐感一般，颜值满分。条纹方向是故意不对称的，歪的才有灵魂。配套的靠枕图案每个都不一样。</p>
+        <div class="price-row">
+          <div class="price"><span class="old">¥9,600</span>¥6,980</div>
+          <button class="btn-buy" onclick="buy('糖果沙发')">加入购物车</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-visual">
+        <div class="shape-tag">▲</div>
+      </div>
+      <div class="product-info">
+        <h3>断裂的古典柱花瓶</h3>
+        <div class="subtitle">Michele De Lucchi · 1982 / 手绘瓷</div>
+        <p>一截从中间炸开的科林斯柱，裂缝里渗出荧光绿釉。插花太可惜了，本身就是一件讽刺雕塑。</p>
+        <div class="price-row">
+          <div class="price"><span class="old">¥1,580</span>¥1,180</div>
+          <button class="btn-buy" onclick="buy('断裂柱花瓶')">加入购物车</button>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<div class="ornament-border bottom"></div>
+
+<footer class="footer-decor">
+  <p>© 1972-2026 VENTURI &amp; CO. / 矛盾复杂装饰学派 · 保留一切纠结的权利</p>
+  <div class="chaos">LESS IS A BORE · 少即是无聊</div>
+  <p>本站故意不遵循任何无障碍规范 · 设计就是抗议</p>
+</footer>
+
+<script>
+const buy=name=>{
+  const colors=['#FF69B4','#00CED1','#98FF98','#FFDB58','#DC143C'];
+  const toast=document.createElement('div');
+  toast.textContent='✓ 已加入购物车: '+name;
+  Object.assign(toast.style,{
+    position:'fixed',bottom:'32px',right:'32px',
+    background:colors[Math.floor(Math.random()*colors.length)],
+    color:'#1a1a1a',padding:'16px 24px',
+    border:'4px solid #1a1a1a',
+    fontFamily:'"ZCOOL KuaiLe", cursive',fontSize:'18px',
+    transform:`rotate(${(Math.random()*6-3).toFixed(1)}deg)`,
+    boxShadow:'8px 8px 0 #1a1a1a',
+    zIndex:9999,transition:'transform .3s'
+  });
+  document.body.appendChild(toast);
+  setTimeout(()=>{toast.style.transform+=' translateY(-20px)';toast.style.opacity='0'},1500);
+  setTimeout(()=>toast.remove(),2000);
+};
+</script>
+
+</body>
+</html>

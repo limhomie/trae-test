@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POP! SODA - 波普汽水公司</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Luckiest+Guy&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --pop-red: #FF003C;
+  --pop-yellow: #FFE500;
+  --pop-blue: #0066FF;
+  --pop-pink: #FF69B4;
+  --pop-black: #000000;
+  --pop-white: #FFFFFF;
+}
+
+body {
+  font-family: 'Luckiest Guy', cursive;
+  background: var(--pop-white);
+  background-image: 
+    radial-gradient(circle, var(--pop-black) 1px, transparent 1px);
+  background-size: 8px 8px;
+  color: var(--pop-black);
+  line-height: 1.4;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero {
+  position: relative;
+  background: var(--pop-yellow);
+  border: 6px solid var(--pop-black);
+  padding: 60px 40px;
+  margin-bottom: 40px;
+  box-shadow: 12px 12px 0 var(--pop-black);
+  transform: rotate(-1deg);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 120px;
+  height: 120px;
+  background: var(--pop-red);
+  border: 5px solid var(--pop-black);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.hero::after {
+  content: 'NEW!';
+  position: absolute;
+  top: -18px;
+  right: -22px;
+  font-family: 'Bangers', cursive;
+  font-size: 32px;
+  color: var(--pop-white);
+  z-index: 11;
+  transform: rotate(12deg);
+  letter-spacing: 2px;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.hero h1 {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(48px, 10vw, 120px);
+  color: var(--pop-red);
+  text-shadow: 
+    4px 4px 0 var(--pop-black),
+    8px 8px 0 var(--pop-blue);
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+  line-height: 1;
+}
+
+.hero p {
+  font-family: 'Permanent Marker', cursive;
+  font-size: clamp(18px, 3vw, 28px);
+  color: var(--pop-black);
+  max-width: 600px;
+}
+
+.speech-bubble {
+  position: absolute;
+  background: var(--pop-white);
+  border: 4px solid var(--pop-black);
+  border-radius: 40px;
+  padding: 20px 30px;
+  font-family: 'Bangers', cursive;
+  font-size: 24px;
+  color: var(--pop-black);
+  max-width: 260px;
+  z-index: 5;
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -30px;
+  left: 40px;
+  width: 0;
+  height: 0;
+  border: 20px solid transparent;
+  border-top-color: var(--pop-black);
+}
+
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -22px;
+  left: 44px;
+  width: 0;
+  height: 0;
+  border: 16px solid transparent;
+  border-top-color: var(--pop-white);
+  z-index: 1;
+}
+
+.bubble-1 {
+  top: 60px;
+  right: 100px;
+  background: var(--pop-pink);
+  color: var(--pop-white);
+  transform: rotate(3deg);
+}
+
+.bubble-1::after { border-top-color: var(--pop-black); left: auto; right: 40px; bottom: -30px; }
+.bubble-1::before { border-top-color: var(--pop-pink); left: auto; right: 44px; bottom: -22px; }
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+.product-card {
+  background: var(--pop-white);
+  border: 5px solid var(--pop-black);
+  padding: 25px;
+  position: relative;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.product-card:nth-child(1) { background: var(--pop-red); transform: rotate(-2deg); box-shadow: 10px 10px 0 var(--pop-black); }
+.product-card:nth-child(2) { background: var(--pop-blue); transform: rotate(1.5deg); box-shadow: 10px 10px 0 var(--pop-black); }
+.product-card:nth-child(3) { background: var(--pop-yellow); transform: rotate(-1deg); box-shadow: 10px 10px 0 var(--pop-black); }
+.product-card:nth-child(4) { background: var(--pop-pink); transform: rotate(2deg); box-shadow: 10px 10px 0 var(--pop-black); }
+
+.product-card:hover {
+  transform: rotate(0deg) scale(1.03);
+  box-shadow: 14px 14px 0 var(--pop-black);
+}
+
+.product-card:nth-child(1) { color: var(--pop-white); }
+.product-card:nth-child(2) { color: var(--pop-white); }
+.product-card:nth-child(4) { color: var(--pop-white); }
+
+.product-can {
+  width: 100%;
+  height: 220px;
+  border: 4px solid var(--pop-black);
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  background: var(--pop-white);
+}
+
+.product-can::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, currentColor 1.5px, transparent 1.5px);
+  background-size: 10px 10px;
+  opacity: 0.4;
+}
+
+.can-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Bangers', cursive;
+  font-size: 48px;
+  letter-spacing: 3px;
+  text-shadow: 3px 3px 0 var(--pop-black);
+  z-index: 2;
+}
+
+.product-card h3 {
+  font-family: 'Bangers', cursive;
+  font-size: 32px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 0 var(--pop-black);
+}
+
+.product-card p {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.price-tag {
+  display: inline-block;
+  background: var(--pop-yellow);
+  color: var(--pop-black);
+  border: 3px solid var(--pop-black);
+  padding: 8px 20px;
+  font-family: 'Bangers', cursive;
+  font-size: 28px;
+  letter-spacing: 2px;
+  transform: rotate(-3deg);
+}
+
+.feature-section {
+  background: var(--pop-blue);
+  border: 6px solid var(--pop-black);
+  padding: 50px 40px;
+  margin-bottom: 40px;
+  box-shadow: 12px 12px 0 var(--pop-black);
+  transform: rotate(0.5deg);
+  color: var(--pop-white);
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--pop-white) 2px, transparent 2px);
+  background-size: 16px 16px;
+  opacity: 0.15;
+}
+
+.feature-section > * { position: relative; z-index: 1; }
+
+.feature-section h2 {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(36px, 7vw, 72px);
+  margin-bottom: 30px;
+  text-shadow: 4px 4px 0 var(--pop-black);
+  letter-spacing: 3px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 25px;
+}
+
+.feature-item {
+  background: var(--pop-white);
+  color: var(--pop-black);
+  border: 4px solid var(--pop-black);
+  padding: 25px;
+  text-align: center;
+}
+
+.feature-item:nth-child(1) { transform: rotate(-2deg); background: var(--pop-yellow); }
+.feature-item:nth-child(2) { transform: rotate(1.5deg); background: var(--pop-red); color: var(--pop-white); }
+.feature-item:nth-child(3) { transform: rotate(-1deg); background: var(--pop-pink); color: var(--pop-white); }
+
+.feature-icon {
+  font-size: 56px;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.feature-item h4 {
+  font-family: 'Bangers', cursive;
+  font-size: 24px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  text-shadow: 2px 2px 0 var(--pop-black);
+}
+
+.feature-item p {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 14px;
+}
+
+.repeat-strip {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  border: 5px solid var(--pop-black);
+  margin-bottom: 40px;
+  overflow: hidden;
+}
+
+.strip-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bangers', cursive;
+  font-size: clamp(24px, 5vw, 60px);
+  border-right: 3px solid var(--pop-black);
+  letter-spacing: 2px;
+}
+
+.strip-cell:nth-child(4n+1) { background: var(--pop-red); color: var(--pop-yellow); }
+.strip-cell:nth-child(4n+2) { background: var(--pop-yellow); color: var(--pop-red); }
+.strip-cell:nth-child(4n+3) { background: var(--pop-blue); color: var(--pop-pink); }
+.strip-cell:nth-child(4n+4) { background: var(--pop-pink); color: var(--pop-blue); border-right: none; }
+
+.cta-section {
+  background: var(--pop-red);
+  border: 6px solid var(--pop-black);
+  padding: 50px 40px;
+  box-shadow: 12px 12px 0 var(--pop-black);
+  transform: rotate(-0.5deg);
+  text-align: center;
+  color: var(--pop-white);
+  position: relative;
+}
+
+.cta-section h2 {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(40px, 8vw, 88px);
+  text-shadow: 5px 5px 0 var(--pop-black);
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+.buy-btn {
+  display: inline-block;
+  background: var(--pop-yellow);
+  color: var(--pop-black);
+  border: 5px solid var(--pop-black);
+  padding: 20px 60px;
+  font-family: 'Bangers', cursive;
+  font-size: clamp(28px, 5vw, 44px);
+  letter-spacing: 3px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 8px 8px 0 var(--pop-black);
+  transition: all 0.15s ease;
+  transform: rotate(-2deg);
+}
+
+.buy-btn:hover {
+  transform: rotate(0deg) translate(-4px, -4px);
+  box-shadow: 12px 12px 0 var(--pop-black);
+}
+
+.buy-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 4px 4px 0 var(--pop-black);
+}
+
+footer {
+  margin-top: 50px;
+  padding: 30px;
+  background: var(--pop-black);
+  color: var(--pop-white);
+  text-align: center;
+  border-top: 6px solid var(--pop-yellow);
+}
+
+footer p {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.halftone-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.06;
+  background-image: radial-gradient(circle, var(--pop-black) 2px, transparent 2px);
+  background-size: 12px 12px;
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 40px 20px; }
+  .speech-bubble { display: none; }
+  .repeat-strip { grid-template-columns: repeat(4, 1fr); }
+  .strip-cell:nth-child(n+5) { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="halftone-bg"></div>
+
+<div class="container">
+  <section class="hero">
+    <h1>POP! SODA</h1>
+    <p>让每一口都爆炸出波普能量！四种传奇口味，点燃你的生活。1960年代的复古精神，2026年的超酷配方。</p>
+    <div class="speech-bubble bubble-1">哇！超级好喝！</div>
+  </section>
+
+  <div class="repeat-strip">
+    <div class="strip-cell">POP!</div>
+    <div class="strip-cell">SODA</div>
+    <div class="strip-cell">POP!</div>
+    <div class="strip-cell">SODA</div>
+    <div class="strip-cell">POP!</div>
+    <div class="strip-cell">SODA</div>
+    <div class="strip-cell">POP!</div>
+    <div class="strip-cell">SODA</div>
+  </div>
+
+  <section class="products">
+    <div class="product-card">
+      <div class="product-can" style="color: var(--pop-red);">
+        <div class="can-label" style="color: var(--pop-red);">RED<br>POP</div>
+      </div>
+      <h3>疯狂草莓红</h3>
+      <p>经典草莓+气泡冲击！像安迪沃霍尔的汤罐头一样永恒。</p>
+      <span class="price-tag">¥12.9</span>
+    </div>
+    <div class="product-card">
+      <div class="product-can" style="color: var(--pop-blue);">
+        <div class="can-label" style="color: var(--pop-blue);">BLUE<br>ZAP</div>
+      </div>
+      <h3>蓝莓冲击波</h3>
+      <p>野生蓝莓遇上雷电气泡！BANG！直接命中你的味蕾靶心。</p>
+      <span class="price-tag">¥12.9</span>
+    </div>
+    <div class="product-card">
+      <div class="product-can" style="color: #FF8C00;">
+        <div class="can-label" style="color: #FF8C00;">YEL<br>WOW</div>
+      </div>
+      <h3>柠檬闪电黄</h3>
+      <p>西西里柠檬的酸爽暴击！ZOWIE！整个人都亮起来了。</p>
+      <span class="price-tag">¥12.9</span>
+    </div>
+    <div class="product-card">
+      <div class="product-can" style="color: var(--pop-pink);">
+        <div class="can-label" style="color: var(--pop-pink);">PNK<br>❤</div>
+      </div>
+      <h3>棉花糖粉红</h3>
+      <p>梦幻棉花糖+樱桃炸弹！甜蜜得像50年代的美漫爱情故事。</p>
+      <span class="price-tag">¥12.9</span>
+    </div>
+  </section>
+
+  <section class="feature-section">
+    <h2>★ WHY POP! SODA ★</h2>
+    <div class="features-grid">
+      <div class="feature-item">
+        <span class="feature-icon">💥</span>
+        <h4>超级气泡</h4>
+        <p>3倍气泡量，每一口都爆炸！</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🌿</span>
+        <h4>天然成分</h4>
+        <p>真实果汁，零人工色素</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">♻️</span>
+        <h4>环保包装</h4>
+        <p>100%可回收铝罐</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h2>立即抢鲜体验！</h2>
+    <button class="buy-btn" onclick="alert('BOOM! 感谢你的购买！POP! SODA 将在3秒内送达你的手中 💥')">BUY NOW!</button>
+  </section>
+</div>
+
+<footer>
+  <p>© 2026 POP! SODA CO. — 波普永不落幕 / POP ART NEVER DIES</p>
+</footer>
+
+<script>
+document.querySelectorAll('.product-card').forEach(card => {
+  card.addEventListener('click', () => {
+    card.style.animation = 'none';
+    card.offsetHeight;
+    card.style.animation = 'shake 0.4s ease';
+  });
+});
+
+const style = document.createElement('style');
+style.textContent = `
+@keyframes shake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  25% { transform: translateX(-8px) rotate(-3deg); }
+  75% { transform: translateX(8px) rotate(3deg); }
+}
+`;
+document.head.appendChild(style);
+</script>
+</body>
+</html>
